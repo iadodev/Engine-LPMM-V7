@@ -20,7 +20,7 @@ export function desenharResultados(caixa, projeto, { aba, aoTrocarAba, aoAbrirPa
       el('button', { class: 'btn', role: 'tab', type: 'button', 'aria-selected': String(atual === 'previa'), disabled: !previa, onclick: () => aoTrocarAba('previa'), texto: 'Prévia' }));
     const player = el('video', { controls: true, playsinline: true, preload: 'metadata', src: url(projeto.nome, arq.arquivo, arq.mtime), ...(capa && atual === 'final' ? { poster: url(projeto.nome, capa.arquivo, capa.mtime) } : {}) });
     partes.push(el('div', { class: 'resultado-video' }, abas, player,
-      el('p', { class: 'dica', texto: `${atual === 'final' ? '1080 × 1920' : '540 × 960'} · ${fmtDur(arq.duracao)} · ${fmtBytes(arq.tamanho)} · gerado em ${fmtData(arq.mtime)}` })));
+      el('p', { class: 'dica', texto: `${atual === 'final' ? '1080 × 1920' : '480 × 854'} · ${fmtDur(arq.duracao)} · ${fmtBytes(arq.tamanho)} · gerado em ${fmtData(arq.mtime)}` })));
   } else partes.push(el('p', { class: 'dica', texto: 'Ainda não há vídeo deste projeto. Gere a prévia ou a renderização final.' }));
 
   const principais = [video, capa, s['render/legendas.srt'], previa].filter(Boolean);

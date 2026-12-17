@@ -1,0 +1,421 @@
+{
+ "id": "mesa_festa",
+ "nome": "Mesa de festa",
+ "categoria": "objetos",
+ "descricao": "Mesa de aniversário com toalha, bolo com velas acesas, docinhos, copos e presente",
+ "cores": {
+  "principal": "#f48fb1"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#81d4fa"
+  },
+  "amarela": {
+   "principal": "#fff59d"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.46,
+    0.05
+   ],
+   "pos": [
+    -0.74,
+    0,
+    -0.34
+   ],
+   "cor": "#8d6e63",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.48,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.46,
+    0.05
+   ],
+   "pos": [
+    -0.74,
+    0,
+    0.34
+   ],
+   "cor": "#8d6e63",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.48,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.64,
+    0.3,
+    0.84
+   ],
+   "pos": [
+    0,
+    0.455,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.65,
+    0.04,
+    0.85
+   ],
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.07,
+   "lados": 8,
+   "pos": [
+    0,
+    0.755,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 0.015,
+   "lados": 16,
+   "pos": [
+    0,
+    0.825,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.14,
+   "altura": 0.12,
+   "lados": 16,
+   "pos": [
+    0,
+    0.84,
+    0
+   ],
+   "cor": "#f8bbd0"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 0.025,
+   "lados": 16,
+   "pos": [
+    0,
+    0.84,
+    0
+   ],
+   "cor": "#ec407a"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.09,
+   "lados": 16,
+   "pos": [
+    0,
+    0.96,
+    0
+   ],
+   "cor": "#fff8e1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.018,
+   "lados": 6,
+   "pos": [
+    0.115,
+    0.968,
+    0
+   ],
+   "cor": "#e53935",
+   "repetir": {
+    "n": 8,
+    "giro": 45
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.07,
+   "lados": 6,
+   "pos": [
+    0.04,
+    1.05,
+    0
+   ],
+   "cor": "#42a5f5",
+   "repetir": {
+    "n": 3,
+    "giro": 120
+   }
+  },
+  {
+   "forma": "cone",
+   "raio": 0.011,
+   "altura": 0.028,
+   "lados": 6,
+   "pos": [
+    0.04,
+    1.12,
+    0
+   ],
+   "cor": "#ffb300",
+   "brilho": 1.5,
+   "nome": "chamas",
+   "repetir": {
+    "n": 3,
+    "giro": 120
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.015,
+    0.2
+   ],
+   "pos": [
+    -0.55,
+    0.755,
+    0.1
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.64,
+    0.77,
+    0.04
+   ],
+   "cor": "#ec407a",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.64,
+    0.77,
+    0.1
+   ],
+   "cor": "#ec407a",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.64,
+    0.77,
+    0.16
+   ],
+   "cor": "#ec407a",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.64,
+    0.8,
+    0.04
+   ],
+   "cor": "#4e342e",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.64,
+    0.8,
+    0.1
+   ],
+   "cor": "#4e342e",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.64,
+    0.8,
+    0.16
+   ],
+   "cor": "#fff8e1",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "raioTopo": 0.036,
+   "altura": 0.1,
+   "lados": 10,
+   "pos": [
+    0.45,
+    0.755,
+    0.25
+   ],
+   "cor": "#42a5f5",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "raioTopo": 0.036,
+   "altura": 0.1,
+   "lados": 10,
+   "pos": [
+    0.55,
+    0.755,
+    0.25
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 0.01,
+   "lados": 12,
+   "pos": [
+    0.5,
+    0.755,
+    -0.2
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.012,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.12,
+    0.15
+   ],
+   "pos": [
+    -0.55,
+    0.755,
+    -0.2
+   ],
+   "cor": "#7e57c2",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.155,
+    0.125,
+    0.03
+   ],
+   "pos": [
+    -0.55,
+    0.755,
+    -0.2
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "chapeu_festa",
+ "nome": "Chapéu de festa",
+ "categoria": "objetos",
+ "descricao": "Chapeuzinho de aniversário em cone, com listras, bolinhas e pompom",
+ "cores": {
+  "principal": "#ab47bc"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#29b6f6"
+  },
+  "rosa": {
+   "principal": "#f06292"
+  },
+  "dourado": {
+   "principal": "#ffb300"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cone",
+   "raio": 0.08,
+   "altura": 0.22,
+   "lados": 16,
+   "cor": "$principal"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.058,
+   "espessura": 0.006,
+   "lados": 16,
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.0365,
+   "espessura": 0.005,
+   "lados": 12,
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "lados": 6,
+   "pos": [
+    0.0475,
+    0.09,
+    0
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 4,
+    "giro": 90
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.08,
+   "espessura": 0.01,
+   "lados": 16,
+   "pos": [
+    0,
+    0.01,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.025,
+   "lados": 8,
+   "pos": [
+    0,
+    0.225,
+    0
+   ],
+   "cor": "#fafafa"
+  }
+ ]
+}

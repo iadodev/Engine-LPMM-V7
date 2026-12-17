@@ -92,15 +92,52 @@ E.zumbido = () => { const b = novo(2); tom(b, 0, 2, { freq: 120, vol: 0.25, a: 0
 E.rebobinar = () => { const b = novo(2); tom(b, 0, 2, { freq: 1500, onda: 'triangulo', vol: 0.22, a: 0.05, d: 0.05, s: 1, r: 0.01, vibrato: 0.18, vibFreq: 6 }); for (let i = 0; i < 8; i++) tom(b, i * 0.25, 0.16, { freq: 700, freqFim: 2600, vol: 0.16, a: 0.01, d: 0.1, s: 0.4, r: 0.06 }); ruido(b, 0, 2, { vol: 0.12, cutIni: 3000, passaAlta: 900, a: 0.05, d: 0.05, s: 1, r: 0.01, semente: 25 }); return normalizar(b, 0.3); };
 E.relogio = () => { const b = novo(2); for (let i = 0; i < 4; i++) tom(b, i * 0.5, 0.01, { freq: i % 2 ? 2300 : 1800, vol: 0.5, a: 0.0005, d: 0.025, s: 0, r: 0.02 }); return normalizar(b, 0.28); };
 
+// V7.4. Grãos com semente fixa. Nenhuma amostra externa.
+for(const [id,base,corte,dur] of [
+ ['passo_madeira',146,630,.15],['passo_grama',0,3300,.18],['passo_piso',330,1320,.1],
+ ['tecido',0,1800,.32],['porta',93,550,.38],['toque',990,3400,.055],['vidro',1520,4750,.18],
+ ['metal',649,2700,.14],['plastico',425,1750,.086],['ziper',0,4150,.37]
+])E[id]=(v=0)=>{
+  const b=novo(dur+.65), n=id==='ziper'?23:1;
+  for(let i=0;i<n;i++){
+    const t=dur*i/n;
+    ruido(b,t,dur/n,{vol:.28,cutIni:corte,cutFim:corte*.35,passaAlta:id==='tecido'?250:90,a:.002,d:dur*.25/n,s:.25,r:.018,semente:71+v*31+i});
+    if(n>1)tom(b,t,.004,{freq:860+i*35,vol:.11,a:.001,d:.009,s:0,r:.005});
+  }
+  if(base)tom(b,0,dur*.35,{freq:base*(1+v*.027),freqFim:base*(id==='porta'?1.72:.91),vol:.31,a:.002,d:.14,s:.24,r:id==='vidro'?.41:.09});
+  if(id==='porta')marimba(b,.31,41,.66);
+  if(id==='passo_grama')ruido(b,.062,.124,{cutIni:1500,cutFim:3200,vol:.15,semente:83+v});
+  if(id==='vidro')sinoSuave(b,.038,91+v,.11,.42);
+  return normalizar(b,.35);
+};
+E.passaros=()=>{
+ const b=novo(6);
+ for(const t of [.42,.68,2.8,4.73])tom(b,t,.09,{freq:1450+120*t,freqFim:2800,vol:.2,a:.012,d:.06,s:.2,r:.09});
+ return b;
+};
+E.sala=()=>{
+ const b=novo(7);
+ ruido(b,0,6.95,{cutIni:580,cutFim:830,a:.35,d:1,s:.62,r:.04,vol:.21,semente:11});
+ for(let i=0;i<18;i++)tom(b,i*.37,.18,{freq:135+(i*71)%240,vol:.005,a:.06,d:.09,r:.2});
+ return normalizar(b,.21);
+};
+E.buzina = (v=0) => {
+  const b=novo(.65);
+  for(const t of [0,.22]) for (const freq of [392,494]) {
+    tom(b,t,t ? .3 : .13,{freq:freq+v*4,freqFim:freq-5,onda:'triangulo',vol:.26,a:.015,d:.03,s:.82,r:.065});
+  }
+  return normalizar(b,.39);
+};
 export const EFEITOS_NOMES = Object.keys(E);
 // efeitos que viram "chão" contínuo (repetem enquanto durar)
-export const LOOPS = new Set(['motor', 'agua', 'chuva', 'vento', 'fogo', 'zumbido', 'relogio', 'rebobinar']);
+export const LOOPS = new Set(['sala','passaros','motor', 'agua', 'chuva', 'vento', 'fogo', 'zumbido', 'relogio', 'rebobinar']);
 // grupos para a galeria de sons
 export const GRUPOS_SONS = {
+  materiais: ['passo_madeira','passo_grama','passo_piso','tecido','porta','toque','vidro','metal','plastico','ziper','sala','passaros'],
   respostas: ['erro', 'acerto', 'descoberta', 'atencao', 'destaque', 'conclusao', 'buzz'],
   aparecer: ['aparece', 'desaparece', 'pop', 'crescimento', 'brilho', 'bolha'],
   transicoes: ['whoosh', 'whoosh_curto', 'movimento', 'rebobinar'],
   pequenos: ['clique', 'tique', 'ding', 'notificacao', 'boing', 'surpresa', 'risada', 'sino', 'dinheiro', 'camera'],
   impactos: ['impacto', 'boom', 'explosao', 'martelo', 'passo', 'digitacao'],
-  ambientes: ['motor', 'agua', 'chuva', 'vento', 'fogo', 'aplausos', 'zumbido', 'relogio'],
+  ambientes: ['buzina', 'motor', 'agua', 'chuva', 'vento', 'fogo', 'aplausos', 'zumbido', 'relogio'],
 };

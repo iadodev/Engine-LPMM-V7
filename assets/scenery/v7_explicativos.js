@@ -9,6 +9,9 @@
 import * as THREE from 'three';
 import { register, mesh, rng } from './kit.js';
 import { texturaDe } from '../../engine/imagens.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 // malha com material próprio (o mesh() do kit usa a paleta por cor); semSombra: o makeScenery não liga a sombra
 function malha(geo, material, { pos, parent, sombra = false } = {}) {
@@ -366,3 +369,5 @@ register('titulo_arco', {
     g.userData.update = (t) => { tAgora = t; pose(); };
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

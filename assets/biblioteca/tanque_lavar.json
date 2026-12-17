@@ -1,0 +1,264 @@
+{
+ "id": "tanque_lavar",
+ "nome": "Tanque de lavar roupa",
+ "categoria": "objetos",
+ "descricao": "Tanque de cimento com esfregador, água, torneira e sabão (área de serviço, quintal)",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "variantes": {
+  "branco": {
+   "principal": "#f5f5f5"
+  },
+  "azul": {
+   "principal": "#b3e5fc"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.6,
+    0.45
+   ],
+   "pos": [
+    -0.24,
+    0,
+    -0.03
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.48,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.05,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.25,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.65,
+    -0.25
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.25,
+    0.55
+   ],
+   "pos": [
+    -0.275,
+    0.65,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.55,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.17,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.65,
+    0.05
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.2,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.65,
+    0.25
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.2201,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.82,
+    0.07
+   ],
+   "giro": [
+    68.6821,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.48,
+    0.012,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.8412,
+    0.0832
+   ],
+   "giro": [
+    68.6821,
+    0,
+    0
+   ],
+   "cor": "#b0bec5",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0,
+     0.0095,
+     0.0242
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.14,
+    0.27
+   ],
+   "pos": [
+    0,
+    0.65,
+    -0.09
+   ],
+   "cor": "#4fc3f7",
+   "opacidade": 0.6,
+   "nome": "agua",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.3,
+   "lados": 8,
+   "pos": [
+    0.15,
+    0.9,
+    -0.265
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.12,
+   "lados": 8,
+   "pos": [
+    0.15,
+    1.18,
+    -0.265
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.03,
+   "lados": 8,
+   "pos": [
+    0.15,
+    1.2,
+    -0.265
+   ],
+   "cor": "#e53935",
+   "nome": "torneira"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.03,
+    0.08
+   ],
+   "pos": [
+    0.275,
+    0.9,
+    0.1
+   ],
+   "cor": "#42a5f5",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    -0.15,
+    0.9,
+    0.25
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  }
+ ]
+}

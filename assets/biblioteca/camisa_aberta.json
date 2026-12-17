@@ -1,0 +1,108 @@
+{
+ "id": "camisa_aberta",
+ "nome": "Camiseta aberta",
+ "categoria": "casa",
+ "descricao": "Camiseta esticada (74 × 57 cm), como a do mascote, para balançar ou estender",
+ "cores": {
+  "principal": "#14b8a6",
+  "faixa": "#ffd60a"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.17,
+     0
+    ],
+    [
+     0.17,
+     0
+    ],
+    [
+     0.18,
+     0.36
+    ],
+    [
+     0.3,
+     0.27
+    ],
+    [
+     0.37,
+     0.37
+    ],
+    [
+     0.2,
+     0.55
+    ],
+    [
+     0.08,
+     0.57
+    ],
+    [
+     0,
+     0.53
+    ],
+    [
+     -0.08,
+     0.57
+    ],
+    [
+     -0.2,
+     0.55
+    ],
+    [
+     -0.37,
+     0.37
+    ],
+    [
+     -0.3,
+     0.27
+    ],
+    [
+     -0.18,
+     0.36
+    ]
+   ],
+   "profundidade": 0.025,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.352,
+    0.07,
+    0.032
+   ],
+   "pos": [
+    0,
+    0.245,
+    0
+   ],
+   "cor": "$faixa"
+  }
+ ],
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5",
+   "faixa": "#ffffff"
+  },
+  "vermelha": {
+   "principal": "#e53935",
+   "faixa": "#ffffff"
+  },
+  "amarela": {
+   "principal": "#fdd835",
+   "faixa": "#ef6c00"
+  },
+  "verde": {
+   "principal": "#43a047",
+   "faixa": "#ffffff"
+  }
+ }
+}

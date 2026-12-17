@@ -1,0 +1,70 @@
+{
+ "id": "oceano",
+ "nome": "Mar aberto",
+ "categoria": "natureza",
+ "descricao": "Mar aberto de 8 × 8 km (superfície em y=0): azul profundo com faixas de ondulação mais claras",
+ "cores": {
+  "principal": "#0f5fa8"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    8000,
+    0.4,
+    8000
+   ],
+   "pos": [
+    0,
+    -0.4,
+    0
+   ],
+   "cor": "$principal",
+   "metal": 0.25
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8000,
+    0.02,
+    14
+   ],
+   "pos": [
+    0,
+    0.01,
+    -3800
+   ],
+   "cor": "#1976d2",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     190
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9,
+    0.02,
+    8000
+   ],
+   "pos": [
+    -3800,
+    0.02,
+    0
+   ],
+   "cor": "#1565c0",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     190,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

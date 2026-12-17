@@ -59,7 +59,7 @@ export async function testarRodada8V7() {
   try {
     // 1. biblioteca: 54 objetos, os novos e as casas registram, montam e ficam no chão
     const jsons = fs.readdirSync(path.join(raiz, 'assets/biblioteca')).filter((a) => a.endsWith('.json'));
-    exige(jsons.length === 54, `biblioteca: ${jsons.length} objetos (esperava 54)`);
+    exige(jsons.length >= 54, `biblioteca: ${jsons.length} objetos (esperava ao menos os 54 da rodada 8)`); // V7.1 acrescenta mais
     for (const id of [...NOVOS, ...CASAS]) {
       if (!jsons.includes(`${id}.json`)) { falhas.push(`biblioteca: falta ${id}.json`); continue; }
       const d = JSON.parse(fs.readFileSync(path.join(raiz, 'assets/biblioteca', `${id}.json`), 'utf8'));
@@ -73,7 +73,7 @@ export async function testarRodada8V7() {
     }
 
     // 2. cômodos da V7
-    exige(JSON.stringify(FUNDOS_V7_NOMES) === JSON.stringify(COMODOS), `cômodos V7: ${FUNDOS_V7_NOMES.join(', ')}`);
+    exige(JSON.stringify(FUNDOS_V7_NOMES.slice(0, 6)) === JSON.stringify(COMODOS), `cômodos V7: ${FUNDOS_V7_NOMES.join(', ')}`); // V7.1 acrescenta outros depois
     for (const f of COMODOS) {
       exige(FUNDOS_NOMES.includes(f), `cômodo ${f} fora de FUNDOS_NOMES`);
       exige(INTERNOS.has(f), `cômodo ${f} fora de INTERNOS`);

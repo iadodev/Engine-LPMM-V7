@@ -70,6 +70,8 @@ function preparar(o, inv, indexado) {
   return g;
 }
 
+// depois de enviada à placa de vídeo, a cor em JavaScript não é mais necessária (economiza memória). Posição, normal,
+// índice e ossos ficam: a poda da vegetação, os assentos e o inspetor leem a malha nas cenas seguintes.
 function liberarArray() { this.array = null; }
 
 // cache de geometrias já fundidas (mesmo asset com os mesmos parâmetros → mesma geometria, sem refazer a conta)
@@ -109,8 +111,7 @@ export function fundirEstatico(raiz, { excluir = null, parada = null, chave = nu
       geo.computeBoundingSphere();
       geo.computeBoundingBox();
       geo.userData.lote = true;
-      // depois de enviada à placa de vídeo, a cópia em JavaScript não é mais necessária (economiza memória)
-      for (const at of [...Object.values(geo.attributes), geo.index].filter(Boolean)) at.onUpload(liberarArray);
+      geo.attributes.color.onUpload(liberarArray);
       if (ck) { marcarCompartilhado(geo); cacheFusao.set(ck, geo); }
     }
     const m = new THREE.Mesh(geo, materialPorVertice(gr.material, k.split('|').slice(0, -1).join('|')));
@@ -192,7 +193,7 @@ export function fundirPersonagem(ch) {
       const indexado = pecas.every((o) => o.geometry.index);
       geo = mergeGeometries(pecas.map((o, i) => pecaComOsso(o, i, indexado)), false);
       if (!geo) continue;
-      for (const at of [...Object.values(geo.attributes), geo.index].filter(Boolean)) at.onUpload(liberarArray);
+      geo.attributes.color.onUpload(liberarArray);
       marcarCompartilhado(geo);
       cacheCorpo.set(ck, geo);
     }
@@ -353,4 +354,53 @@ export function assetParado(obj, { usaEtapa = true, anda = true, atualiza = true
   let din = false;
   obj.traverse((o) => { if ((anda && o.userData.wheelRadius) || o.userData.dinamico) din = true; });
   return !din;
+}
+
+// V7.1: asset animado que diz o que se mexe (`userData.mexem`: os grupos/malhas que update/setProgress giram, movem,
+// escalam ou repintam) também junta em lote: o resto do objeto funde como um asset parado e cada nó da lista funde o
+// que leva dentro (corpo rígido, o lote vai junto com ele). Malha que troca de material/visibilidade entra na lista
+// ela mesma (não tem filhos para fundir). Mesma imagem: só as peças que não mudam entre si são juntadas.
+export function fundivelComMoveis(obj, { anda = true } = {}) {
+  if (!Array.isArray(obj.userData.mexem) || (anda && obj.userData.andar) || obj.userData.offsetAncora) return false;
+  let din = false;
+  obj.traverse((o) => { if ((anda && o.userData.wheelRadius) || o.userData.dinamico) din = true; });
+  return !din;
+}
+export function fundirComPartesMoveis(raiz, { chave = null } = {}) {
+  const mexem = raiz.userData.mexem.filter(Boolean);
+  raiz.updateMatrixWorld(true);
+  let n = fundirMantendoCaixa(raiz, new Set(mexem), chave && `${chave}|fixo`);
+  mexem.forEach((m, i) => {
+    // nó girado em ângulo "torto" (ex.: porta já aberta): a caixa do lote giraria maior que a das peças; fica como está
+    if (!alinhado(M.copy(raiz.matrixWorld).invert().multiply(m.matrixWorld))) return;
+    n += fundirMantendoCaixa(m, new Set(mexem.filter((x) => x !== m)), chave && `${chave}|mexe${i}`);
+  });
+  return n;
+}
+// rotação só de múltiplos de 90° (cada eixo vai para um eixo): a caixa alinhada gira sem crescer
+function alinhado(m) {
+  const e = m.elements;
+  for (let c = 0; c < 3; c++) {
+    const v = [e[c * 4], e[c * 4 + 1], e[c * 4 + 2]]; const l = Math.hypot(...v) || 1;
+    if (v.filter((x) => Math.abs(x / l) > 1e-6).length > 1) return false;
+  }
+  return true;
+}
+// funde como fundirEstatico e devolve aos lotes novos a caixa das peças que entraram neles (Box3 de cada peça como
+// o setFromObject mede), para sceneryBox, pegadas e enquadramento medirem o objeto igual a antes de fundir
+const CX = new THREE.Box3();
+function fundirMantendoCaixa(raiz, excluir, chave) {
+  raiz.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(raiz.matrixWorld).invert();
+  const pecas = [];
+  const visitar = (o) => { for (const f of o.children) { if (excluir.has(f)) continue; if (f.isMesh && !f.isInstancedMesh && f.geometry) pecas.push(f); visitar(f); } };
+  visitar(raiz);
+  const caixas = pecas.map((f) => { if (!f.geometry.boundingBox) f.geometry.computeBoundingBox(); return CX.copy(f.geometry.boundingBox).applyMatrix4(M.multiplyMatrices(inv, f.matrixWorld)).clone(); });
+  const antes = new Set(raiz.children);
+  const n = fundirEstatico(raiz, { excluir, chave });
+  if (!n) return 0;
+  const caixa = new THREE.Box3();
+  pecas.forEach((f, i) => { if (!f.parent) caixa.union(caixas[i]); }); // as que saíram foram para os lotes
+  for (const f of raiz.children) if (!antes.has(f) && f.userData.lote) f.geometry.boundingBox = caixa.clone();
+  return n;
 }

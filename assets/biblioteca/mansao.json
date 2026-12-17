@@ -1,0 +1,1020 @@
+{
+ "id": "mansao",
+ "nome": "Mansão moderna",
+ "categoria": "casas",
+ "descricao": "Mansão moderna de dois andares: sala toda de vidro com móveis, laje em balanço, varanda, garagem de pedra, brise de madeira e painéis solares",
+ "cores": {
+  "principal": "#f4f2ee"
+ },
+ "variantes": {
+  "bege": {
+   "principal": "#efe3cf"
+  },
+  "cinza": {
+   "principal": "#d9dcdf"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.25,
+    11
+   ],
+   "pos": [
+    0,
+    0,
+    -0.25
+   ],
+   "cor": "#d8d0c2",
+   "nome": "base"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    10.4,
+    0.05,
+    2.2
+   ],
+   "pos": [
+    -2.2,
+    0.25,
+    4
+   ],
+   "cor": "#b07a46",
+   "nome": "terraco"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    0.13,
+    0.45
+   ],
+   "pos": [
+    2.35,
+    0,
+    5.47
+   ],
+   "cor": "#d8d0c2"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.3,
+    0.03,
+    2.25
+   ],
+   "pos": [
+    2.35,
+    0.25,
+    4.1
+   ],
+   "cor": "#efe9df"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    10,
+    3.3,
+    4.2
+   ],
+   "pos": [
+    -2,
+    0.25,
+    -2.9
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    3.3,
+    3.8
+   ],
+   "pos": [
+    -6.85,
+    0.25,
+    1.1
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9.6,
+    0.03,
+    3.8
+   ],
+   "pos": [
+    -2,
+    0.25,
+    1.1
+   ],
+   "cor": "#e8e4dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9.4,
+    3.2,
+    0.05
+   ],
+   "pos": [
+    -2.2,
+    0.28,
+    -0.77
+   ],
+   "cor": "#8a5a3b"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    3.1,
+    0.06
+   ],
+   "pos": [
+    -6.6,
+    0.3,
+    -0.72
+   ],
+   "cor": "#6e452c",
+   "repetir": {
+    "n": 16,
+    "passo": [
+     0.55,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.42,
+    0.9
+   ],
+   "pos": [
+    -3,
+    0.28,
+    0.2
+   ],
+   "cor": "#cfcac2",
+   "arredondar": 0.08
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.55,
+    0.22
+   ],
+   "pos": [
+    -3,
+    0.6,
+    -0.2
+   ],
+   "cor": "#cfcac2",
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.62,
+    0.9
+   ],
+   "pos": [
+    -4.6,
+    0.28,
+    0.2
+   ],
+   "cor": "#bdb7ae",
+   "arredondar": 0.05,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     3.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.6,
+    0.02,
+    2.2
+   ],
+   "pos": [
+    -3,
+    0.28,
+    1.1
+   ],
+   "cor": "#5b6b7a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.35,
+    0.6
+   ],
+   "pos": [
+    -3,
+    0.3,
+    1.25
+   ],
+   "cor": "#3e2f25",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -1.2,
+     3.55,
+     1.2
+    ],
+    [
+     -1.2,
+     2.65,
+     1.2
+    ]
+   ],
+   "raio": 0.012,
+   "cor": "#222222",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 0.28,
+   "pos": [
+    -1.2,
+    2.38,
+    1.2
+   ],
+   "cor": "#fff3c4",
+   "raioTopo": 0.06,
+   "brilho": 2,
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.25,
+   "altura": 0.55,
+   "pos": [
+    -6.1,
+    0.28,
+    2.4
+   ],
+   "cor": "#e0dcd5",
+   "raioTopo": 0.3
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.45,
+   "pos": [
+    -6.1,
+    1.25,
+    2.4
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1,
+    1.35,
+    1
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8.4,
+    3.2,
+    0.04
+   ],
+   "pos": [
+    -2.5,
+    0.3,
+    3
+   ],
+   "cor": "#a8d8f0",
+   "opacidade": 0.38,
+   "brilho": 1,
+   "metal": 0.4,
+   "nome": "vidro"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    3.25,
+    0.09
+   ],
+   "pos": [
+    -6.65,
+    0.28,
+    3
+   ],
+   "cor": "#2b2f33",
+   "metal": 0.6,
+   "repetir": {
+    "n": 8,
+    "passo": [
+     1.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8.5,
+    0.08,
+    0.09
+   ],
+   "pos": [
+    -2.5,
+    0.27,
+    3
+   ],
+   "cor": "#2b2f33",
+   "metal": 0.6,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     3.2,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.3,
+    3.3,
+    0.3
+   ],
+   "pos": [
+    2.35,
+    0.25,
+    2.85
+   ],
+   "cor": "#a9743f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.95,
+    2.75,
+    0.05
+   ],
+   "pos": [
+    2.35,
+    0.25,
+    3.02
+   ],
+   "cor": "#5d3b22"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    1.2,
+    0.06
+   ],
+   "pos": [
+    2.68,
+    0.95,
+    3.07
+   ],
+   "cor": "#c9a14a",
+   "metal": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.22,
+    0.03
+   ],
+   "pos": [
+    2.35,
+    3,
+    3.03
+   ],
+   "cor": "#c9a14a",
+   "metal": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.2,
+    3,
+    8
+   ],
+   "pos": [
+    5.1,
+    0.25,
+    -1
+   ],
+   "cor": "#cfc6b8",
+   "nome": "garagem"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.22,
+    0.04,
+    8.02
+   ],
+   "pos": [
+    5.1,
+    1.2,
+    -1
+   ],
+   "cor": "#b7ad9d",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.75,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    2.4,
+    0.05
+   ],
+   "pos": [
+    5.1,
+    0.25,
+    3
+   ],
+   "cor": "#5f6368",
+   "metal": 0.3
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.03,
+    0.07
+   ],
+   "pos": [
+    5.1,
+    0.6,
+    3.01
+   ],
+   "cor": "#45494d",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0.4,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.3,
+    0.1
+   ],
+   "pos": [
+    3.3,
+    2,
+    3.04
+   ],
+   "cor": "#fff3c4",
+   "brilho": 2,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     3.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    15,
+    0.3,
+    9.5
+   ],
+   "pos": [
+    -0.2,
+    3.55,
+    -0.25
+   ],
+   "cor": "#fbfbf9",
+   "nome": "laje"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "altura": 3.3,
+   "pos": [
+    -7.2,
+    0.25,
+    4.2
+   ],
+   "cor": "#ffffff",
+   "metal": 0.2,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     3.3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 0.02,
+   "pos": [
+    -6,
+    3.53,
+    3.8
+   ],
+   "cor": "#fff3c4",
+   "brilho": 2,
+   "repetir": {
+    "n": 7,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    13.4,
+    3.1,
+    3.4
+   ],
+   "pos": [
+    0.5,
+    3.85,
+    -2.9
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    3.1,
+    3
+   ],
+   "pos": [
+    -6.05,
+    3.85,
+    0.3
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     13.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12.8,
+    3,
+    0.05
+   ],
+   "pos": [
+    0.5,
+    3.88,
+    -1.17
+   ],
+   "cor": "#d9c3a5"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    0.5,
+    2.2
+   ],
+   "pos": [
+    -2.5,
+    3.88,
+    0
+   ],
+   "cor": "#f5f5f5",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.3,
+    1.1,
+    0.12
+   ],
+   "pos": [
+    -2.5,
+    3.88,
+    -1.05
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.02,
+    0.08,
+    1.2
+   ],
+   "pos": [
+    -2.5,
+    4.36,
+    0.45
+   ],
+   "cor": "#4f7cac"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 0.45,
+   "pos": [
+    -4.1,
+    3.88,
+    -0.6
+   ],
+   "cor": "#3e2f25",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     3.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12.6,
+    3,
+    0.04
+   ],
+   "pos": [
+    0.5,
+    3.9,
+    1.8
+   ],
+   "cor": "#a8d8f0",
+   "opacidade": 0.38,
+   "brilho": 1,
+   "metal": 0.4,
+   "nome": "vidro"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    3.05,
+    0.09
+   ],
+   "pos": [
+    -5.8,
+    3.88,
+    1.8
+   ],
+   "cor": "#2b2f33",
+   "metal": 0.6,
+   "repetir": {
+    "n": 10,
+    "passo": [
+     1.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    3,
+    0.15
+   ],
+   "pos": [
+    3.6,
+    3.9,
+    1.97
+   ],
+   "cor": "#a9743f",
+   "repetir": {
+    "n": 14,
+    "passo": [
+     0.25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.6,
+    1.05,
+    0.03
+   ],
+   "pos": [
+    -0.2,
+    3.85,
+    4.45
+   ],
+   "cor": "#cfeefc",
+   "opacidade": 0.3
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    1.05,
+    2.6
+   ],
+   "pos": [
+    -7.5,
+    3.85,
+    3.15
+   ],
+   "cor": "#cfeefc",
+   "opacidade": 0.3,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     14.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 1.1,
+   "pos": [
+    -7.5,
+    3.85,
+    4.45
+   ],
+   "cor": "#c7cfd4",
+   "metal": 1,
+   "repetir": {
+    "n": 8,
+    "passo": [
+     2.085,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -7.5,
+     4.95,
+     1.9
+    ],
+    [
+     -7.5,
+     4.95,
+     4.45
+    ],
+    [
+     7.1,
+     4.95,
+     4.45
+    ],
+    [
+     7.1,
+     4.95,
+     1.9
+    ]
+   ],
+   "raio": 0.035,
+   "cor": "#c7cfd4",
+   "metal": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.2,
+    0.35,
+    7.2
+   ],
+   "pos": [
+    0.5,
+    6.95,
+    -1.1
+   ],
+   "cor": "#fbfbf9",
+   "nome": "cobertura"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.24,
+    0.06,
+    7.24
+   ],
+   "pos": [
+    0.5,
+    7.2,
+    -1.1
+   ],
+   "cor": "#2b2f33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.02,
+   "pos": [
+    -5,
+    6.93,
+    2.2
+   ],
+   "cor": "#fff3c4",
+   "brilho": 2,
+   "repetir": {
+    "n": 6,
+    "passo": [
+     2.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.05,
+    1
+   ],
+   "pos": [
+    -4.2,
+    7.45,
+    -3.2
+   ],
+   "cor": "#1a3a6b",
+   "metal": 0.6,
+   "giro": [
+    -15,
+    0,
+    0
+   ],
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.25,
+    0.06
+   ],
+   "pos": [
+    -4.2,
+    7.3,
+    -2.75
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.8,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    1,
+    1.5
+   ],
+   "pos": [
+    4.5,
+    7.3,
+    -3.2
+   ],
+   "cor": "#e0e0e0"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.35,
+   "pos": [
+    -7.2,
+    0.55,
+    5
+   ],
+   "cor": "#3f8f3a",
+   "achatar": [
+    1.2,
+    0.8,
+    1
+   ],
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.45,
+   "pos": [
+    -7,
+    0,
+    5.75
+   ],
+   "cor": "#2b2f33",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    -7,
+    0.5,
+    5.75
+   ],
+   "cor": "#fff3c4",
+   "brilho": 2,
+   "repetir": {
+    "n": 8,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

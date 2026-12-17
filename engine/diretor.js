@@ -239,7 +239,8 @@ export function aplicarDiretor(sb, { textoDaCena, palavras = [], mundo = {}, ele
       if (!p) { const base = (mundo.personagens || []).find((x) => x.id === nar); p = { id: nar, ...(base?.acoes ? { acoes: JSON.parse(JSON.stringify(base.acoes)) } : {}) }; (c.personagens ||= []).push(p); }
       const t = sem(texto);
       // vira para a câmera quando ela termina de chegar (na transição contínua ela ainda está deslizando no início)
-      if (!(p.viraPara || []).length && !(p.movimentos || []).length) p.viraPara = [{ em: +(c.inicio + (desliza ? 0.95 : 0.02)).toFixed(2), alvo: 'camera' }];
+      if (!(sb.versao>=7 && (c.camera?.ombro || c.camera?.preservarGiro || p.olhaPara || (p.giro!==undefined && ['fixa','chaves','travelling'].includes(c.camera?.tipo)))) &&
+        !(p.viraPara || []).length && !(p.movimentos || []).length) p.viraPara = [{ em: +(c.inicio + (desliza ? 0.95 : 0.02)).toFixed(2), alvo: 'camera' }];
       const reage = (p.acoes || []).some((a) => a.reacao); // V7: a reação manda no corpo e no rosto
       const jaTem = reage || (p.acoes || []).some((a) => (a.camada || 0) >= 2);
       if (!jaTem) {
@@ -337,7 +338,7 @@ const DIM_COMODO7 = {
 // objetos de parede e a distância da origem deles até a parede (m)
 const PAREDE7 = { tomada: 0.03, interruptor: 0.03, quadro_luz: 0.08, quadro: 0.04, relogio_parede: 0.05 };
 // V7: onde cada objeto de problema acontece de verdade (só troca um cenário aberto; um interior escolhido fica)
-const INTERNOS7 = new Set(['interior', 'cozinha', 'banheiro', 'quarto', 'sala_de_estar', 'apartamento', 'escritorio', 'lavanderia', 'garagem', 'oficina', 'laboratorio', 'sala_de_aula', 'sala_de_jantar', 'home_office', 'consultorio_dentista', 'sala_de_jogos', 'quarto_casal', 'mercadinho']);
+const INTERNOS7 = new Set(['interior', 'cozinha', 'banheiro', 'quarto', 'sala_de_estar', 'apartamento', 'escritorio', 'lavanderia', 'garagem', 'oficina', 'laboratorio', 'sala_de_aula', 'sala_de_jantar', 'home_office', 'consultorio_dentista', 'sala_de_jogos', 'quarto_casal', 'mercadinho', 'cozinha_restaurante', 'loja_eletronicos', 'sala_de_reuniao', 'vestiario', 'sala_de_servidores', 'atelie_costura']);
 function LUGAR_DO_OBJETO7(o) {
   if (o.asset === 'agua_subindo') return ehLugar7(o) ? null : 'banheiro';
   if (o.asset === 'choque_eletrico') return 'sala_de_estar';

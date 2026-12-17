@@ -1,0 +1,423 @@
+{
+ "id": "carrinho_pipoca",
+ "nome": "Carrinho de pipoca",
+ "categoria": "objetos",
+ "descricao": "Carrinho de pipoqueiro com vitrine de vidro cheia de pipoca, toldo listrado e rodas",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5"
+  },
+  "verde": {
+   "principal": "#43a047"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.25,
+   "altura": 0.05,
+   "lados": 16,
+   "pos": [
+    0.5,
+    0.25,
+    -0.02
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#424242",
+   "nome": "rodas"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.25,
+   "altura": 0.05,
+   "lados": 16,
+   "pos": [
+    -0.45,
+    0.25,
+    -0.02
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#424242",
+   "nome": "rodas"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.07,
+   "lados": 10,
+   "pos": [
+    0.515,
+    0.25,
+    -0.02
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#bdbdbd"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.07,
+   "lados": 10,
+   "pos": [
+    -0.445,
+    0.25,
+    -0.02
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#bdbdbd"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.25,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    -0.2
+   ],
+   "cor": "#757575",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.5,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.902,
+    0.08,
+    0.552
+   ],
+   "pos": [
+    0,
+    0.55,
+    0
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.86,
+    0.5,
+    0.51
+   ],
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "cor": "#e1f5fe",
+   "opacidade": 0.3,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.025,
+    0.5,
+    0.025
+   ],
+   "pos": [
+    -0.42,
+    0.75,
+    -0.245
+   ],
+   "cor": "#bdbdbd",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.84,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.025,
+    0.5,
+    0.025
+   ],
+   "pos": [
+    -0.42,
+    0.75,
+    0.245
+   ],
+   "cor": "#bdbdbd",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.84,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3,
+   "achatar": [
+    1.35,
+    0.25,
+    0.75
+   ],
+   "lados": 12,
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "cor": "#fff3c4"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.045,
+   "lados": 6,
+   "pos": [
+    -0.3,
+    0.83,
+    -0.1
+   ],
+   "cor": "#fff3c4",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0.11,
+     0,
+     0.03
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.04,
+   "lados": 6,
+   "pos": [
+    -0.25,
+    0.84,
+    0.12
+   ],
+   "cor": "#ffe082",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.11,
+     0.005,
+     -0.04
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.1,
+   "altura": 0.1,
+   "lados": 12,
+   "pos": [
+    0.2,
+    0.9,
+    -0.08
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.04,
+   "lados": 8,
+   "pos": [
+    0,
+    1.2,
+    0
+   ],
+   "cor": "#fff59d",
+   "brilho": 1.2
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.3,
+   "lados": 6,
+   "pos": [
+    -0.42,
+    1.25,
+    -0.245
+   ],
+   "cor": "#bdbdbd",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.84,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.3,
+   "lados": 6,
+   "pos": [
+    -0.42,
+    1.25,
+    0.245
+   ],
+   "cor": "#bdbdbd",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.84,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.05,
+    0.65
+   ],
+   "pos": [
+    0,
+    1.55,
+    0
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.052,
+    0.652
+   ],
+   "pos": [
+    -0.42,
+    1.55,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.28,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.08,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.47,
+    0.32
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.03
+   ],
+   "pos": [
+    0,
+    1.6,
+    0
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.03,
+    0.3
+   ],
+   "pos": [
+    -0.3,
+    0.7,
+    -0.425
+   ],
+   "cor": "#757575",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.6,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.7,
+   "lados": 8,
+   "pos": [
+    0.35,
+    0.715,
+    -0.58
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#212121"
+  }
+ ]
+}

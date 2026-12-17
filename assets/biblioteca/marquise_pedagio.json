@@ -1,0 +1,316 @@
+{
+ "id": "marquise_pedagio",
+ "nome": "Cobertura de praça de pedágio",
+ "categoria": "urbano",
+ "descricao": "Cobertura de 29 m sobre 5 faixas (centros em x = -10.4, -5.2, 0, 5.2, 10.4), com colunas nas ilhas e semáforo verde em cada faixa; letreiro com \"escritas\" em z = ±4.6",
+ "cores": {
+  "principal": "#1565c0"
+ },
+ "variantes": {
+  "laranja": {
+   "principal": "#ef6c00"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    29,
+    1.3,
+    9
+   ],
+   "pos": [
+    0,
+    5.2,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.12,
+   "nome": "teto"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    29.3,
+    0.22,
+    9.3
+   ],
+   "pos": [
+    0,
+    5.1,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    29.3,
+    0.22,
+    9.3
+   ],
+   "pos": [
+    0,
+    6.4,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    -7.8,
+    0.2,
+    -3.3
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    -7.8,
+    0.2,
+    -1.75
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    -2.6,
+    0.2,
+    -3.3
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    -2.6,
+    0.2,
+    -1.75
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    2.6,
+    0.2,
+    -3.3
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    2.6,
+    0.2,
+    -1.75
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    7.8,
+    0.2,
+    -3.3
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    7.8,
+    0.2,
+    -1.75
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    13,
+    0.2,
+    -3.3
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5,
+   "pos": [
+    13,
+    0.2,
+    -1.75
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5.2,
+   "pos": [
+    -13.6,
+    0,
+    -3.3
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5.2,
+   "pos": [
+    -13.6,
+    0,
+    -1.75
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.9,
+    0.12
+   ],
+   "pos": [
+    -10.4,
+    5.4,
+    4.66
+   ],
+   "cor": "#212121",
+   "arredondar": 0.1
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3,
+   "achatar": [
+    1,
+    1,
+    0.3
+   ],
+   "pos": [
+    -10.4,
+    5.85,
+    4.74
+   ],
+   "cor": "#00e676",
+   "brilho": 1.4
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.9,
+    0.12
+   ],
+   "pos": [
+    -5.2,
+    5.4,
+    4.66
+   ],
+   "cor": "#212121",
+   "arredondar": 0.1
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3,
+   "achatar": [
+    1,
+    1,
+    0.3
+   ],
+   "pos": [
+    -5.2,
+    5.85,
+    4.74
+   ],
+   "cor": "#00e676",
+   "brilho": 1.4
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.9,
+    0.12
+   ],
+   "pos": [
+    5.2,
+    5.4,
+    4.66
+   ],
+   "cor": "#212121",
+   "arredondar": 0.1
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3,
+   "achatar": [
+    1,
+    1,
+    0.3
+   ],
+   "pos": [
+    5.2,
+    5.85,
+    4.74
+   ],
+   "cor": "#00e676",
+   "brilho": 1.4
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.9,
+    0.12
+   ],
+   "pos": [
+    10.4,
+    5.4,
+    4.66
+   ],
+   "cor": "#212121",
+   "arredondar": 0.1
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3,
+   "achatar": [
+    1,
+    1,
+    0.3
+   ],
+   "pos": [
+    10.4,
+    5.85,
+    4.74
+   ],
+   "cor": "#00e676",
+   "brilho": 1.4
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "mala_viagem",
+ "nome": "Mala de viagem de rodinhas",
+ "categoria": "transporte",
+ "descricao": "Mala de rodinhas em pé com alça telescópica, frisos, quatro rodinhas e etiqueta de bagagem",
+ "cores": {"principal": "#e53935", "friso": "#b71c1c"},
+ "variantes": {"azul": {"principal": "#1e88e5", "friso": "#0d47a1"}, "amarela": {"principal": "#fbc02d", "friso": "#f57f17"}},
+ "pecas": [
+  {"forma": "caixa", "tam": [0.42, 0.6, 0.26], "pos": [0, 0.06, 0], "cor": "$principal", "arredondar": 0.04, "nome": "corpo"},
+  {"forma": "caixa", "tam": [0.43, 0.02, 0.27], "pos": [0, 0.22, 0], "cor": "$friso", "repetir": {"n": 3, "passo": [0, 0.14, 0]}},
+  {"forma": "caixa", "tam": [0.02, 0.58, 0.27], "pos": [0, 0.07, 0], "cor": "$friso"},
+  {"forma": "tubo", "pontos": [[-0.12, 0.66, -0.1], [-0.12, 0.95, -0.1], [0.12, 0.95, -0.1], [0.12, 0.66, -0.1]], "raio": 0.012, "cor": "#455a64", "metal": 0.7, "nome": "alca"},
+  {"forma": "caixa", "tam": [0.14, 0.03, 0.04], "pos": [0, 0.66, 0], "cor": "#212121", "nome": "alca_topo"},
+  {"forma": "esfera", "raio": 0.032, "pos": [-0.17, 0.03, 0.09], "cor": "#212121", "repetir": {"n": 2, "passo": [0.34, 0, 0]}, "nome": "rodas"},
+  {"forma": "esfera", "raio": 0.032, "pos": [-0.17, 0.03, -0.09], "cor": "#212121", "repetir": {"n": 2, "passo": [0.34, 0, 0]}},
+  {"forma": "caixa", "tam": [0.07, 0.1, 0.01], "pos": [0.11, 0.42, 0.135], "cor": "#fff59d", "nome": "etiqueta"}
+ ]
+}

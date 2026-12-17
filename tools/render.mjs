@@ -1,7 +1,7 @@
 // Render do vídeo: abre o player num Chrome/Edge/Chromium sem janela, desenha cada quadro e junta com o ffmpeg.
 //
 //   node tools/render.mjs projects/<nome>              → render/video.mp4 (1080×1920) + legendas.srt
-//   node tools/render.mjs projects/<nome> --previa     → render/previa.mp4 (540×960, rápido)
+//   node tools/render.mjs projects/<nome> --previa     → render/previa.mp4 (480×854, rápido)
 //   node tools/render.mjs projects/<nome> --folha      → render/folha.jpg: UMA imagem com todas as cenas (para conferir)
 //   node tools/render.mjs projects/<nome> --quadros     → 2 PNGs por cena em render/quadros/ + a folha
 //   node tools/render.mjs projects/<nome> --conferir   → inspetor: quadros suspeitos (tela vazia/escura, principal cortado, quem fala
@@ -26,7 +26,7 @@ import { prepararStoryboard } from '../engine/padroes.js';
 import { normalizarPerfil, PERFIS } from '../engine/desempenho.js';
 import { prepararAudio } from './som/audio.mjs';
 import { etapa } from './etapas.mjs';
-import { formatarCompacto } from './formato.mjs';
+import { formatarCompacto, tamanhoSaida } from './formato.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -54,9 +54,7 @@ if (spawnSync('ffmpeg', ['-version']).status !== 0) { console.error('O ffmpeg n�
 
 const previa = flag('previa');
 const folha = flag('folha') || flag('quadros') || flag('conferir');
-const escala = previa ? 0.5 : 1;
-const W = Math.round(sb.formato.largura * escala);
-const H = Math.round(sb.formato.altura * escala);
+const { W, H } = tamanhoSaida(sb.formato, previa);
 const fps = previa ? Math.min(sb.formato.fps, 24) : sb.formato.fps;
 const qualidade = valor('qualidade') || (previa ? 'media' : sb.qualidade || 'alta');
 // V4: perfil de desempenho fixo (o vídeo precisa sair igual em qualquer máquina): --perfil, "desempenho.perfil" ou, na versão 4,

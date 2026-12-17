@@ -1,0 +1,49 @@
+{
+ "id": "marca_carimbo",
+ "nome": "Marca de carimbo",
+ "categoria": "viagem",
+ "descricao": "Marca vermelha de carimbo de entrada (deitada, 4 cm), para aparecer na página do passaporte",
+ "cores": {
+  "principal": "#d32f2f"
+ },
+ "pecas": [
+  {
+   "forma": "toro",
+   "raio": 0.018,
+   "espessura": 0.0018,
+   "pos": [
+    0,
+    0.0005,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.024,
+    0.0008,
+    0.003
+   ],
+   "pos": [
+    0,
+    0.0001,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0,
+     0.006
+    ]
+   }
+  }
+ ]
+}

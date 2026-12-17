@@ -1,0 +1,62 @@
+{
+ "id": "galho_seco",
+ "nome": "Galho comprido",
+ "categoria": "natureza",
+ "descricao": "Galho fino e seco de 1,7 m, em pé",
+ "cores": {
+  "principal": "#8d6748"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.024,
+   "altura": 0.9014,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    0,
+    0,
+    -3.1798
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.8021,
+   "pos": [
+    0.05,
+    0.9,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.012,
+   "giro": [
+    2.1434,
+    0.0669,
+    3.5738
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.011,
+   "altura": 0.283,
+   "pos": [
+    0.04,
+    1.05,
+    0
+   ],
+   "cor": "#795548",
+   "raioTopo": 0.006,
+   "giro": [
+    8.1329,
+    -2.5263,
+    -34.4636
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "id": "andador",
+ "nome": "Andador",
+ "categoria": "interior",
+ "descricao": "Andador de alumínio com rodinhas na frente e apoios de mão (hospital, idosos, fisioterapia)",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.05,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    0,
+    -0.2
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.56,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.03,
+   "lados": 12,
+   "pos": [
+    0.295,
+    0.05,
+    0.2
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#424242",
+   "nome": "rodas"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.03,
+   "lados": 12,
+   "pos": [
+    -0.265,
+    0.05,
+    0.2
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#424242",
+   "nome": "rodas"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.013,
+   "altura": 0.8,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    0.05,
+    0.2
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.56,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.013,
+   "altura": 0.8,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    0.05,
+    -0.2
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.56,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.4,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    0.84,
+    -0.2
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.56,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.011,
+   "altura": 0.4,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    0.4,
+    -0.2
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.56,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.56,
+   "lados": 8,
+   "pos": [
+    0.28,
+    0.55,
+    0.2
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.27,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.15,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    0.845,
+    -0.19
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.56,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

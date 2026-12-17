@@ -2,10 +2,13 @@
 // Escala real (metros). Frente para +Z. Coisas que se mexem têm update(t); etapas têm setProgress.
 
 import * as THREE from 'three';
-import { register, bx, cyl, ball, mesh, gableRoof } from './kit.js';
+import { register, bx, cyl, ball, mesh, cylinder, gableRoof, versaoDoCenario } from './kit.js';
 import { placaTexto } from './texto.js';
 import { quadrupede } from './animais.js';
 import { geometriasEspecie } from '../../engine/vegetacao.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x));
@@ -66,7 +69,7 @@ register('banca_jornal', {
     bx(g, p.cor, 2.4, 2.3, 1.6, 0, 0, 0, 0.05); bx(g, '#eceff1', 2.7, 0.12, 2.0, 0, 2.3, 0.15, 0.03);
     const cores = ['#e53935', '#1e88e5', '#fdd835', '#8e24aa', '#43a047', '#fb8c00'];
     for (let i = 0; i < 12; i++) bx(g, cores[i % 6], 0.26, 0.34, 0.02, -0.9 + (i % 6) * 0.36, 0.7 + Math.floor(i / 6) * 0.5, 0.81, 0.01);
-    placaTexto(g, 'REVISTAS', 2.2, 0.35, { cor: '#ffffff', fundo: '#c62828', pos: [0, 2.0, 0.82] });
+    placaTexto(g, 'REVISTAS', 2.2, 0.35, { cor: '#ffffff', fundo: '#c62828', pos: [0, 2.0, versaoDoCenario() >= 7 ? 0.806 : 0.82] }); // V7.2: placa colada na banca
   },
 });
 
@@ -109,7 +112,9 @@ register('cata_vento', {
     bx(g, '#757575', 0.5, 0.5, 0.5, 0, 7.9, 0, 0.03);
     const rotor = new THREE.Group(); rotor.position.set(0, 8.15, 0.4); g.add(rotor);
     for (let i = 0; i < 12; i++) { const pa = new THREE.Group(); pa.rotation.z = (i / 12) * TAU; rotor.add(pa); bx(pa, i % 2 ? '#eceff1' : '#cfd8dc', 0.28, 1.4, 0.03, 0, 0.3, 0, 0.01).rotation.y = 0.4; }
-    const cauda = bx(g, '#e53935', 0.04, 0.9, 1.4, 0, 7.8, -1.2, 0.02);
+    const v7 = versaoDoCenario() >= 7; // V7.2: leme e rotor presos na caixa (ficavam soltos no ar)
+    const cauda = v7 ? bx(g, '#e53935', 0.04, 0.9, 1.7, 0, 7.8, -1.05, 0.02) : bx(g, '#e53935', 0.04, 0.9, 1.4, 0, 7.8, -1.2, 0.02);
+    if (v7) mesh(cylinder(0.1, 0.1, 0.22, 10), '#757575', { pos: [0, 8.15, 0.32], rot: [Math.PI / 2, 0, 0], parent: g });
     void cauda;
     g.userData.update = (t) => { rotor.rotation.z = -t * p.velocidade * TAU * 0.3; };
   },
@@ -147,6 +152,7 @@ register('balanco', {
     const assentos = [];
     for (const x of [-0.75, 0.75]) { const piv = new THREE.Group(); piv.position.set(x, 2.5, 0); g.add(piv); for (const dx of [-0.22, 0.22]) cyl(piv, '#9e9e9e', 0.008, 0.008, 1.95, dx, -1.95, 0, 4); bx(piv, '#1e88e5', 0.55, 0.05, 0.25, 0, -2.0, 0, 0.02); assentos.push(piv); }
     g.userData.update = (t) => { if (!p.balanca) return; assentos.forEach((a, i) => { a.rotation.x = Math.sin(t * 2.2 + i * 1.7) * 0.45; }); };
+    g.userData.mexem = assentos; // V7.3 (engine/assentos.js): quem senta no balanço vai junto com o assento
   },
 });
 register('escorregador', {
@@ -190,7 +196,7 @@ register('andaime', {
     const n = Math.max(2, Math.round(p.largura / 2));
     for (let i = 0; i <= n; i++) for (const z of [0, 1.1]) cyl(g, '#78909c', 0.03, 0.03, p.andares * 2 + 1, -p.largura / 2 + (i * p.largura) / n, 0, z, 6);
     for (let a = 1; a <= p.andares; a++) {
-      bx(g, '#a1887f', p.largura, 0.05, 1.0, 0, a * 2, 0.55, 0.01);
+      bx(g, '#a1887f', p.largura, 0.05, versaoDoCenario() >= 7 ? 1.1 : 1.0, 0, a * 2, 0.55, 0.01); // V7.2: prancha até os tubos (não flutua)
       bx(g, '#ff9800', p.largura, 0.04, 0.04, 0, a * 2 + 1, 1.1, 0.01);
       for (let i = 0; i < n; i++) { const d = bx(g, '#90a4ae', 0.03, 2.8, 0.03, -p.largura / 2 + ((i + 0.5) * p.largura) / n, a * 2 - 2, 0, 0); d.rotation.z = (i % 2 ? 1 : -1) * 0.8; d.position.y = a * 2 - 1; }
     }
@@ -347,3 +353,5 @@ register('arvore', {
     g.userData.update = (t) => { r.rotation.z = Math.sin(t * 1.4 + p.variacao) * 0.012; r.rotation.x = Math.cos(t * 1.1) * 0.008; };
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

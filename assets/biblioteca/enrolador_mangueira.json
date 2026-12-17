@@ -1,0 +1,351 @@
+{
+ "id": "enrolador_mangueira",
+ "nome": "Enrolador de mangueira",
+ "categoria": "objetos",
+ "descricao": "Carretel de mangueira de jardim com manivela, mangueira enrolada e esguicho no chão",
+ "cores": {
+  "principal": "#43a047"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5"
+  },
+  "vermelho": {
+   "principal": "#e53935"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.03,
+    0.46
+   ],
+   "pos": [
+    -0.25,
+    0,
+    0
+   ],
+   "cor": "#37474f",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.5,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.336,
+   "lados": 6,
+   "pos": [
+    -0.25,
+    0.03,
+    0.2
+   ],
+   "giro": [
+    -36.5289,
+    0,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.336,
+   "lados": 6,
+   "pos": [
+    -0.25,
+    0.03,
+    -0.2
+   ],
+   "giro": [
+    36.5289,
+    0,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.336,
+   "lados": 6,
+   "pos": [
+    0.25,
+    0.03,
+    0.2
+   ],
+   "giro": [
+    -36.5289,
+    0,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.336,
+   "lados": 6,
+   "pos": [
+    0.25,
+    0.03,
+    -0.2
+   ],
+   "giro": [
+    36.5289,
+    0,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.45,
+   "lados": 6,
+   "pos": [
+    -0.25,
+    0.3,
+    0
+   ],
+   "cor": "#37474f",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.5,
+   "lados": 8,
+   "pos": [
+    0.25,
+    0.75,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.56,
+   "lados": 8,
+   "pos": [
+    0.28,
+    0.3,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 0.03,
+   "lados": 16,
+   "pos": [
+    0.23,
+    0.3,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "$principal",
+   "nome": "carretel"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 0.03,
+   "lados": 16,
+   "pos": [
+    -0.2,
+    0.3,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "$principal",
+   "nome": "carretel"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.12,
+   "altura": 0.4,
+   "lados": 12,
+   "pos": [
+    0.2,
+    0.3,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "$principal",
+   "nome": "carretel"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.135,
+   "espessura": 0.02,
+   "lados": 10,
+   "pos": [
+    -0.165,
+    0.3,
+    0
+   ],
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "cor": "#ffb300",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.047,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.17,
+   "espessura": 0.02,
+   "lados": 12,
+   "pos": [
+    -0.14,
+    0.3,
+    0
+   ],
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "cor": "#ffb300",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0.3,
+    0.3,
+    0
+   ],
+   "cor": "#e53935",
+   "nome": "manivela",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.06,
+   "lados": 8,
+   "pos": [
+    0.3,
+    0.41,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "cor": "#212121",
+   "nome": "manivela"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.05,
+     0.14,
+     0.1
+    ],
+    [
+     0.1,
+     0.03,
+     0.32
+    ],
+    [
+     0.25,
+     0.016,
+     0.55
+    ],
+    [
+     0.5,
+     0.016,
+     0.66
+    ],
+    [
+     0.7,
+     0.016,
+     0.6
+    ]
+   ],
+   "raio": 0.016,
+   "cor": "#ffb300"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.15,
+   "lados": 8,
+   "pos": [
+    0.7,
+    0.022,
+    0.6
+   ],
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "cor": "#e53935"
+  }
+ ]
+}

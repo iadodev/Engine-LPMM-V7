@@ -14,17 +14,40 @@ Princípio central: **cada frase tem que dar um motivo para ouvir a próxima.** 
 
 ### Tempos de referência
 
-A voz fala cerca de **2,6 palavras por segundo** (confirme depois de gerar o áudio).
+Planeje **2,8 palavras por segundo**, com as pausas incluídas. Nos 18 vídeos com MP4 final e palavras alinhadas em 16/12, foram 5.993 palavras em 2.164,7 s, medidos pelo FFprobe. A duração do áudio gerado prevalece. Veja [a amostra](../verificacao/v74/uso.json).
 
-| Vídeo | Palavras | Capítulos | Cenas (3–5 s cada) |
+### Faça a cena mudar antes de cortar
+
+Nas [sete referências](../REFERENCIAS_V6.md), o problema aparece entre o primeiro quadro e o segundo segundo. Teste um primeiro quadro que deixe a tentativa clara até no mudo. Mostre o efeito no objeto, a reação e só depois o nome da peça. Se a água já sobe dentro de casa, acompanhe a subida até descobrir a fresta. Aproxime a câmera para mostrar a causa e abra para revelar a consequência.
+
+A cada 4 ou 5 s, reveja o que mudou além da câmera. Agrupe duas ou três dessas mudanças numa virada maior. Depois da metade, faça a solução gerar uma consequência inesperada. Na reta final, recupere um detalhe da abertura, prove a solução em ação e dê uma escolha simples. São hipóteses de edição. Não há dados de abandono do público.
+
+Para revisar, marque no storyboard a palavra-chave em `promessa` e, na cena que a resolve, descreva a prova em `resposta`. O validador também compara os verbos da fala com as ações programadas. Confira os alertas nas tiras. Em temas reais, registre a fonte de cada afirmação verificável em ideia.md antes de gravar.
+
+| Vídeo | Palavras | Capítulos | Planos sugeridos |
 |---|---|---|---|
-| 30 s | ~75 | 3 | 7–9 |
-| 45 s | ~115 | 4 | 10–13 |
-| 60 s | ~155 | 5 | 13–18 |
-| 90 s | ~235 | 6–7 | 20–27 |
-| 3 min | ~470 | 10–12 | 40–55 |
+| 30 s | 84 | 3 | 5–7 |
+| 45 s | 126 | 4 | 7–9 |
+| 60 s | 168 | 5 | 9–12 |
+| 90 s | 252 | 6–7 | 13–18 |
+| 3 min | 504 | 10–12 | 26–36 |
 
 ## Gancho: fórmulas que funcionam (escolha uma e adapte ao tema)
+
+### Gancho de contraste (padrão nº 1: medido em 7 shorts explicativos de referência, dez. 2026)
+**"Se você [faz o jeito óbvio/ingênuo], você não tem [o que esperava]. Você tem [desastre absurdo e engraçado]."** + **"Isso porque [porquê em uma frase]."**
+- Fica pronto em **6 a 10 s**, em 2 frases. A 1ª frase já mostra a ação ingênua; a 2ª vira tudo do avesso com humor.
+- O desastre é **físico e visual** (a casa escorrega morro abaixo, o vizinho vira cliente do pronto-socorro), nunca abstrato.
+- Os ganchos fracos do lote não tinham contraste ("se você precisa subir muitos andares… vai cansar", "dois times e uma bola já é uma partida"): sem "não tem X, tem Y", não há surpresa. **Sempre use o contraste.**
+- Exemplos nossos: "Se você enche a piscina direto no buraco, você não tem uma piscina. Você tem um lamaçal de luxo." / "Se você liga o motor direto na bateria, você não tem um carro elétrico. Você tem um churrasco de fios."
+
+### Como os de referência seguram até o fim (aplique junto)
+- **Batida fixa** a cada 12 a 18 s: "Mas [novo problema]" → "Então você [solução]" → "Esse é o [termo]". De 8 a 12 termos por vídeo de 2:20 a 3:00.
+- **Bordão de desastre**: um mesmo final cômico repetido em todo erro do vídeo ("e lá se vai a sua casa", "e você pega um atalho pro térreo"). O público aprende e espera a próxima. Escolha um por vídeo.
+- **Escalada de absurdo**: cada desastre é maior ou mais criativo que o anterior; objetos ganham vontade própria ("o forro resolve tomar banho com você").
+- **"É por isso que…"** a cada 2 ou 3 batidas, ligando ao que a pessoa já viu na rua ou em casa (cano no telhado, escadinha de concreto no barranco, quatro sombras no jogo noturno). É o momento "ah, então é isso", e faz comentar.
+- **Fecho em 3 tempos**: lista rápida "Coloque [X], [Y] e [Z]" (montagem dos detalhes que sobraram) → "Parabéns, você construiu [a coisa]." → "Comenta [PALAVRA do tema] e segue o MundoModelado."
+- Calcule o texto pela tabela acima e ajuste pelo áudio.
 
 - **Crença contrariada:** "Quase todo mundo erra isso sobre {tema}."
 - **Pergunta com tensão:** "Por que {coisa comum} não {consequência óbvia}?"
@@ -102,7 +125,8 @@ Uma corrente de erros curtos, cada um com consequência na hora e a correção e
   - Correção: "**Então você** …" + "**Esse é o** [termo]" (o termo fica amarelo na legenda sozinho).
   - Explicação: "**É por isso que** …" (uma frase, verdadeira e simples).
   - Fecho fixo: "**Parabéns, você construiu** [a coisa]." + "**Comente** [PALAVRA]" (painel COMENTE no topo).
-- **Ritmo:** 3,4 a 3,8 palavras por segundo (voz em `--velocidade 1.2`), 10 a 15 batidas de 7 a 9 s, vídeo de 1:45 a 3:00.
+- **Abertura:** sempre o gancho de contraste ("Se você… você não tem… Você tem…"), descrito no início deste documento.
+- A velocidade da voz varia. Cronometre a locução e confira as viradas nas imagens.
 - **No vídeo:** cada erro no lugar real (banheiro, sala, rua), o mascote reage à consequência (`"reacao"`), setas de força com número quando a física importa (`"tipo": "forca"`), pílula com o nome do termo (`"tipo": "rotulo"`).
 - **Atalho:** `npm run esboco -- projects/<nome> --estrutura corrente_de_erros --comente PALAVRA` já marca as reações nas frases de erro e põe o COMENTE na última cena; depois é só ajustar objetos e tempos.
 - Exemplo curto: `projects/demo-v7` (encanamento: banheiro alagado, sifão, choque, enchente).

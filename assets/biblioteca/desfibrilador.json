@@ -1,0 +1,321 @@
+{
+ "id": "desfibrilador",
+ "nome": "Desfibrilador",
+ "categoria": "interior",
+ "descricao": "Desfibrilador com tela de batimentos e duas pás, sobre carrinho de emergência com gavetas",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.03,
+   "lados": 10,
+   "pos": [
+    -0.2,
+    0.04,
+    0.15
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.03,
+   "lados": 10,
+   "pos": [
+    -0.2,
+    0.04,
+    -0.18
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.05,
+    0.42
+   ],
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.5,
+    0.4
+   ],
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "cor": "#eceff1",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.13,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.155,
+    0.2
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.155,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.02,
+    0.025
+   ],
+   "pos": [
+    0,
+    0.25,
+    0.21
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.155,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.03,
+    0.42
+   ],
+   "pos": [
+    0,
+    0.63,
+    0
+   ],
+   "cor": "#90a4ae",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.36,
+    0.22,
+    0.26
+   ],
+   "pos": [
+    0,
+    0.66,
+    -0.02
+   ],
+   "cor": "#fb8c00",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.11,
+    0.012
+   ],
+   "pos": [
+    -0.07,
+    0.72,
+    0.11
+   ],
+   "cor": "#1b5e20",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.012,
+    0.012
+   ],
+   "pos": [
+    -0.07,
+    0.77,
+    0.12
+   ],
+   "cor": "#76ff03",
+   "brilho": 1.5,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.012,
+   "lados": 8,
+   "pos": [
+    0.05,
+    0.8,
+    0.11
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fdd835",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.04,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.014,
+   "lados": 10,
+   "pos": [
+    0.1,
+    0.72,
+    0.11
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.12,
+    0.06
+   ],
+   "pos": [
+    -0.21,
+    0.69,
+    0.03
+   ],
+   "cor": "#424242",
+   "nome": "pas",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.12,
+    0.06
+   ],
+   "pos": [
+    0.21,
+    0.69,
+    0.03
+   ],
+   "cor": "#424242",
+   "nome": "pas",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.21,
+     0.8,
+     0.03
+    ],
+    [
+     -0.29,
+     0.88,
+     -0.05
+    ],
+    [
+     -0.15,
+     0.86,
+     -0.15
+    ]
+   ],
+   "raio": 0.008,
+   "cor": "#212121"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.21,
+     0.8,
+     0.03
+    ],
+    [
+     0.29,
+     0.88,
+     -0.05
+    ],
+    [
+     0.15,
+     0.86,
+     -0.15
+    ]
+   ],
+   "raio": 0.008,
+   "cor": "#212121"
+  }
+ ]
+}

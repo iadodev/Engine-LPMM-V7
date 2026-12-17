@@ -8,9 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { SCENERY, makeScenery, PRESETS, CLIPS, EXPRESSIONS, GROUPS, JOINTS, SKIES, HELD_ITEMS, HAT_TYPES } from '../assets/index.js';
+import { SCENERY, makeScenery, sceneryBox, PRESETS, CLIPS, EXPRESSIONS, GROUPS, JOINTS, SKIES, HELD_ITEMS, HAT_TYPES } from '../assets/index.js';
 import { MATERIAIS } from '../engine/fluxos.js';
 import { prepararStoryboard, tempoAbs } from '../engine/padroes.js';
+import { definirVersaoCenario } from '../assets/scenery/kit.js';
+import { revisarRitmo74 } from '../engine/inspetor.js';
+import { corpos74 } from '../engine/orcamento74.js';
 import { MAX_CORPOS } from '../engine/fisica.js';
 import { expandirV5 } from '../engine/geradores.js';
 import { formatarCompacto } from './formato.mjs';
@@ -18,10 +21,12 @@ import { normalizarPerfil, PERFIS_NOMES } from '../engine/desempenho.js';
 import { errosCorte, errosBuraco } from '../engine/terreno.js';
 import { RECEITAS } from '../engine/receitas.js';
 import { conferirObjetoNovo, registrarObjetoNovo } from '../assets/scenery/objetos_novos.js';
-import { FORMAS_V7 } from '../engine/deformar.js';
+import { FORMAS_V7, TIPOS_DEFORMAR } from '../engine/deformar.js';
+import { MARCAS_DA_ENGINE } from '../engine/imagens.js';
 import { FUNDOS_NOMES, FUNDOS_V4_NOMES, FUNDOS_V5_NOMES, FUNDOS_V7_NOMES, CHAO, HORARIOS, CLIMAS } from '../engine/fundos.js';
-const FUNDOS_VIVOS = new Set(['cidade', 'fazenda', 'campo', 'floresta', 'selva', 'parque', 'praia', 'litoral', 'obra', 'sala_de_aula', 'laboratorio', 'escritorio', 'recepcao', 'hospital', 'supermercado', 'restaurante', 'fabrica', 'apartamento']);
+const FUNDOS_VIVOS = new Set(['cidade', 'cidade_real', 'favela', 'fazenda', 'campo', 'floresta', 'selva', 'parque', 'praia', 'litoral', 'obra', 'sala_de_aula', 'laboratorio', 'escritorio', 'recepcao', 'hospital', 'supermercado', 'restaurante', 'fabrica', 'apartamento', 'shopping']);
 import { ICONES_NOMES } from '../engine/sobreposicao.js';
+import { avisoDeContinuidade } from '../engine/continuidade.js';
 import { EFEITOS_NOMES, TRANSICOES } from '../engine/efeitos.js';
 import { EFEITOS as SONS } from './som/efeitos.mjs';
 import { ESTILOS as ESTILOS_MUSICA } from './som/musica.mjs';
@@ -66,7 +71,7 @@ const palavras = lerJSON(palavrasArq, []);
 const frases = lerJSON(path.join(pasta, 'frases.json'), []);
 const canal = bruto.creditos === false ? null : lerJSON(path.join(raiz, 'config', 'canal.json'));
 let duracaoAudio = null;
-const audioArq = bruto.audio ? path.join(pasta, bruto.audio) : (fs.existsSync(path.join(pasta, 'narracao.wav')) ? path.join(pasta, 'narracao.wav') : null);
+const audioArq = bruto.versao>=7 && bruto.audio===false ? null : bruto.audio ? path.join(pasta, bruto.audio) : (fs.existsSync(path.join(pasta, 'narracao.wav')) ? path.join(pasta, 'narracao.wav') : null);
 if (audioArq && fs.existsSync(audioArq)) {
   const r = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', audioArq], { encoding: 'utf8' });
   const d = parseFloat(r.stdout);
@@ -162,6 +167,7 @@ if (typeof sb.musica === 'string' && !ESTILOS_MUSICA[sb.musica]) E(`musica "${sb
 const cenas = sb.cenas;
 if (!cenas.length) E('Não há "cenas".');
 const cache = {};
+definirVersaoCenario(sb.versao);
 const tem = (asset, k) => { const c = `${k}:${asset}`; if (!(c in cache)) { try { cache[c] = !!makeScenery(asset).userData[k]; } catch { cache[c] = false; } } return cache[c]; };
 const scores = [];
 const checaAmbiente = (amb, rot) => {
@@ -169,6 +175,8 @@ const checaAmbiente = (amb, rot) => {
   if (amb.fundo && FUNDOS_V4_NOMES.includes(amb.fundo) && sb.versao < 4) E(`${rot}: o cenário "${amb.fundo}" é da V4: use "versao": 4 no storyboard.`);
   if (amb.fundo && FUNDOS_V5_NOMES.includes(amb.fundo) && !(sb.versao >= 5)) E(`${rot}: o cenário "${amb.fundo}" é da V5: use "versao": 5 no storyboard.`);
   if (amb.fundo && FUNDOS_V7_NOMES.includes(amb.fundo) && !(sb.versao >= 7)) E(`${rot}: o cenário "${amb.fundo}" é da V7: use "versao": 7 no storyboard.`);
+  if (amb.fundo === 'cidade_real' && !(sb.versao >= 7)) E(`${rot}: o cenário "cidade_real" é da V7.2: use "versao": 7 no storyboard.`);
+  if (amb.fundo === 'favela' && !(sb.versao >= 7)) E(`${rot}: o cenário "favela" é da V7.2: use "versao": 7 no storyboard.`);
   if (amb.fundo !== undefined && !FUNDOS_NOMES.includes(amb.fundo) && amb.fundo !== 'colinas') E(`${rot}: fundo "${amb.fundo}" não existe (${FUNDOS_NOMES.join(', ')}).${sugestao(amb.fundo, FUNDOS_NOMES)}`);
   if (amb.chao !== undefined && !CHAO[amb.chao]) E(`${rot}: chão "${amb.chao}" não existe (${Object.keys(CHAO).join(', ')}).`);
   if (amb.horario !== undefined && !Array.isArray(amb.horario) && !HORARIOS.includes(amb.horario)) E(`${rot}: horário "${amb.horario}" não existe (${HORARIOS.join(', ')}).`);
@@ -182,14 +190,14 @@ const checaAmbiente = (amb, rot) => {
   if (amb.clima !== undefined && !CLIMAS.includes(amb.clima)) E(`${rot}: clima "${amb.clima}" não existe (${CLIMAS.join(', ')}).`);
 };
 checaAmbiente(sb.ambiente, 'ambiente do vídeo');
-const LOCOMOCAO = new Set(['walk', 'run', 'push', 'carry', 'swim', 'climb', 'dance', 'jump', 'pull']);
+const LOCOMOCAO = new Set(['walk', 'run', 'push', 'carry', 'swim', 'climb', 'dance', 'jump', 'pull', 'andar_celular']);
 const CAMS = ['enquadrar', 'fixa', 'travelling', 'chaves', 'segue', 'drone', 'revela'];
 const PLANOS = ['geral', 'medio', 'close', 'topo', 'detalhe'];
 const ESTILOS_T = ['titulo', 'destaque', 'pergunta', 'rodape', 'tempo', 'erro', 'acerto', 'dado'];
 const ELEMENTOS = ['seta', 'icone', 'etiqueta', 'contador', 'grafico', 'balao', 'lista', 'cota', 'seta_curva', 'vinheta', 'divisoria'];
 const DIRS = ['direita', 'esquerda', 'cima', 'baixo', 'horizontal', 'vertical'];
 const ESCRITAS = ['pintura', 'grafite', 'giz', 'placa', 'neon', 'letreiro', 'chao', 'tela'];
-const ENTRADAS = ['pop', 'cai_do_ceu', 'sobe_do_chao', 'gira'];
+const ENTRADAS = ['pop', 'cai_do_ceu', 'sobe_do_chao', 'gira', 'icado'];
 const ANIM = ['pos', 'giro', 'gira', 'eixo', 'escala', 'pulsa', 'oscila', 'suave', 'balanca'];
 const FISICA = ['de', 'vel', 'giro', 'quique', 'atrito', 'massa', 'forma', 'empurrao', 'continua'];
 const maskOk = new Set([...Object.keys(GROUPS), ...JOINTS]);
@@ -206,6 +214,7 @@ cenas.forEach((c, i) => {
   if (i > 0 && Math.abs(c.inicio - cenas[i - 1].fim) > TOL) E(`${P}: não encaixa com a cena anterior (termina em ${cenas[i - 1].fim}s). (--corrigir resolve)`);
   if (i === cenas.length - 1 && num(sb.duracao) && Math.abs(c.fim - sb.duracao) > TOL) E(`${P}: a última cena deve terminar em ${sb.duracao}s.`);
   const dur = c.fim - c.inicio;
+  const maxCorpos=sb.versao>=7?corpos74(dur):MAX_CORPOS;
   if (dur > 7.5) A(`${P}: ${dur.toFixed(1)}s é longa; troque o ângulo/cena a cada 3–6 s.`);
   if (dur < 1.0) A(`${P}: ${dur.toFixed(1)}s é muito curta para ser percebida.`);
   const dentro = (de, ate, rot) => {
@@ -260,24 +269,40 @@ cenas.forEach((c, i) => {
       if (!q || typeof q !== 'object' || Array.isArray(q)) E(`${R} deve ser true ou {"em": "+1", "pedacos": 12, "forca": 1}.`);
       else {
         if (q.em !== undefined && !num(tempoAbs(q.em, c.inicio, c.fim))) E(`${R}: "em" deve ser um tempo ("+1" ou segundos).`);
-        if (q.pedacos !== undefined && !(Number.isInteger(q.pedacos) && q.pedacos >= 2 && q.pedacos <= MAX_CORPOS)) E(`${R}: "pedacos" deve ser um inteiro de 2 a ${MAX_CORPOS}.`);
+        if (q.pedacos !== undefined && !(Number.isInteger(q.pedacos) && q.pedacos >= 2 && q.pedacos <= maxCorpos)) E(`${R}: "pedacos" deve ser um inteiro de 2 a ${maxCorpos}.`);
         if (q.forca !== undefined && !(num(q.forca) && q.forca >= 0)) E(`${R}: "forca" deve ser 0 ou mais (m/s).`);
         if (q.semente !== undefined && !num(q.semente)) E(`${R}: "semente" deve ser um número.`);
       }
     }
     if (o.quebrar && !(sb.versao >= 6)) A(`${P}: "quebrar" de "${o.id}" é da V6: use "versao": 6 no storyboard.`);
     // V7: torcer / esticar / quebrar a própria malha e rachaduras em PNG
-    if ((o.deformar || o.rachadura) && !(sb.versao >= 7)) A(`${P}: "deformar"/"rachadura" de "${o.id}" são da V7: use "versao": 7 no storyboard (ignorado).`);
+    if ((o.deformar || o.rachadura || o.marca) && !(sb.versao >= 7)) A(`${P}: "deformar"/"rachadura"/"marca" de "${o.id}" são da V7: use "versao": 7 no storyboard (ignorado).`);
     if (o.deformar && sb.versao >= 7) for (const d of [].concat(o.deformar)) {
       const R = `${P}: deformar de "${o.id}"`;
-      if (![...FORMAS_V7, 'quebrar'].includes(d?.tipo)) { E(`${R}: "tipo" deve ser ${[...FORMAS_V7, 'quebrar'].join(', ')}.`); continue; }
+      if (!TIPOS_DEFORMAR.includes(d?.tipo)) { E(`${R}: "tipo" deve ser ${TIPOS_DEFORMAR.join(', ')}.`); continue; }
       if (d.eixo !== undefined && !['x', 'y', 'z'].includes(d.eixo)) E(`${R}: "eixo" deve ser "x", "y" ou "z".`);
       if (d.tipo === 'quebrar') {
         if (d.em === undefined) E(`${R}: quebrar precisa de "em" (quando parte).`);
         if (d.pedacos !== undefined && !(Number.isInteger(d.pedacos) && d.pedacos >= 2 && d.pedacos <= 12)) E(`${R}: "pedacos" deve ser um inteiro de 2 a 12.`);
         if (d.forca !== undefined && !(num(d.forca) && d.forca >= 0)) E(`${R}: "forca" deve ser 0 ou mais.`);
+      } else if (d.tipo === 'partir_ao_meio' || d.tipo === 'lascar') { // V7.1
+        if (d.em === undefined) E(`${R}: ${d.tipo} precisa de "em" (quando acontece).`);
+        else if (!num(tempoAbs(d.em, c.inicio, c.fim))) E(`${R}: "em" deve ser um tempo ("+1" ou segundos).`);
+        if (d.tipo === 'partir_ao_meio' && d.eixo !== undefined && !['x', 'z'].includes(d.eixo)) E(`${R}: "eixo" de partir_ao_meio deve ser "x" (esquerda/direita) ou "z" (frente/trás).`);
+        if (d.tipo === 'partir_ao_meio' && d.graus !== undefined && !(num(d.graus) && d.graus >= 5 && d.graus <= 100)) E(`${R}: "graus" deve ser de 5 a 100 (quanto cada metade tomba).`);
+        if (d.tipo === 'partir_ao_meio' && d.posicao !== undefined && !(num(d.posicao) && Math.abs(d.posicao) <= 0.4)) E(`${R}: "posicao" deve ser de -0.4 a 0.4 (onde corta, a partir do meio).`);
+        if (d.tipo === 'lascar' && d.tamanho !== undefined && !(num(d.tamanho) && d.tamanho >= 0.1 && d.tamanho <= 0.6)) E(`${R}: "tamanho" deve ser de 0.1 a 0.6 (fração do objeto).`);
+        if (d.tipo === 'lascar' && d.lado !== undefined && !['frente', 'tras', 'direita', 'esquerda', 'cima'].includes(d.lado)) E(`${R}: "lado" deve ser frente, tras, direita, esquerda ou cima.`);
+        if (d.tipo === 'lascar' && d.canto !== undefined && !['cima', 'baixo'].includes(d.canto)) E(`${R}: "canto" deve ser "cima" ou "baixo".`);
+        if (d.tipo === 'lascar' && d.lateral !== undefined && !['direita', 'esquerda', 'meio'].includes(d.lateral)) E(`${R}: "lateral" deve ser direita, esquerda ou meio.`);
+        if (d.forca !== undefined && !(num(d.forca) && d.forca >= 0)) E(`${R}: "forca" deve ser 0 ou mais.`);
+      } else if (d.tipo === 'achatar' && d.em !== undefined && d.de === undefined) { // V7.1: pancada de uma vez
+        if (!num(tempoAbs(d.em, c.inicio, c.fim))) E(`${R}: "em" deve ser um tempo ("+1" ou segundos).`);
+        if (d.altura !== undefined && !(num(d.altura) && d.altura >= 0.03 && d.altura <= 0.9)) E(`${R}: "altura" deve ser de 0.03 a 0.9 (quanto da altura sobra).`);
       } else {
         if (d.de !== undefined || d.ate !== undefined) dentro(d.de ?? c.inicio, d.ate ?? c.fim, `deformar de "${o.id}"`);
+        if (d.tipo === 'achatar' && d.altura !== undefined && !(num(d.altura) && d.altura >= 0.03 && d.altura <= 0.9)) E(`${R}: "altura" deve ser de 0.03 a 0.9 (quanto da altura sobra).`);
+        if (d.tipo === 'murchar' && d.quanto !== undefined && !(num(d.quanto) && d.quanto > 0 && d.quanto <= 0.9)) E(`${R}: "quanto" deve ser de 0 a 0.9.`);
         if (d.tipo === 'torcer' && d.graus !== undefined && !num(d.graus)) E(`${R}: "graus" deve ser um número.`);
         if (d.tipo === 'esticar' && d.fator !== undefined && !(num(d.fator) && d.fator > 0)) E(`${R}: "fator" deve ser maior que 0 (2 = dobro, 0.5 = metade).`);
         if (d.tipo === 'esticar' && d.ancora !== undefined && !['base', 'centro', 'topo'].includes(d.ancora)) E(`${R}: "ancora" deve ser "base", "centro" ou "topo".`);
@@ -298,10 +323,24 @@ cenas.forEach((c, i) => {
       else if (!(Array.isArray(img) || ['rachadura', 'rachadura_teia'].includes(img) || /^rachadura(_teia)?_[1-4]$/.test(img))) E(`${R}: "imagem" deve ser "rachadura", "rachadura_teia" ou um PNG do projeto ("minha.png").`);
       if (r.de !== undefined || r.ate !== undefined) dentro(r.de ?? c.inicio, r.ate ?? c.fim, `rachadura de "${o.id}"`);
     }
+    // V7.1: marcas coloridas em PNG coladas na face (queimado, ferrugem, mofo, mancha_agua, sujeira)
+    if (o.marca && sb.versao >= 7) for (const r of [].concat(o.marca)) {
+      const R = `${P}: marca de "${o.id}"`;
+      if (!r || typeof r !== 'object') { E(`${R}: deve ser um objeto {"imagem": "queimado", "lado": "frente", ...}.`); continue; }
+      if (r.lado !== undefined && !['frente', 'tras', 'direita', 'esquerda', 'cima', 'baixo'].includes(r.lado)) E(`${R}: "lado" deve ser frente, tras, direita, esquerda, cima ou baixo.`);
+      if (r.ponto !== undefined && !vec(r.ponto, [2])) E(`${R}: "ponto" deve ser [u, v] (metros a partir do centro da face).`);
+      if (r.tamanho !== undefined && !(num(r.tamanho) && r.tamanho > 0)) E(`${R}: "tamanho" deve ser maior que 0 (metros).`);
+      if (r.opacidade !== undefined && !(num(r.opacidade) && r.opacidade >= 0 && r.opacidade <= 1)) E(`${R}: "opacidade" deve ser de 0 a 1.`);
+      if (r.estagio !== undefined && !(Number.isInteger(r.estagio) && r.estagio >= 1 && r.estagio <= 4)) E(`${R}: "estagio" deve ser 1, 2, 3 ou 4.`);
+      const img = r.imagem ?? 'sujeira';
+      if (typeof img === 'string' && /\.png$/i.test(img)) { if (!fs.existsSync(path.join(pasta, img))) E(`${R}: imagem "${img}" não existe na pasta do projeto.`); }
+      else if (!(MARCAS_DA_ENGINE.includes(img) || MARCAS_DA_ENGINE.some((m) => img === `${m}_1` || img === `${m}_2` || img === `${m}_3` || img === `${m}_4`))) E(`${R}: "imagem" deve ser ${MARCAS_DA_ENGINE.join(', ')} ou um PNG do projeto ("minha.png").`);
+      if (r.de !== undefined || r.ate !== undefined) dentro(r.de ?? c.inicio, r.ate ?? c.fim, `marca de "${o.id}"`);
+    }
     checaMov(o);
   }
   const nFisica = objs.filter((o) => o.fisica).length + objs.filter((o) => o.quebrar).reduce((n, o) => n + (o.quebrar.pedacos ?? 12), 0);
-  if (nFisica > MAX_CORPOS) A(`${P}: ${nFisica} objetos com "fisica" (teto ${MAX_CORPOS}): a pré-simulação fica lenta; tire ou junte alguns.`);
+  if (nFisica > maxCorpos) (sb.versao>=7?E:A)(`${P}: ${nFisica} objetos com "fisica" (orçamento ${maxCorpos}): a pré-simulação fica lenta; tire ou junte alguns.`);
   if (c.gravidade !== undefined && !(num(c.gravidade) && Math.abs(c.gravidade) <= 50)) E(`${P}: "gravidade" deve ser um número em m/s² (padrão -9.8; 0 = sem peso).`);
   else if (c.gravidade > 0) A(`${P}: "gravidade" positiva faz os objetos caírem para cima (o normal é -9.8).`);
   for (const p of chars) {
@@ -356,7 +395,7 @@ cenas.forEach((c, i) => {
     const kinds = new Set();
     if ([...objs, ...chars].some((x) => (x.movimentos || []).length) || objs.some((o) => (o.fisica && o.fisica !== 'fixo') || o.quebrar) || (c.multidoes || []).some((m) => ['walk', 'run'].includes(m.acao))) kinds.add('movimento');
     if ((c.fluxos || []).length || (c.rastros || []).length) kinds.add('fluxo');
-    if (objs.some((o) => (o.etapa && o.etapa.some((k) => k[1] !== o.etapa[0][1])) || o.aparece !== undefined || o.some !== undefined || o.anim || o.montagem || o.explodir || o.corte || o.crescer || o.murchar || o.cor || o.brilho || o.piscar || o.dentro || o.destacar || o.camadas || o.deformar || o.rachadura || Array.isArray(o.opacidade)) || (c.escritas || []).some((e) => e.animacao && e.animacao !== 'aparece')) kinds.add('transformação');
+    if (objs.some((o) => (o.etapa && o.etapa.some((k) => k[1] !== o.etapa[0][1])) || o.aparece !== undefined || o.some !== undefined || o.anim || o.montagem || o.explodir || o.corte || o.crescer || o.murchar || o.cor || o.brilho || o.piscar || o.dentro || o.destacar || o.camadas || o.deformar || o.rachadura || o.marca || Array.isArray(o.opacidade)) || (c.escritas || []).some((e) => e.animacao && e.animacao !== 'aparece')) kinds.add('transformação');
     if (objs.some((o) => (SCENERY[o.asset] && tem(o.asset, 'update')) || (o.funcionar && SCENERY[o.asset]?.partes))) kinds.add('máquina');
     if (chars.some((p) => (p.acoes || []).some((a) => !['talk', 'idle', 'look_around'].includes(a.clip))) || (c.multidoes || []).length) kinds.add('ação');
     // V3: a vida ambiente (pessoas, carros, animais andando sozinhos) conta como movimento de fundo
@@ -420,6 +459,52 @@ cenas.forEach((c, i) => {
   }
 });
 
+// ---- V7 (colisão 7.2, engine/caminhos.js): personagem de pé com "pos" dentro de um móvel/objeto ----
+if (sb.versao >= 7 && cenas.some((c) => (c.personagens || []).some((p) => p.pos))) {
+  const C7 = await import('../engine/caminhos.js');
+  const fundoDe = (c) => ({ ...(sb.ambiente || {}), ...(c.ambiente || {}) }).fundo;
+  const semDoc = typeof globalThis.document === 'undefined';
+  if (semDoc) { const { Canvas2D } = await import('./canvas2d.mjs'); globalThis.document = { createElement: () => new Canvas2D(), getElementById: () => null, querySelectorAll: () => [] }; }
+  const peg = await C7.pegadasDosFundosV7(cenas.filter((c) => (c.personagens || []).some((p) => p.pos)).map(fundoDe)).catch(() => ({}));
+  if (semDoc) delete globalThis.document;
+  const caixas = new Map();
+  const caixaAsset = (o) => {
+    const k = `${o.asset}|${o.variante || ''}|${JSON.stringify(o.params || {})}`;
+    if (!caixas.has(k)) { try { const b = sceneryBox(makeScenery(o.asset, { ...(o.variante ? { variant: o.variante } : {}), ...(o.params || {}) })); caixas.set(k, b.isEmpty() ? null : b); } catch { caixas.set(k, null); } }
+    const b = caixas.get(k); const s = o.escala || 1;
+    return b && { centro: { x: ((b.min.x + b.max.x) / 2) * s, y: ((b.min.y + b.max.y) / 2) * s, z: ((b.min.z + b.max.z) / 2) * s }, tamanho: [(b.max.x - b.min.x) * s, (b.max.y - b.min.y) * s, (b.max.z - b.min.z) * s] };
+  };
+  for (const a of C7.avisosPosV7(cenas, { caixaAsset, pegadasFundo: (n) => peg[n] || [], fundoDe })) A(a);
+}
+
+// ---- V7.3 (engine/assentos.js): "assento" aponta para um objeto com lugar livre ----
+if (sb.versao >= 7 && cenas.some((c) => (c.personagens || []).some((p) => p.assento))) {
+  const semDoc = typeof globalThis.document === 'undefined';
+  if (semDoc) { const { Canvas2D } = await import('./canvas2d.mjs'); globalThis.document = { createElement: () => new Canvas2D(), getElementById: () => null, querySelectorAll: () => [] }; }
+  const AS = await import('../engine/assentos.js');
+  cenas.forEach((c, i) => {
+    const P = `Cena ${i + 1}`; const usados = new Map();
+    for (const p of c.personagens || []) {
+      const a = p.assento; if (!a) continue;
+      const id = typeof a === 'string' ? a : (a.objeto ?? a.veiculo);
+      const o = (c.objetos || []).find((x) => x.id === id);
+      if (!o) { E(`${P}: "${p.id}" tem "assento" em "${id}", que não é um objeto desta cena.`); continue; }
+      const lugares = AS.lugaresDoAssetParaValidar(o);
+      if (!lugares.length) { E(`${P}: "${p.id}" tem "assento" em "${id}" (${o.asset}), que não tem lugar para sentar (cadeira, sofá, banco, veículo...).`); continue; }
+      let k = AS.indiceDoLugar(lugares, a);
+      if (k === -1) { E(`${P}: "${p.id}": "${id}" não tem esse lugar (${lugares.length} lugares: "n" de 0 a ${lugares.length - 1}; nomes ${lugares.slice(0, 6).map((l) => l.nome).join(', ')}${lugares.length > 6 ? '…' : ''}).`); continue; }
+      if (k === -2) k = lugares.findIndex((l) => !usados.has(`${id}|${l.nome}`));
+      if (k < 0) { E(`${P}: "${p.id}": todos os lugares de "${id}" já estão ocupados.`); continue; }
+      const ch = `${id}|${lugares[k].nome}`;
+      if (usados.has(ch)) E(`${P}: "${p.id}" e "${usados.get(ch)}" no mesmo lugar de "${id}" (${lugares[k].nome}): use outro "n".`);
+      else usados.set(ch, p.id);
+    }
+    // ônibus com "cobrador"/"motorista": true ocupam o lugar
+    for (const o of c.objetos || []) for (const l of ['cobrador', 'motorista']) if (o.params?.[l] && usados.has(`${o.id}|${l}`)) A(`${P}: "${o.id}" já tem "${l}": true e "${usados.get(`${o.id}|${l}`)}" também senta nesse lugar (vale o personagem do storyboard).`);
+  });
+  if (semDoc) delete globalThis.document;
+}
+
 // ---- animação ----
 if (scores.length) {
   for (const s of scores.filter((x) => !x.primeira && !x.ultima && x.score < 2)) {
@@ -432,6 +517,9 @@ if (scores.length) {
   if (semPersonagem > scores.length * 0.5) A(`${semPersonagem} de ${scores.length} cenas sem personagens: ponha ao menos 1 em mais da metade das cenas.`);
 }
 
+// ---- continuidade entre cenas (V7) ----
+if (sb.versao >= 7) { const av = avisoDeContinuidade(cenas); if (av) avisos.unshift(av); }
+
 // ---- estrutura "tentativa e erro" (erros até a perfeição) ----
 if (sb.estrutura === 'tentativa_e_erro') {
   if (!marcasErro.length) E('Estrutura tentativa_e_erro: nenhuma cena mostra o ERRO (texto estilo "erro", ícone x ou preto e branco).');
@@ -442,6 +530,7 @@ if (sb.estrutura === 'tentativa_e_erro') {
 }
 
 // ---- retenção ----
+for (const aviso of revisarRitmo74(sb, palavras)) A(aviso);
 if (num(sb.duracao)) {
   const maxTitulos = Math.max(3, Math.round(sb.duracao / 12));
   if (nTitulos > maxTitulos) A(`${nTitulos} títulos/destaques na tela: demais (no máximo ~${maxTitulos}). A legenda já mostra o que é falado.`);
@@ -449,15 +538,15 @@ if (num(sb.duracao)) {
 }
 if (cenas.length && num(sb.duracao)) {
   const media = sb.duracao / cenas.length;
-  if (media > 5.5) A(`Ritmo lento: ${media.toFixed(1)}s por cena em média. Mire em 3–5 s por cena.`);
+  if (!(sb.versao>=7) && media > 5.5) A(`Ritmo lento: ${media.toFixed(1)}s por cena em média. Mire em 3–5 s por cena.`);
   const primeira = cenas[0];
   const tituloNoGancho = (primeira.objetos || []).some((o) => o.asset === 'titulo_arco' || o.asset === 'titulo_3d');
-  if (!tituloNoGancho && !(primeira.textos || []).some((t) => (t.de ?? primeira.inicio) < 3)) A('Gancho: a primeira cena não tem texto na tela nos primeiros 3 s.');
+  if (!(sb.versao>=7) && !tituloNoGancho && !(primeira.textos || []).some((t) => (t.de ?? primeira.inicio) < 3)) A('Gancho: a primeira cena não tem texto na tela nos primeiros 3 s.');
   const ultima = cenas[cenas.length - 1];
   // V7: o painel COMENTE "X" também é chamada para comentar
-  if (!(ultima.textos || []).some((t) => /\?|^COMENTE "/.test(t.texto))) A('Final: a última cena não tem a pergunta para comentar (texto com "?").');
+  if (!(sb.versao>=7 && cenas.slice(ultima.resposta ? -2 : -1).some(c=>/\?/.test(c.nota||'') || c.textos?.some(t=>/\?/.test(t.texto)))) && !(ultima.textos || []).some((t) => /\?|^COMENTE "/.test(t.texto))) A('Final: a última cena não tem a pergunta para comentar (texto com "?").');
   let seguidas = 0;
-  const chave = (c) => JSON.stringify([c.tipo, c.alvo, c.plano, c.angulo, c.pos, c.olha]);
+  const chave = (c) => JSON.stringify([c.tipo, c.alvo, c.plano, c.angulo, c.pos, c.olha, c.de, c.para, c.chaves]);
   for (let i = 1; i < cenas.length; i++) if (cenas[i - 1].camera && cenas[i].camera && chave(cenas[i - 1].camera) === chave(cenas[i].camera)) seguidas++;
   if (seguidas >= 2) A(`${seguidas} cortes seguidos com a mesma câmera: varie ângulo, plano ou alvo.`);
 }

@@ -1,0 +1,15 @@
+{
+ "id": "bobina_estator",
+ "nome": "Bobina de motor (eletroímã)",
+ "categoria": "tecnologia",
+ "descricao": "Bobina de motor elétrico: núcleo de ferro com fio de cobre enrolado e sapata polar virada para a frente (+Z), num pé",
+ "cores": {"principal": "#d4793a"},
+ "pecas": [
+  {"forma": "caixa", "tam": [0.3, 0.1, 0.42], "pos": [0, 0, -0.04], "cor": "#455a64", "metal": 0.4},
+  {"forma": "caixa", "tam": [0.22, 0.4, 0.36], "pos": [0, 0.1, 0], "cor": "#78909c", "metal": 0.7, "nome": "nucleo"},
+  {"forma": "caixa", "tam": [0.38, 0.44, 0.05], "pos": [0, 0.08, 0.2], "cor": "#90a4ae", "metal": 0.8, "nome": "polo"},
+  {"forma": "toro", "raio": 0.235, "espessura": 0.034, "pos": [0, 0.3, -0.13], "repetir": {"n": 6, "passo": [0, 0, 0.05]}, "cor": "$principal", "metal": 0.6},
+  {"forma": "tubo", "pontos": [[0.12, 0.3, -0.18], [0.22, 0.15, -0.3], [0.25, 0.02, -0.45]], "raio": 0.012, "cor": "#e53935"},
+  {"forma": "tubo", "pontos": [[-0.12, 0.3, -0.18], [-0.22, 0.15, -0.3], [-0.25, 0.02, -0.45]], "raio": 0.012, "cor": "#212121"}
+ ]
+}

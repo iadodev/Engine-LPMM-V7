@@ -18,11 +18,9 @@
 // - objeto citado na fala e ausente: mesma regra do inspetor JS
 //   (engine/inspetor.js citadosAusentes + diretor.objetosDoTexto), com os
 //   assets da cena vindos do storyboard expandido.
-// Declarado (não replicado sem a cena 3D viva do navegador): principal
-// cortado, quem fala de costas, flutuando/atravessando o chão e câmera
-// dentro de objeto — esses seguem só no inspetor JS (--conferir sem
-// --motor rust). A cena parada aqui usa a câmera de cada tempo (o JS
-// congela a câmera; câmera mexendo conta como movimento).
+// A V7 traz recorte, costas e apoio por amostragem no quadro do meio.
+// A câmera dentro de objeto ainda depende da cena 3D no navegador.
+// Aqui o deslocamento da câmera conta como movimento.
 //
 // Saídas (iguais às do fluxo JS): render/folha.jpg,
 // render/folha-problemas.jpg (só se há suspeitos) e render/inspecao.json.
@@ -265,6 +263,17 @@ export async function gerarFolhaEInspecao({
   };
   // pacote único ou em partes: resolverPacote(cena) -> { pacote, cenaLocal }
   const resolver = resolverPacote || ((ci) => ({ pacote, cenaLocal: ci }));
+  // V7.1: fundo vazio medido pelo exportador no quadro do meio (<pacote>.fundo-v7.json; engine/inspetor.js)
+  const insp7 = sb.versao >= 7 ? await import('../engine/inspetor.js') : null;
+  const fundosV7 = new Map();
+  const fundoV7De = (arqPacote) => {
+    if (!fundosV7.has(arqPacote)) {
+      let f = null;
+      try { f = JSON.parse(fs.readFileSync(`${arqPacote}.fundo-v7.json`, 'utf8')); } catch { f = null; }
+      fundosV7.set(arqPacote, f);
+    }
+    return fundosV7.get(arqPacote);
+  };
   const manifestos = new Map();
   const manifestoDe = (arqPacote) => {
     if (!manifestos.has(arqPacote)) {
@@ -329,6 +338,13 @@ export async function gerarFolhaEInspecao({
         if (j === tempos.length - 1) fs.copyFileSync(bmp, path.join(tmp, `f${String(n++).padStart(3, '0')}.bmp`));
       }
       for (const a of await achadosCitados(cena, palavras)) anotar(i, tempos[1], arqs[1], a);
+      if (insp7) {
+        const meio = trabalhos.find((x) => x.i === i && x.j === tempos.length - 1);
+        const a = insp7.avisoFundoV7(fundoV7De(meio?.pacoteCena)?.cenas?.[i], { quem: insp7.quemNaFrente(cena, sb.narrador) });
+        if (a) anotar(i, tempos[1], arqs[1], a);
+        for(const c of fundoV7De(meio?.pacoteCena)?.cenas?.[i]?.geometria || [])anotar(i,tempos[1],arqs[1],c);
+        for (const c of insp7.avisosColisaoV7?.(fundoV7De(meio?.pacoteCena)?.cenas?.[i]) || []) anotar(i, tempos[1], arqs[1], c); // V7: personagem atravessando objeto
+      }
       const mudou = movimentoQuadros(quadrosBmp[0], quadrosBmp[1]);
       if (mudou < 0.001) {
         anotar(i, tempos[1], arqs[1], {
@@ -366,7 +382,7 @@ export async function gerarFolhaEInspecao({
       imagensParaAbrir: arqsP.length,
       problemas: achados.map(({ arq, ...a }) => ({ ...a, cena: a.cena + 1 })),
       corrigidos: [],
-      nota: 'inspetor sem Chrome: vazio/escuro/fora da área segura/legenda coberta/parada/citado; principal cortado, costas, flutuando e câmera dentro seguem só no inspetor JS',
+      nota: 'inspetor sem Chrome: vazio/escuro/fora da área segura/legenda coberta/parada/citado/fundo vazio e personagem atravessando objeto (V7); principal cortado, costas e apoio por amostragem na V7. Câmera dentro de objeto só no inspetor JS',
     };
     fs.writeFileSync(path.join(saidaDir, 'inspecao.json'), JSON.stringify(inspecao, null, 1));
     return { folha, folhaProblemas: arqsP.length ? folhaProblemas : null, achados, imagensParaAbrir: arqsP.length };

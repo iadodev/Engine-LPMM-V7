@@ -1,0 +1,160 @@
+{
+ "id": "cancela_braco",
+ "nome": "Braço da cancela",
+ "categoria": "urbano",
+ "descricao": "Braço listrado de cancela: a origem é o eixo; estende 3,4 m para -X; anime \"eixo\": \"z\", giro 0 (fechada) a -88 (aberta)",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "verde": {
+   "principal": "#43a047"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 0.12,
+   "pos": [
+    0,
+    0,
+    0.18
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.2,
+    0.12
+   ],
+   "pos": [
+    0.3,
+    -0.1,
+    0.26
+   ],
+   "cor": "#37474f",
+   "nome": "contrapeso"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -0.25,
+    -0.075,
+    0.26
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -0.75,
+    -0.075,
+    0.26
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -1.25,
+    -0.075,
+    0.26
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -1.75,
+    -0.075,
+    0.26
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -2.25,
+    -0.075,
+    0.26
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -2.75,
+    -0.075,
+    0.26
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.15,
+    0.09
+   ],
+   "pos": [
+    -3.25,
+    -0.075,
+    0.26
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.2,
+    0.11
+   ],
+   "pos": [
+    -3.5,
+    -0.1,
+    0.26
+   ],
+   "cor": "#ff5252",
+   "brilho": 1
+  }
+ ]
+}

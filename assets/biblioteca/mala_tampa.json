@@ -1,0 +1,78 @@
+{
+ "id": "mala_tampa",
+ "nome": "Tampa da mala (articulada)",
+ "categoria": "viagem",
+ "descricao": "Tampa da mala aberta, de pé: a origem é a dobradiça; gire no eixo X (anim giro 0→90, eixo \"x\") para fechar sobre \"mala_base\"",
+ "cores": {
+  "principal": "#e53935",
+  "friso": "#b71c1c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.66,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    -0.03
+   ],
+   "cor": "$principal",
+   "arredondar": 0.012
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.6,
+    0.002
+   ],
+   "pos": [
+    0,
+    0.03,
+    0.0005
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.36,
+    0.3,
+    0.004
+   ],
+   "pos": [
+    0,
+    0.11,
+    0.002
+   ],
+   "cor": "#78909c",
+   "opacidade": 0.75
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.47,
+    0.02,
+    0.004
+   ],
+   "pos": [
+    0,
+    0.19,
+    -0.061
+   ],
+   "cor": "$friso",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.14,
+     0
+    ]
+   }
+  }
+ ]
+}

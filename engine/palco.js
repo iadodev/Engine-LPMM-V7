@@ -91,7 +91,7 @@ function saidaComGrade() {
   return p;
 }
 
-export function criarPalco({ canvas, W, H, qualidade = 'alta', ambiente = 'dia', perfil = null, profundidade = false }) {
+export function criarPalco({ versao, canvas, W, H, qualidade = 'alta', ambiente = 'dia', perfil = null, profundidade = false }) {
   if (perfil?.qualidade) qualidade = perfil.qualidade;
   if (!['basica', 'media', 'alta', 'maxima'].includes(qualidade)) qualidade = 'alta';
   let renderer;
@@ -109,7 +109,7 @@ export function criarPalco({ canvas, W, H, qualidade = 'alta', ambiente = 'dia',
   renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, W / H, 0.5, 900);
+  const camera = new THREE.PerspectiveCamera(38, W / H, versao >= 7 ? .015 : .5, 900);
   const env = setupEnvironment(scene, { time: ambiente, area: 30, fogFar: 420 });
   scene.add(env.sun.target);
   env.sun.shadow.bias = -0.0004;

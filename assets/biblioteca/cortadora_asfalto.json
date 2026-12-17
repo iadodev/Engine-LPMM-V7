@@ -1,0 +1,190 @@
+{
+ "id": "cortadora_asfalto",
+ "nome": "Cortadora de asfalto",
+ "categoria": "obra",
+ "descricao": "Máquina de cortar asfalto empurrada à mão, com disco, protetor e guidão (o disco fica em z = 0.5)",
+ "cores": {
+  "principal": "#f57c00"
+ },
+ "variantes": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.45,
+    0.8
+   ],
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.08
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.3,
+    0.4
+   ],
+   "pos": [
+    0,
+    0.75,
+    -0.05
+   ],
+   "cor": "#263238",
+   "arredondar": 0.06
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.36,
+   "altura": 0.05,
+   "pos": [
+    0.03,
+    0.22,
+    0.55
+   ],
+   "cor": "#cfd8dc",
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "metal": 0.7,
+   "nome": "disco"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.2,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.42,
+    0.55
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 0.08,
+   "pos": [
+    -0.32,
+    0.13,
+    -0.25
+   ],
+   "cor": "#1b1b1b",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 0.08,
+   "pos": [
+    -0.32,
+    0.13,
+    0.25
+   ],
+   "cor": "#1b1b1b",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 0.08,
+   "pos": [
+    0.4,
+    0.13,
+    -0.25
+   ],
+   "cor": "#1b1b1b",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 0.08,
+   "pos": [
+    0.4,
+    0.13,
+    0.25
+   ],
+   "cor": "#1b1b1b",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.22,
+     0.6,
+     -0.3
+    ],
+    [
+     -0.22,
+     1.05,
+     -0.95
+    ]
+   ],
+   "raio": 0.025,
+   "cor": "#37474f"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.22,
+     0.6,
+     -0.3
+    ],
+    [
+     0.22,
+     1.05,
+     -0.95
+    ]
+   ],
+   "raio": 0.025,
+   "cor": "#37474f"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.22,
+     1.05,
+     -0.95
+    ],
+    [
+     0.22,
+     1.05,
+     -0.95
+    ]
+   ],
+   "raio": 0.03,
+   "cor": "#111111"
+  }
+ ]
+}

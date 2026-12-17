@@ -1,0 +1,311 @@
+{
+ "id": "dispensador_granel",
+ "nome": "Dispensador a granel",
+ "categoria": "interior",
+ "descricao": "Móvel de mercado com quatro tubos de acrílico de grãos (feijão, arroz, milho, lentilha) e bicos de saída",
+ "cores": {
+  "principal": "#8d6e63"
+ },
+ "variantes": {
+  "branco": {
+   "principal": "#eceff1"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.7,
+    0.36
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.55,
+    0.012
+   ],
+   "pos": [
+    -0.24,
+    0.08,
+    0.18
+   ],
+   "cor": "#a1887f",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.48,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    1,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.7,
+    -0.16
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.04,
+    0.05,
+    0.38
+   ],
+   "pos": [
+    0,
+    1.7,
+    -0.01
+   ],
+   "cor": "#5d4037",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.98,
+    0.05,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.3,
+    -0.11
+   ],
+   "cor": "#5d4037",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.1,
+   "altura": 0.6,
+   "lados": 12,
+   "pos": [
+    -0.36,
+    1,
+    0.02
+   ],
+   "cor": "#e1f5fe",
+   "opacidade": 0.3,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.105,
+   "altura": 0.04,
+   "lados": 12,
+   "pos": [
+    -0.36,
+    1.6,
+    0.02
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.12,
+   "lados": 12,
+   "pos": [
+    -0.36,
+    1,
+    0.02
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.08,
+   "lados": 8,
+   "pos": [
+    -0.36,
+    0.8,
+    0.02
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    -0.31,
+    0.83,
+    0.06
+   ],
+   "cor": "#e53935",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "toro",
+   "raio": 0.105,
+   "espessura": 0.01,
+   "lados": 12,
+   "pos": [
+    -0.36,
+    1.3,
+    0.02
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.06,
+    0.012
+   ],
+   "pos": [
+    -0.36,
+    0.6,
+    0.186
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.094,
+   "altura": 0.45,
+   "lados": 12,
+   "pos": [
+    -0.36,
+    1.002,
+    0.02
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.094,
+   "altura": 0.5,
+   "lados": 12,
+   "pos": [
+    -0.12,
+    1.002,
+    0.02
+   ],
+   "cor": "#fff8e1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.094,
+   "altura": 0.38,
+   "lados": 12,
+   "pos": [
+    0.12,
+    1.002,
+    0.02
+   ],
+   "cor": "#fbc02d"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.094,
+   "altura": 0.42,
+   "lados": 12,
+   "pos": [
+    0.36,
+    1.002,
+    0.02
+   ],
+   "cor": "#e64a19"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.1,
+   "lados": 10,
+   "pos": [
+    0.4,
+    0.7,
+    0.1
+   ],
+   "cor": "#fafafa"
+  }
+ ]
+}

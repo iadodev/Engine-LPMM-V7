@@ -1,0 +1,49 @@
+{
+ "id": "braco_desviador",
+ "nome": "Braço desviador",
+ "categoria": "maquinas",
+ "descricao": "Braço de esteira de triagem que gira e empurra o pacote para a rampa certa",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 1.25,
+   "cor": "#455a64",
+   "metal": 0.5,
+   "nome": "eixo"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.18,
+    1
+   ],
+   "pos": [
+    0,
+    1.05,
+    0.5
+   ],
+   "cor": "$principal",
+   "nome": "braco"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    0.04,
+    1
+   ],
+   "pos": [
+    0,
+    1.23,
+    0.5
+   ],
+   "cor": "#ffeb3b",
+   "nome": "faixa"
+  }
+ ]
+}

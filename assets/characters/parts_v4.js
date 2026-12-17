@@ -10,8 +10,10 @@
 //   calcado:      tenis | bota | salto | sandalia | chinelo | social   (cor continua em "shoes")
 //   acessorios:   [ 'mochila', 'mochila_escolar', 'bolsa', 'pochete', 'colete_refletivo', 'avental', 'gravata', 'cracha',
 //                   'estetoscopio', 'relogio', 'cachecol', 'mascara', 'oculos_sol', 'oculos_protecao', 'luvas',
-//                   'cinto_ferramentas', 'cinto', 'bolsa_entrega', 'colar', 'brincos', 'pulseira' ]  (ou { tipo, cor })
+//                   'cinto_ferramentas', 'cinto', 'bolsa_entrega', 'colar', 'brincos', 'pulseira',
+//                   'colete_salva_vidas' ]  (ou { tipo, cor }; colete de avião cheio: { tipo: 'colete_salva_vidas', inflado: true })
 
+import { mochila, grupo } from '../scenery/produtos74.js';
 import * as THREE from 'three';
 import { DIMS, headSurface } from './skeleton.js';
 import { rbox, sphere, cylinder, torus, shell, mesh, ico } from './helpers.js';
@@ -25,7 +27,7 @@ export const HAT_NAO_COBRE = ['fone', 'tiara', 'viseira', 'coroa'];
 export const HAT_TYPES_V4 = ['boina', 'chapeu_sol', 'capacete_moto', 'touca_cirurgica', 'viseira', 'cowboy', 'bandana', 'capacete_bike', 'chapeu_coco', 'tiara', 'fone', 'coroa'];
 export const TOP_TYPES = ['camiseta', 'camisa', 'polo', 'regata', 'jaleco', 'terno', 'moletom', 'casaco', 'vestido', 'macacao', 'uniforme'];
 export const SHOE_TYPES = ['tenis', 'bota', 'salto', 'sandalia', 'chinelo', 'social'];
-export const ACCESSORIES = ['mochila', 'mochila_escolar', 'bolsa', 'pochete', 'colete_refletivo', 'avental', 'gravata', 'cracha', 'estetoscopio', 'relogio', 'cachecol', 'mascara',
+export const ACCESSORIES = ['mochila', 'mochila_escolar', 'bolsa', 'pochete', 'colete_refletivo', 'colete_salva_vidas', 'avental', 'gravata', 'cracha', 'estetoscopio', 'relogio', 'cachecol', 'mascara',
   'oculos_sol', 'oculos_protecao', 'luvas', 'cinto_ferramentas', 'cinto', 'bolsa_entrega', 'colar', 'brincos', 'pulseira'];
 export const HELD_ITEMS_V4 = ['caixa', 'sacola', 'prato', 'bandeja', 'vassoura', 'chave_inglesa', 'serrote', 'furadeira', 'pacote', 'camera_foto', 'binoculo', 'mapa', 'garrafa', 'copo',
   'sorvete', 'raquete', 'enxada', 'balde', 'esfregao', 'lanterna', 'extintor', 'apito', 'notebook', 'pasta', 'vara_pesca', 'violao', 'tesoura', 'seringa', 'termometro',
@@ -203,6 +205,13 @@ export function addAcessorios(c, joints, head) {
       case 'mochila': case 'mochila_escolar': {
         const cor = a.cor || (a.tipo === 'mochila' ? '#455a64' : '#e53935');
         const s = a.tipo === 'mochila' ? 1 : 0.85;
+        if (c.v74) {
+          const bolsa=grupo(ch,0,-.064,-.216);
+          bolsa.rotation.y=Math.PI;bolsa.scale.set(.91*w*s,.85*s,.86);
+          mochila(bolsa,{cor});
+          for (const x of [-.11,.11]) M(ch,rbox(.04,.32,.03,.01),'#263238',[x*w,.15,.13]);
+          break;
+        }
         M(ch, rbox(0.32 * w * s, 0.36 * s, 0.16, 0.05), cor, [0, 0.12, -0.2]);
         M(ch, rbox(0.24 * w * s, 0.14 * s, 0.06, 0.03), a.tipo === 'mochila' ? '#37474f' : '#ffeb3b', [0, 0.02, -0.29]);
         for (const x of [-0.11, 0.11]) M(ch, rbox(0.04, 0.32, 0.03, 0.01), '#263238', [x * w, 0.15, 0.13]);
@@ -216,6 +225,17 @@ export function addAcessorios(c, joints, head) {
         M(ch, rbox(0.45 * w, 0.31, 0.275, 0.06), cor, [0, 0.12, 0]);
         M(joints.spine, rbox(0.38 * w, 0.2, 0.245, 0.05), cor, [0, 0.1, 0]);
         for (const y of [0.06, 0.18]) M(ch, rbox(0.455 * w, 0.03, 0.28, 0.01), '#e0e0e0', [0, y, 0]);
+        break;
+      }
+      case 'colete_salva_vidas': { // de avião: duas abas no peito e gola; { tipo, inflado: true } enche
+        const cor = a.cor || '#fdd835'; const e = a.inflado ? 0.13 : 0.03; const z = 0.135 + e / 2; const y = a.inflado ? 0.11 : 0.09;
+        for (const s of [-1, 1]) M(ch, rbox(0.165 * w, 0.34, e, Math.min(0.06, e * 0.45)), cor, [s * 0.1 * w, y, z]);
+        for (const s of [-1, 1]) M(ch, rbox(0.1 * w, a.inflado ? 0.1 : 0.03, 0.3, a.inflado ? 0.045 : 0.012), cor, [s * 0.13 * w, 0.29, 0.02]);
+        M(ch, rbox(0.34 * w, 0.12, a.inflado ? 0.12 : 0.03, a.inflado ? 0.05 : 0.012), cor, [0, 0.27, a.inflado ? -0.18 : -0.145]);
+        M(joints.spine, rbox(0.4 * w, 0.035, 0.265, 0.01), '#263238', [0, 0.12, 0]);
+        M(ch, rbox(0.05, 0.035, 0.012, 0.004), '#eceff1', [0.1 * w, 0.19, z + e / 2 + 0.004]);
+        M(ch, cylinder(0.006, 0.006, 0.13, 5), '#b71c1c', [-0.07 * w, -0.1, z + e / 2]);
+        M(ch, rbox(0.05, 0.04, 0.025, 0.008), '#e53935', [-0.07 * w, -0.175, z + e / 2]);
         break;
       }
       case 'avental': M(ch, rbox(0.3 * w, 0.24, 0.02, 0.01), a.cor || '#fafafa', [0, 0.1, 0.135]); M(hp, rbox(0.32 * w, 0.42, 0.02, 0.01), a.cor || '#fafafa', [0, -0.1, 0.125]); for (const s of [-1, 1]) M(ch, rbox(0.02, 0.12, 0.02, 0.005), a.cor || '#fafafa', [s * 0.1, 0.27, 0.13], [0, 0, s * 0.3]); break;

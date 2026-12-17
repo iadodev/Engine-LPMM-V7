@@ -1,0 +1,104 @@
+[
+ {
+  "n": 1,
+  "texto": "Você acha que o Sol dá a volta na Terra todos os dias?",
+  "inicio": 0,
+  "fim": 3.04
+ },
+ {
+  "n": 2,
+  "texto": "Por milhares de anos, quase todo mundo pensou isso.",
+  "inicio": 3.56,
+  "fim": 6.44
+ },
+ {
+  "n": 3,
+  "texto": "De manhã, a cidade acorda: ônibus, carros e pessoas saindo para trabalhar.",
+  "inicio": 6.88,
+  "fim": 11.24
+ },
+ {
+  "n": 4,
+  "texto": "O Sol parece subir no céu.",
+  "inicio": 11.78,
+  "fim": 13.5
+ },
+ {
+  "n": 5,
+  "texto": "Mas isso é uma ilusão!",
+  "inicio": 13.98,
+  "fim": 15.32
+ },
+ {
+  "n": 6,
+  "texto": "Vamos olhar lá de cima, do espaço.",
+  "inicio": 15.82,
+  "fim": 17.7
+ },
+ {
+  "n": 7,
+  "texto": "Quem gira é a Terra, como um pião, em volta de si mesma.",
+  "inicio": 17.7,
+  "fim": 21.08
+ },
+ {
+  "n": 8,
+  "texto": "Uma volta completa leva vinte e quatro horas.",
+  "inicio": 21.54,
+  "fim": 24.04
+ },
+ {
+  "n": 9,
+  "texto": "O lado virado para o Sol fica claro: é dia.",
+  "inicio": 24.56,
+  "fim": 27.08
+ },
+ {
+  "n": 10,
+  "texto": "O outro lado fica escuro: é noite.",
+  "inicio": 27.08,
+  "fim": 29.72
+ },
+ {
+  "n": 11,
+  "texto": "Na fazenda, os animais acordam com a primeira luz da manhã.",
+  "inicio": 30.18,
+  "fim": 33.66
+ },
+ {
+  "n": 12,
+  "texto": "Na escola, começa a aula.",
+  "inicio": 34.08,
+  "fim": 36.16
+ },
+ {
+  "n": 13,
+  "texto": "À tarde, a luz fica alaranjada, porque atravessa mais ar até chegar em você.",
+  "inicio": 36.16,
+  "fim": 40.7
+ },
+ {
+  "n": 14,
+  "texto": "E quando o seu lado da Terra se afasta do Sol, as luzes da cidade se acendem.",
+  "inicio": 41.16,
+  "fim": 45.56
+ },
+ {
+  "n": 15,
+  "texto": "Enquanto isso, do outro lado do planeta, alguém está acordando agora.",
+  "inicio": 45.98,
+  "fim": 49.74
+ },
+ {
+  "n": 16,
+  "texto": "Então, quem gira: o Sol ou a Terra?",
+  "inicio": 50.2,
+  "fim": 52.2
+ },
+ {
+  "n": 17,
+  "texto": "Escreve aqui nos comentários!",
+  "inicio": 52.64,
+  "fim": 54.28
+ }
+]

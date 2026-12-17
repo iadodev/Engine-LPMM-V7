@@ -1,0 +1,54 @@
+{
+ "id": "coco_verde",
+ "nome": "Coco verde",
+ "categoria": "alimentos",
+ "descricao": "Coco verde inteiro (24 cm)",
+ "cores": {
+  "principal": "#5fa83a"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.11,
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    1.12,
+    1
+   ],
+   "lados": 16
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.03,
+   "pos": [
+    0,
+    0.23,
+    0
+   ],
+   "cor": "#8d6e4a",
+   "raioTopo": 0.02
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.03,
+   "pos": [
+    0.05,
+    0.13,
+    0.085
+   ],
+   "cor": "#8bc34a",
+   "achatar": [
+    1,
+    1.6,
+    0.4
+   ]
+  }
+ ]
+}

@@ -555,8 +555,12 @@ function cobertura(poligonos, largura, altura) {
 
 // contorno de traço (stroke) de uma polilinha: desloca dos dois lados,
 // junção em bisel, ponta redonda quando pedido
-function poligonoDeTraco(pontos, larguraTraco, fechado, pontaRedonda) {
+function poligonoDeTraco(brutos, larguraTraco, fechado, pontaRedonda) {
   const metade = larguraTraco / 2;
+  // ponto repetido não tem direção e viraria um espinho no traço
+  const igual = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6;
+  const pontos = brutos.filter((p, i) => i === 0 || !igual(p, brutos[i - 1]));
+  if (fechado && pontos.length > 1 && igual(pontos[0], pontos[pontos.length - 1])) pontos.pop();
   const n = pontos.length;
   if (n < 2) return [];
   const esquerda = [];
@@ -570,8 +574,10 @@ function poligonoDeTraco(pontos, larguraTraco, fechado, pontaRedonda) {
   for (let i = 0; i < n; i++) {
     const anterior = pontos[fechado ? (i - 1 + n) % n : Math.max(0, i - 1)];
     const proximo = pontos[fechado ? (i + 1) % n : Math.min(n - 1, i + 1)];
-    const n1 = normal(anterior, pontos[i]);
-    const n2 = normal(pontos[i], proximo);
+    // nas pontas do traço aberto só existe um lado: usa a direção dele nos dois
+    const semAntes = !fechado && i === 0; const semDepois = !fechado && i === n - 1;
+    const n1 = semAntes ? normal(pontos[i], proximo) : normal(anterior, pontos[i]);
+    const n2 = semDepois ? n1 : normal(pontos[i], proximo);
     let mx = n1[0] + n2[0];
     let my = n1[1] + n2[1];
     const tam = Math.hypot(mx, my);
@@ -581,14 +587,17 @@ function poligonoDeTraco(pontos, larguraTraco, fechado, pontaRedonda) {
     esquerda.push([pontos[i][0] + mx * d, pontos[i][1] + my * d]);
     direita.push([pontos[i][0] - mx * d, pontos[i][1] - my * d]);
   }
+  // traço fechado é um anel: duas voltas (num polígono só, ficava uma fresta entre o último ponto e o primeiro)
+  if (fechado) return [esquerda, direita.reverse()];
   const poligono = [...esquerda];
   if (!fechado && pontaRedonda) {
     const centro = pontos[n - 1];
     const [nx, ny] = normal(pontos[n - 2], centro);
     for (let i = 1; i < 8; i++) {
       const a = (i / 8) * Math.PI;
-      poligono.push([centro[0] + (nx * Math.cos(a) + -ny * Math.sin(a)) * metade,
-        centro[1] + (ny * Math.cos(a) + nx * Math.sin(a)) * metade]);
+      // o arco passa pela frente da ponta (antes virava para dentro e a ponta saía mordida)
+      poligono.push([centro[0] + (nx * Math.cos(a) + ny * Math.sin(a)) * metade,
+        centro[1] + (ny * Math.cos(a) - nx * Math.sin(a)) * metade]);
     }
   }
   poligono.push(...direita.reverse());
@@ -597,8 +606,8 @@ function poligonoDeTraco(pontos, larguraTraco, fechado, pontaRedonda) {
     const [nx, ny] = normal(centro, pontos[1]);
     for (let i = 1; i < 8; i++) {
       const a = (i / 8) * Math.PI;
-      poligono.push([centro[0] + (-nx * Math.cos(a) + ny * Math.sin(a)) * metade,
-        centro[1] + (-ny * Math.cos(a) - nx * Math.sin(a)) * metade]);
+      poligono.push([centro[0] + (-nx * Math.cos(a) - ny * Math.sin(a)) * metade,
+        centro[1] + (-ny * Math.cos(a) + nx * Math.sin(a)) * metade]);
     }
   }
   return [poligono];

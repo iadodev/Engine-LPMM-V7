@@ -1,0 +1,133 @@
+{
+ "id": "tag_chip",
+ "nome": "Chip da tag",
+ "categoria": "tecnologia",
+ "descricao": "Chip minúsculo de etiqueta RFID, ampliado, com contatos dourados",
+ "cores": {
+  "principal": "#212121"
+ },
+ "variantes": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.2,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.21,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.01,
+   "nome": "chip"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.26,
+    0
+   ],
+   "cor": "#00e676",
+   "brilho": 1.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.025,
+    0.03
+   ],
+   "pos": [
+    -0.12,
+    0.24,
+    0
+   ],
+   "cor": "#ffd54f",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.025,
+    0.03
+   ],
+   "pos": [
+    -0.12,
+    0.3,
+    0
+   ],
+   "cor": "#ffd54f",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.025,
+    0.03
+   ],
+   "pos": [
+    -0.12,
+    0.36,
+    0
+   ],
+   "cor": "#ffd54f",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.025,
+    0.03
+   ],
+   "pos": [
+    0.12,
+    0.24,
+    0
+   ],
+   "cor": "#ffd54f",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.025,
+    0.03
+   ],
+   "pos": [
+    0.12,
+    0.3,
+    0
+   ],
+   "cor": "#ffd54f",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.025,
+    0.03
+   ],
+   "pos": [
+    0.12,
+    0.36,
+    0
+   ],
+   "cor": "#ffd54f",
+   "metal": 0.6
+  }
+ ]
+}

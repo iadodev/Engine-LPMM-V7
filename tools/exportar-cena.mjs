@@ -71,10 +71,11 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as fsNode from 'node:fs';
 import * as zlibNode from 'node:zlib';
+import { Worker } from 'node:worker_threads';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const inicioProcesso = performance.now(); // fases no console, fora do pacote
-const fasesMs = { avaliar: 0, hash: 0, binario: 0 };
+const fasesMs = { avaliar: 0, hash: 0, binario: 0, espera: 0 };
 const medirFase = (nome, fn) => { const t0 = performance.now(); const r = fn(); fasesMs[nome] += performance.now() - t0; return r; };
 
 // ---------- canvas 2D real (antes de importar o motor) ----------
@@ -96,6 +97,7 @@ const { construirCena, atualizarCena, trajeto, resolverPonto } = await import('.
 const { sincronizarInstancias } = await import('../engine/lotes.js');
 const { criarCameraEm } = await import('../engine/camera.js');
 const { aplicarSubmerso } = await import('../engine/submerso.js');
+const { horarioEm, aplicarHorario, ELEV } = await import('../engine/horario.js');
 // V7: imagens PNG (rachaduras) lidas do disco na hora em que a textura é criada
 const { usarLeituraNode, definirPastaProjeto } = await import('../engine/imagens.js');
 usarLeituraNode(fsNode, zlibNode);
@@ -104,7 +106,7 @@ const { definirVento, uniformesVentoV6 } = await import('../engine/vegetacao.js'
 const { arquivosCitados } = await import('../engine/geradores.js');
 const { normalizarPerfil, montarPerfil } = await import('../engine/desempenho.js');
 const { setupEnvironment, setEnvironmentTime } = await import('../assets/index.js');
-const { clamp, lerp, smooth, popBack, CURVAS, chaves, norm3, hash } = await import('../engine/util.js');
+const { clamp, lerp, smooth, popBack, CURVAS, chaves, norm3, hash, naTela } = await import('../engine/util.js');
 const { ICONES } = await import('../engine/sobreposicao.js');
 
 // ---------- argumentos ----------
@@ -186,7 +188,9 @@ const selecaoPrevia = (() => {
 // perfil como no render.mjs: prévia 'auto' vira 'equilibrado', final 'alto'
 // (sem detectar aparelho, que exigiria WebGL). lotes ligados como placa real.
 const desemp = sb.desempenho || {};
-const perfilPedido = normalizarPerfil(desemp.perfil || (sb.versao >= 4 ? 'auto' : null));
+const qualCLI=valorArg('--qualidade');
+const perfilCLI=valorArg('--perfil') || ({basica:'economico',media:'equilibrado',alta:'alto',maxima:'ultra'})[qualCLI];
+const perfilPedido = normalizarPerfil(perfilCLI || desemp.perfil || (sb.versao >= 4 ? 'auto' : null));
 const nomePerfil = perfilPedido === 'auto' ? (modoPrevia ? 'equilibrado' : 'alto') : perfilPedido;
 const perfil = nomePerfil ? montarPerfil(nomePerfil, desemp) : null;
 // pos do palco p/ o Rust (rust/src/pos.rs): qualidade do storyboard (sem
@@ -199,7 +203,16 @@ const sobDemanda = desemp.sobDemanda ?? true;
 
 // ---------- palco sem WebGL (só cena/câmera/luz; pós fica de fora) ----------
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, W / H, 0.5, 900);
+const camera = new THREE.PerspectiveCamera(38, W / H, sb.versao>=7?.015:.5, 900);
+// V7.1: fundo vazio (engine/inspetor.js) no quadro do meio de cada cena; só lê a cena (o pacote não muda) e vai
+// para <pacote>.fundo-v7.json, que a folha do motor rust (tools/folha-rust.mjs) transforma em aviso
+const { medirFundoV7, inspecionar } = await import('../engine/inspetor.js');
+const cameraV7 = camera; // exportarTrilhasCena tem um "camera" local (lista)
+const fundoV7 = {};
+const gravarFundoV7 = (arq, indices) => {
+  if (sb.versao >= 7) writeFileSync(`${arq}.fundo-v7.json`, `${JSON.stringify({ versao: sb.versao, cenas: Object.fromEntries(indices.filter((i) => fundoV7[i]).map((i) => [i, fundoV7[i]])) })}\n`);
+  else rmSync(`${arq}.fundo-v7.json`, { force: true });
+};
 const horarioInicial = (() => {
   const h = sb.ambiente?.horario;
   return Array.isArray(h) ? (Array.isArray(h[0]) ? h[0][1] : h[0]) : sb.ambiente?.ciclo ? 'dia' : h || 'dia';
@@ -224,7 +237,7 @@ const cameraEm = criarCameraEm({
   posicionar: (a, t) => { if (a._tPos === t) return; const v = ctx.vento; ctx.vento = false; atualizarCena(a, t, palavras, true); ctx.vento = v; a._tPos = t; },
 });
 const ctx = {
-  scene, cameraEm, visual: sb.visual || {}, layoutAtual: () => fundos.rotasAtuais(), versao: sb.versao, perfil, lotes,
+  fps:sb.formato.fps, scene, cameraEm, visual: sb.visual || {}, layoutAtual: () => fundos.rotasAtuais(), versao: sb.versao, perfil, lotes,
   cenas: sb.cenas, // V6.12: física que continua entre cenas (igual ao player)
   fundoDe: (d) => ({ ...(sb.ambiente || {}), ...(d.ambiente || {}) }).fundo,
   ambienteDe: (d) => ({ ...(sb.ambiente || {}), ...(d.ambiente || {}) }), // V6.1: buraco na física
@@ -312,13 +325,13 @@ const cameraPip2d = (cena, camDef, tv) => {
 };
 const camada2d = criarCamada2D({
   W, H, sb, palavras, icones: ICONES,
-  util: { clamp, lerp, smooth, popBack, CURVAS, chaves, hash },
+  util: { clamp, lerp, smooth, popBack, CURVAS, chaves, hash, naTela },
   projetar: projetar2d, ponto3d: ponto3d2d, caixaTela: caixaTela2d,
   cameraPip: cameraPip2d, caixaEntidade: caixaEntidade2d,
 });
 
-// ambiente estático da cena (primeiro horário). Horário dinâmico (lista/ciclo
-// interpolando ao longo do tempo) é declarado não exportado nesta fatia.
+// ambiente da cena (primeiro horário). O horário dinâmico (lista/ciclo) é aplicado por quadro em
+// prepararQuadro só na V7; V1–V6 seguem com o primeiro horário (saída congelada) e isso é declarado.
 let ambAtual = null;
 let ambInfo = null;
 const naoExportadoGlobal = new Set([
@@ -335,15 +348,16 @@ const naoExportadoGlobal = new Set([
 ]);
 function aplicarAmbiente(cena) {
   const amb = { ...(sb.ambiente || {}), ...(cena.def.ambiente || {}) };
-  if (Array.isArray(amb.horario) || amb.ciclo) naoExportadoGlobal.add('horário dinâmico interpolado (lista/ciclo) — usado só o primeiro horário');
+  if (!(sb.versao >= 7) && (Array.isArray(amb.horario) || amb.ciclo)) naoExportadoGlobal.add('horário dinâmico interpolado (lista/ciclo) — usado só o primeiro horário');
   const horario = Array.isArray(amb.horario) ? (Array.isArray(amb.horario[0]) ? amb.horario[0][1] : amb.horario[0]) : amb.ciclo ? 'dia' : amb.horario || 'dia';
   const clima = amb.clima || 'limpo';
   const fundo = amb.fundo ?? 'campo';
   const temRua = (cena.def.objetos || []).some((o) => o.asset === 'rua_reta' || o.asset === 'cruzamento');
   const v3 = !!cena.def.vida;
   const v4 = sb.versao >= 4;
-  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios]);
+  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios, ...(sb.versao >= 7 && (amb.ciclo || Array.isArray(amb.horario)) ? [amb.horario, amb.ciclo] : [])]); // V7: cena fixa depois de uma que anoitece não herda a noite
   if (chave === ambAtual) return { horario, clima, fundo };
+  if (sb.versao >= 7) fundos.estrelas.material.opacity = 1; // igual ao player
   ambAtual = chave;
   setEnvironmentTime(scene, env, horario);
   ambInfo = fundos.aplicar(env, { fundo, chao: amb.chao, clima, horario, nuvens: amb.nuvens, sol: amb.sol, v3, v4, v5: sb.versao >= 5, horizonte: amb.horizonte, v6: sb.versao >= 6, v7: sb.versao >= 7, corte: amb.corte, buraco: amb.buraco, povoado: amb.povoado, raios: amb.raios, variacao: amb.variacao || 0, vegetacao: (cena.def.vida?.vegetacao ?? 1) * (v4 && perfil ? perfil.vegetacao : 1) });
@@ -580,6 +594,18 @@ function capturarGeometriaCrua(geo, hash) {
 // eram 60,5 MB crus retidos p/ 0,74 MB comprimidos (RSS do exportador).
 const texturasCruas = new Map();
 const hashCanvasCache = new WeakMap(); // canvas -> {versao, hash}
+// V7.2 otimização: em partes, texturasCruas é limpo entre cenas e o mesmo canvas era comprimido de novo em cada parte;
+// guarda o deflate por canvas + versão (a versão muda quando o desenho muda, como no hashCanvasCache) — mesmos bytes
+const comprimidoCanvasCache = new WeakMap();
+function comprimirPixelsCanvas(img) {
+  const bruto = () => deflateRawSync(Buffer.from(img.pixels.buffer, img.pixels.byteOffset, img.pixels.byteLength), { level: 6 });
+  if (process.env.MM_EXPORT_REFERENCIA === '1') return bruto();
+  const c = comprimidoCanvasCache.get(img);
+  if (c && c.versao === img.versao && c.largura === img.width && c.altura === img.height) return c.comprimido;
+  const comprimido = bruto();
+  comprimidoCanvasCache.set(img, { versao: img.versao, largura: img.width, altura: img.height, comprimido });
+  return comprimido;
+}
 function descreverTextura(tex) {
   if (!tex) return null;
   const img = tex.image || {};
@@ -606,10 +632,7 @@ function descreverTextura(tex) {
     if (modoBinario && !texturasCruas.has(cache.hash)) {
       texturasCruas.set(cache.hash, {
         largura: img.width, altura: img.height,
-        comprimido: deflateRawSync(
-          Buffer.from(img.pixels.buffer, img.pixels.byteOffset, img.pixels.byteLength),
-          { level: 6 },
-        ),
+        comprimido: comprimirPixelsCanvas(img),
       });
     }
     desc.pixelsHash = cache.hash;
@@ -630,7 +653,13 @@ const CHAVES_COR = ['color', 'emissive', 'specular', 'groundColor'];
 const CHAVES_ESCALAR = ['roughness', 'metalness', 'emissiveIntensity', 'opacity', 'alphaTest', 'side', 'flatShading',
   'vertexColors', 'fog', 'toneMapped', 'transparent', 'depthWrite', 'depthTest', 'polygonOffset',
   'polygonOffsetFactor', 'polygonOffsetUnits', 'size', 'sizeAttenuation', 'linewidth', 'shininess',
-  'envMapIntensity', 'aoMapIntensity', 'lightMapIntensity', 'bumpScale', 'normalScale', 'displacementScale'];
+  'envMapIntensity', 'aoMapIntensity', 'lightMapIntensity', 'bumpScale', 'normalScale', 'displacementScale',
+  'transmission', 'ior', 'thickness']; // V7.2: os 3 últimos só existem no MeshPhysicalMaterial (o Rust vira vidro)
+// V7.2 vidro/reflexo (só "versao": 7): userData.vidro (true ou {opacidade, ior}) e userData.reflexo (0..1, SSR do
+// ultra) do MATERIAL vão na descrição; os do Mesh já vão no userData do nó. Convenção completa em rust/src/desenho.rs
+// (fn vidro_do_material). Texto estável p/ a foto do cache.
+const udVidroV7 = (mat) => (sb.versao >= 7 && (mat.userData?.vidro || typeof mat.userData?.reflexo === 'number')
+  ? JSON.stringify([mat.userData.vidro ?? null, mat.userData.reflexo ?? null]) : null);
 const CHAVES_MAPA = ['map', 'alphaMap', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'normalMap', 'lightMap'];
 const cacheDescricaoMaterial = new WeakMap(); // mat -> { foto, hash, desc, texturas }
 function fotoMaterial(mat) {
@@ -671,6 +700,7 @@ function fotoMaterial(mat) {
     mat.stencilWrite ? (mat.stencilRef ?? 0) : null,
     mat.stencilWrite ? mat.stencilFunc : null, mat.stencilWrite ? mat.stencilFail : null,
     mat.stencilWrite ? mat.stencilZFail : null, mat.stencilWrite ? mat.stencilZPass : null);
+  foto.push(udVidroV7(mat));
   return foto;
 }
 const fotoIgual = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -727,6 +757,7 @@ function fotoIgualMaterial(mat, foto) {
     && eq(mat.stencilWrite ? mat.stencilFail : null)
     && eq(mat.stencilWrite ? mat.stencilZFail : null)
     && eq(mat.stencilWrite ? mat.stencilZPass : null)
+    && eq(udVidroV7(mat))
     && i === foto.length;
 }
 // V6.18 vento V6 das plantas (engine/vegetacao.js, materialVentoV6): o material marcado com
@@ -753,7 +784,7 @@ function descreverMaterial(mat, registro, achados) {
         if (!texturasCruas.has(pixelsHash)) {
           texturasCruas.set(pixelsHash, {
             largura: img.width, altura: img.height,
-            comprimido: deflateRawSync(Buffer.from(img.pixels.buffer, img.pixels.byteOffset, img.pixels.byteLength), { level: 6 }),
+            comprimido: comprimirPixelsCanvas(img),
           });
         }
       }
@@ -805,6 +836,11 @@ function descreverMaterial(mat, registro, achados) {
     desc.stencilZPass = mat.stencilZPass;
   }
   if (mat.defines && Object.keys(mat.defines).length) desc.defines = mat.defines;
+  if (udVidroV7(mat)) {
+    const v = mat.userData.vidro;
+    if (v) desc.vidro = typeof v === 'object' ? Object.fromEntries(['opacidade', 'ior'].filter((k) => typeof v[k] === 'number').map((k) => [k, r6(v[k])])) : true;
+    if (typeof mat.userData.reflexo === 'number') desc.reflexo = r6(mat.userData.reflexo);
+  }
   const serializada = JSON.stringify(desc);
   let hash = cacheHashDescricao.get(serializada);
   if (!hash) { hash = sha(serializada); cacheHashDescricao.set(serializada, hash); }
@@ -825,6 +861,12 @@ function prepararQuadro(tReal) {
   const cena = garantir(cenaEm(t));
   for (const c of cenas) if (c.pronta && c.grp) c.grp.visible = c === cena;
   const amb = aplicarAmbiente(cena);
+  // V7: horário dinâmico, a mesma conta do player (engine/horario.js)
+  const hor = horarioEm({ ...(sb.ambiente || {}), ...(cena.def.ambiente || {}) }, cena.def, t, sb.duracao);
+  if (sb.versao >= 7 && hor.dinamico) {
+    amb.dinamico = aplicarHorario(hor, { scene, env, fundos, ambInfo });
+    noiteAgora = amb.dinamico.noiteK;
+  }
   ctx.vento = ambInfo?.clima === 'vento' || ambInfo?.clima === 'tempestade';
   definirVento(ctx.vento, sb.versao >= 6 && ambInfo); // V6: força das rajadas pelo clima da cena (igual ao player)
   // efeitos.js: cena e câmera no tempo visual (lenta/acelerado/congelar);
@@ -846,7 +888,7 @@ function prepararQuadro(tReal) {
   camera.updateProjectionMatrix();
   const distCam = cam.pos.distanceTo(cam.look);
   const area = clamp(distCam * 0.9, 14, 90);
-  const elevSol = { dia: 1, nublado: 1, tarde: 0.42, amanhecer: 0.34, noite: 0.75 }[amb.horario] ?? 1;
+  const elevSol = amb.dinamico?.elevSol ?? ELEV[amb.horario] ?? 1;
   env.sun.target.position.copy(cam.look);
   env.sun.position.copy(cam.look).add(new THREE.Vector3(area * 0.5, area * 1.1 * elevSol, area * 0.8));
   Object.assign(env.sun.shadow.camera, { left: -area, right: area, top: area, bottom: -area, far: area * 5 });
@@ -879,6 +921,7 @@ function percorrerCena(cena, fn) {
 
 function amostrar(tReal, objetosOut = null) {
   const { t, tv, cena, amb, cam } = prepararQuadro(tReal);
+  if (!modoTrilhas && sb.versao >= 7) fundoV7[cenas.indexOf(cena)] = medirFundoV7({ cena, camera, scene, W, H }); // V7.1 (--tempos)
 
   const geometrias = new Map();
   const materiais = new Map();
@@ -987,8 +1030,8 @@ function amostrar(tReal, objetosOut = null) {
     // 0,32/0,88) — o Rust usa os dois no modelo de luz físico
     ambiente: {
       fundo: ambInfo?.fundo ?? amb.fundo, horario: amb.horario, clima: amb.clima, interno: !!ambInfo?.interno,
-      intensidadeAmbiente: amb.horario === 'noite' ? 0.07 : ambInfo?.fundoAgua ? 0.22 : 0.32,
-      exposicao: amb.horario === 'noite' ? 0.72 : 0.88,
+      intensidadeAmbiente: amb.dinamico ? r6(amb.dinamico.intensidadeAmbiente) : amb.horario === 'noite' ? 0.07 : ambInfo?.fundoAgua ? 0.22 : 0.32,
+      exposicao: amb.dinamico ? r6(amb.dinamico.exposicao) : amb.horario === 'noite' ? 0.72 : 0.88,
     },
     camera: {
       posicao: vec(cam.pos), alvo: vec(cam.look), fov: r6(cam.fov),
@@ -1058,6 +1101,9 @@ function exportarTrilhasCena(indiceCena) {
     if (!selecaoPrevia || selecaoPrevia[indiceCena].has(i - q0)) quadros.push(i);
   }
   if (!quadros.length) throw new Error(`Cena ${indiceCena} sem quadros (${def.inicio}–${def.fim}s a ${fps} fps)`);
+  // V7.1: quadro avaliado mais perto do meio da cena (o da folha) mede o fundo vazio
+  const tMeioV7 = (def.inicio + def.fim) / 2;
+  const ordemMeioV7 = quadros.reduce((m, q, k) => (Math.abs(q / fps - tMeioV7) < Math.abs(quadros[m] / fps - tMeioV7) ? k : m), 0);
 
   const objetosBase = [];
   const base = amostrar(quadros[0] / fps, objetosBase);
@@ -1118,9 +1164,12 @@ function exportarTrilhasCena(indiceCena) {
     return hash;
   };
 
+  const ambCena = { ...(sb.ambiente || {}), ...(def.ambiente || {}) };
+  const horarioDinamico = sb.versao >= 7 && (!!ambCena.ciclo || Array.isArray(ambCena.horario));
   const camera = [];
   const luzes = [];
   const fundoNevoa = [];
+  const ambienteQuadros = []; // V7, horário dinâmico: intensidade do ambiente, exposição e cor do chão por quadro
   const ventoQuadros = []; // V6.18: quadroVento() por quadro (só sai se algum material tiver vento V6)
   // camada 2D por quadro: estados deduplicados (legenda/rótulo parados
   // repetem o mesmo estado); quadros2d[ordem] = índice do estado ou null
@@ -1133,14 +1182,20 @@ function exportarTrilhasCena(indiceCena) {
 
   quadros.forEach((qi, ordem) => {
     const t = qi / fps;
-    let cena; let cam;
+    let cena; let cam; let amb;
     if (ordem === 0) {
       cena = garantir(cenaEm(t));
+      amb = { dinamico: base.ambiente };
       cam = { pos: new THREE.Vector3(...base.camera.posicao), look: new THREE.Vector3(...base.camera.alvo), fov: base.camera.fov };
     } else {
-      ({ cena, cam } = prepararQuadro(t));
+      ({ cena, cam, amb } = prepararQuadro(t));
     }
     camera.push({ posicao: vec(cam.pos), alvo: vec(cam.look), fov: r6(cam.fov) });
+    if (sb.versao >= 7 && ordem === ordemMeioV7) {
+      const op={cena,camera:cameraV7,scene,W,H,t};
+      const medida=medirFundoV7(op);
+      fundoV7[indiceCena] = {...medida, geometria:inspecionar({...op,geometria:true})};
+    }
     const climaQuadro = ({ ...(sb.ambiente || {}), ...(def.ambiente || {}) }).clima || 'limpo';
     const quadro2d = camada2d.quadroEm(cena, t, {
       tv: tempoVisualEfeitos(def, t), clima: climaQuadro, primeira: indiceCena === 0,
@@ -1164,6 +1219,7 @@ function exportarTrilhasCena(indiceCena) {
       fundo: scene.background?.isColor ? cor(scene.background) : null,
       nevoa: scene.fog ? { cor: cor(scene.fog.color), near: r6(scene.fog.near), far: r6(scene.fog.far) } : null,
     });
+    if (horarioDinamico) ambienteQuadros.push([r6(amb.dinamico.intensidadeAmbiente), r6(amb.dinamico.exposicao), ...cor(env.hemi.groundColor)]);
     const luzesQuadro = [];
     cacheMaterial.clear();
     const vistos = new Set();
@@ -1382,6 +1438,7 @@ function exportarTrilhasCena(indiceCena) {
     eventosNos,
     ...(estados2d.length ? { camada2d: { largura: W, altura: H, estados: estados2d, quadros: quadros2d } } : {}),
     ...(estadosEfeitos.length ? { efeitos: { largura: W, altura: H, estados: estadosEfeitos, quadros: quadrosEfeitos } } : {}),
+    ...(horarioDinamico ? { ambienteDinamico: { formato: '[intensidadeAmbiente, exposicao, chaoR, chaoG, chaoB] por quadro', quadros: ambienteQuadros } } : {}),
     ...(temVento ? { vento: { formula: 'v6', formato: '[uTempo, uVentoForca, dirX, dirZ, uRajadaVel, uRajadaComp] por quadro (vegetacao.js uniformesVentoV6)', quadros: ventoQuadros } } : {}),
     contagensTrilha: stats,
     estimativaBinario: estimarBinario(base, stats),
@@ -1466,6 +1523,63 @@ function quantizar(array, escala, minimo, maximo, Tipo) {
   return { buf: bufferCru(saida), erroMaximo, clampados };
 }
 
+// V7.2 otimização: a montagem do pacote é síncrona (lê o estado vivo da cena); a compressão das seções roda numa
+// thread à parte (worker) e a gravação fica para finalizar() — em partes, enquanto a próxima cena é avaliada.
+// Mesmos bytes: o worker roda o mesmo deflateRawSync nível 6. O manifesto é serializado na montagem com um marcador
+// no lugar de "secoes" (os tamanhos comprimidos só existem depois) e o marcador vira o JSON das seções no fim.
+// Os dados crus vão transferidos (sem cópia) e o worker os solta assim que comprime (gc lá dentro com --expose-gc):
+// a RAM da parte anterior não fica presa durante a avaliação da seguinte.
+const MARCADOR_SECOES = 'mm-secoes-marcador-7.2-c0f3e9a1';
+const CODIGO_TRABALHADOR_ZLIB = `
+const { parentPort } = require('node:worker_threads');
+const zlib = require('node:zlib');
+parentPort.on('message', ({ id, dados }) => {
+  try {
+    const bruto = Buffer.from(dados.buffer, dados.byteOffset, dados.byteLength);
+    // saída num buffer só (chunkSize ≥ limite do deflate): menos pedaços soltos na memória da thread; mesmos bytes
+    const r = zlib.deflateRawSync(bruto, { level: 6, chunkSize: Math.max(65536, bruto.length + (bruto.length >>> 10) + 65536) });
+    if (r.length < bruto.length) {
+      // resultado dono do próprio ArrayBuffer vai sem cópia; pedaço do pool é copiado
+      const c = r.byteOffset === 0 && r.byteLength === r.buffer.byteLength ? r : Uint8Array.prototype.slice.call(r);
+      parentPort.postMessage({ id, comprimido: c }, [c.buffer]);
+    } else parentPort.postMessage({ id, devolvido: dados }, [dados.buffer]);
+  } catch (e) { parentPort.postMessage({ id, erro: String((e && e.message) || e) }); }
+  if (typeof gc === 'function') setImmediate(() => gc());
+});`;
+let trabalhadorZlib = null;
+let pendentesZlib = 0;
+let proximoIdZlib = 0;
+const esperasZlib = new Map();
+// → Promise<{ dadosArquivo, tamanhoDescomprimido }> (igual ao comprimirSecaoSync); `dados` fica inutilizável
+function comprimirNoTrabalhador(dados) {
+  if (!trabalhadorZlib) {
+    trabalhadorZlib = new Worker(CODIGO_TRABALHADOR_ZLIB, { eval: true });
+    trabalhadorZlib.unref();
+    trabalhadorZlib.on('message', ({ id, comprimido, devolvido, erro }) => {
+      const espera = esperasZlib.get(id);
+      esperasZlib.delete(id);
+      if (--pendentesZlib === 0) trabalhadorZlib.unref(); // sem trabalho: não segura o fim do processo
+      if (erro) espera.erro(new Error(`compressão no worker: ${erro}`));
+      else if (comprimido) espera.ok({ dadosArquivo: Buffer.from(comprimido.buffer, comprimido.byteOffset, comprimido.byteLength), tamanhoDescomprimido: espera.tamanho });
+      else espera.ok({ dadosArquivo: Buffer.from(devolvido.buffer, devolvido.byteOffset, devolvido.byteLength), tamanhoDescomprimido: 0 });
+    });
+    trabalhadorZlib.on('error', (e) => { for (const espera of esperasZlib.values()) espera.erro(e); esperasZlib.clear(); });
+  }
+  // só um ArrayBuffer inteiro pode ser transferido (pedaço do pool do Buffer: copia)
+  const inteiro = dados.byteOffset === 0 && dados.byteLength === dados.buffer.byteLength ? dados : Uint8Array.prototype.slice.call(dados);
+  const id = proximoIdZlib++;
+  return new Promise((ok, erro) => {
+    esperasZlib.set(id, { ok, erro, tamanho: dados.length });
+    if (pendentesZlib++ === 0) trabalhadorZlib.ref();
+    trabalhadorZlib.postMessage({ id, dados: inteiro }, [inteiro.buffer]);
+  });
+}
+function comprimirSecaoSync(dados) {
+  const comprimido = deflateRawSync(dados, { level: 6 });
+  return comprimido.length < dados.length
+    ? { dadosArquivo: comprimido, tamanhoDescomprimido: dados.length }
+    : { dadosArquivo: dados, tamanhoDescomprimido: 0 };
+}
 function escreverPacoteBinario(trilhas, dadosBinarios, hashPacoteTrilhas, destino = resolve(saida)) {
   if (Buffer.from(new Uint16Array([1]).buffer)[0] !== 1) {
     throw new Error('exportar-cena --binario exige máquina little-endian (formato v1 é LE)');
@@ -1686,6 +1800,7 @@ function escreverPacoteBinario(trilhas, dadosBinarios, hashPacoteTrilhas, destin
       eventosNos: tr.eventosNos, contagensTrilha: tr.contagensTrilha,
       ...(tr.camada2d ? { camada2d: tr.camada2d } : {}),
       ...(tr.efeitos ? { efeitos: tr.efeitos } : {}),
+      ...(tr.ambienteDinamico ? { ambienteDinamico: tr.ambienteDinamico } : {}),
       ...(tr.vento ? { vento: tr.vento } : {}),
     };
   });
@@ -1725,19 +1840,20 @@ function escreverPacoteBinario(trilhas, dadosBinarios, hashPacoteTrilhas, destin
   // comprimida; campo reservado da entrada = tamanho descomprimido
   // (0 = crua). Pacote antigo (flags 0) continua lendo no leitor novo;
   // pacote novo exige leitor novo (o antigo recusa pelo tamanho da seção).
-  const comprimirSecao = (dados) => {
-    const comprimido = deflateRawSync(dados, { level: 6 });
-    return comprimido.length < dados.length
-      ? { dadosArquivo: comprimido, tamanhoDescomprimido: dados.length }
-      : { dadosArquivo: dados, tamanhoDescomprimido: 0 };
-  };
+  const referencia = process.env.MM_EXPORT_REFERENCIA === '1'; // caminho antigo (referência do teste otimiza72)
   const secoesLogicas = [
     { tipo: 2, nome: 'GEOMETRIA', dados: secaoGeo.dados(), count: geometrias.length },
     { tipo: 3, nome: 'INSTANCIAS', dados: secaoInst.dados(), count: blobsInstancias },
     { tipo: 4, nome: 'TRILHAS', dados: secaoTrilhas.dados(), count: cenas.reduce((soma, c) => soma + c.trilhasNos.length, 0) },
     ...(texturas.length ? [{ tipo: 5, nome: 'TEXTURAS', dados: secaoTexturas.dados(), count: texturas.length }] : []),
   ];
-  for (const s of secoesLogicas) Object.assign(s, comprimirSecao(s.dados));
+  for (const s of secoesLogicas) {
+    s.tamanho=s.dados.length;
+    if(sb.versao>=7 && s.tamanho>256*1024*1024) throw Error('Seção '+s.nome+' excedeu 256 MiB. Divida o plano ou reduza as deformações simultâneas.');
+  } // os dados crus seguem para o worker
+  const compressoes = secoesLogicas.map((s) => (referencia ? Promise.resolve(comprimirSecaoSync(s.dados)) : comprimirNoTrabalhador(s.dados))
+    .then((r) => { s.dados = null; Object.assign(s, r); }));
+  compressoes.forEach((c) => c.catch(() => {})); // erro é tratado no finalizar (sem aviso de promessa solta)
   const naoExportadoUniao = [...new Set(trilhas.flatMap((tr) => tr.naoExportado))];
   const removidos = naoExportadoUniao.filter(
     (x) => SUPERSEDIDOS_BINARIO.includes(x) || SUPERSEDIDOS_BINARIO_RE.some((re) => re.test(x)),
@@ -1757,14 +1873,7 @@ function escreverPacoteBinario(trilhas, dadosBinarios, hashPacoteTrilhas, destin
     endianness: 'little',
     // tamanho = conteúdo lógico (descomprimido), como antes; tamanhoArquivo
     // + codificacao são o aditivo da etapa 12 (só quando comprimida)
-    secoes: [
-      { tipo: 1, nome: 'MANIFESTO' },
-      ...secoesLogicas.map((s) => ({
-        tipo: s.tipo, nome: s.nome, tamanho: s.dados.length,
-        ...(s.tamanhoDescomprimido
-          ? { codificacao: 'deflate-cru', tamanhoArquivo: s.dadosArquivo.length } : {}),
-      })),
-    ],
+    secoes: MARCADOR_SECOES, // vira a lista de seções em finalizar() (tamanhos comprimidos)
     compressaoSecoes: {
       codificacao: 'deflate-cru', nivel: 6,
       regra: 'flags bit0 do cabeçalho; reservado da entrada da seção = tamanho descomprimido (0 = crua); conteúdo lógico idêntico ao pacote sem compressão',
@@ -1790,47 +1899,71 @@ function escreverPacoteBinario(trilhas, dadosBinarios, hashPacoteTrilhas, destin
       'efeitos (efeitos.js): overlay (holofote/molduras/flash/explosão/confete) na camada2d e anotação canvas/PiP por quadro em cenas[].efeitos; tempo visual e deslize já aplicados na amostragem',
     ],
   };
-  const manifestoBuf = Buffer.from(`${JSON.stringify(manifesto)}\n`, 'utf8');
-  const secoes = [
-    { tipo: 1, nome: 'MANIFESTO', dados: manifestoBuf, count: 1, ...comprimirSecao(manifestoBuf) },
-    ...secoesLogicas,
-  ];
-  const flags = secoes.some((s) => s.tamanhoDescomprimido) ? 1 : 0;
-  const TAM_CABECALHO = 96;
-  const TAM_ENTRADA = 32;
-  const alinhar8 = (n) => Math.ceil(n / 8) * 8;
-  let cursor = alinhar8(TAM_CABECALHO + secoes.length * TAM_ENTRADA);
-  for (const s of secoes) { s.offset = cursor; cursor = alinhar8(cursor + s.dadosArquivo.length); }
-  const total = secoes.length ? secoes[secoes.length - 1].offset + secoes[secoes.length - 1].dadosArquivo.length : cursor;
-  const buf = Buffer.alloc(total);
-  buf.write('MMCENA\0\0', 0, 'latin1');
-  buf.writeUInt32LE(1, 8); // versão do formato
-  buf.writeUInt32LE(TAM_CABECALHO, 12);
-  buf.writeUInt32LE(flags, 16); // flags: bit0 = seção em deflate cru (etapa 12)
-  buf.writeUInt32LE(secoes.length, 20);
-  buf.writeBigUInt64LE(BigInt(secoes[0].offset), 24); // manifesto: offset
-  buf.writeBigUInt64LE(BigInt(secoes[0].dadosArquivo.length), 32); // manifesto: tamanho no arquivo
-  // 40..48 reservado; 48..80 sha256 de tudo depois do cabeçalho
-  secoes.forEach((s, i) => {
-    const p = TAM_CABECALHO + i * TAM_ENTRADA;
-    buf.writeUInt32LE(s.tipo, p);
-    buf.writeUInt32LE(s.tamanhoDescomprimido, p + 4); // 0 = crua (etapa 12)
-    buf.writeBigUInt64LE(BigInt(s.offset), p + 8);
-    buf.writeBigUInt64LE(BigInt(s.dadosArquivo.length), p + 16);
-    buf.writeBigUInt64LE(BigInt(s.count), p + 24);
-    s.dadosArquivo.copy(buf, s.offset);
-  });
-  createHash('sha256').update(buf.subarray(TAM_CABECALHO)).digest().copy(buf, 48);
-  mkdirSync(dirname(destino), { recursive: true });
-  writeFileSync(destino, buf);
-  writeFileSync(`${destino}.manifesto.json`, manifestoBuf);
-  return {
-    tamanho: buf.length, manifestoTamanho: manifestoBuf.length,
-    secoes: secoes.map((s) => ({ nome: s.nome, offset: s.offset, tamanho: s.dados.length, tamanhoArquivo: s.dadosArquivo.length, count: s.count })),
-    quantizacao: quant, geometrias: geometrias.length, materiais: matHashes.length, texturas: texturas.length,
-    hashArquivo: sha(buf),
+  // serializado agora (o manifesto aponta para objetos vivos da cena); só o marcador muda no finalizar
+  const textoManifesto = JSON.stringify(manifesto);
+  const posMarcador = textoManifesto.indexOf(`"${MARCADOR_SECOES}"`);
+  if (posMarcador < 0 || textoManifesto.indexOf(`"${MARCADOR_SECOES}"`, posMarcador + 1) >= 0) throw new Error('exportar-cena: marcador das seções não é único no manifesto');
+  const contagens = { geometrias: geometrias.length, materiais: matHashes.length, texturas: texturas.length };
+  return { finalizar: criarFinalizador({ compressoes, secoesLogicas, textoManifesto, posMarcador, quant, contagens, destino }) };
+}
+
+// Termina o pacote (espera a compressão, troca o marcador pelas seções, grava). Fora de escreverPacoteBinario de
+// propósito: só segura o que recebe (um closure criado lá dentro seguraria geometrias/texturas cruas da montagem).
+function criarFinalizador({ compressoes, secoesLogicas, textoManifesto, posMarcador, quant, contagens, destino }) {
+  return async () => {
+    await Promise.all(compressoes);
+    const textoSecoes = JSON.stringify([
+      { tipo: 1, nome: 'MANIFESTO' },
+      ...secoesLogicas.map((s) => ({
+        tipo: s.tipo, nome: s.nome, tamanho: s.tamanho,
+        ...(s.tamanhoDescomprimido
+          ? { codificacao: 'deflate-cru', tamanhoArquivo: s.dadosArquivo.length } : {}),
+      })),
+    ]);
+    const marcador = `"${MARCADOR_SECOES}"`;
+    const manifestoBuf = Buffer.from(`${textoManifesto.slice(0, posMarcador)}${textoSecoes}${textoManifesto.slice(posMarcador + marcador.length)}\n`, 'utf8');
+    const secoes = [
+      { tipo: 1, nome: 'MANIFESTO', tamanho: manifestoBuf.length, count: 1, ...comprimirSecaoSync(manifestoBuf) },
+      ...secoesLogicas,
+    ];
+    const flags = secoes.some((s) => s.tamanhoDescomprimido) ? 1 : 0;
+    const TAM_CABECALHO = 96;
+    const TAM_ENTRADA = 32;
+    const alinhar8 = (n) => Math.ceil(n / 8) * 8;
+    let cursor = alinhar8(TAM_CABECALHO + secoes.length * TAM_ENTRADA);
+    for (const s of secoes) { s.offset = cursor; cursor = alinhar8(cursor + s.dadosArquivo.length); }
+    const total = secoes.length ? secoes[secoes.length - 1].offset + secoes[secoes.length - 1].dadosArquivo.length : cursor;
+    const buf = Buffer.alloc(total);
+    buf.write('MMCENA\0\0', 0, 'latin1');
+    buf.writeUInt32LE(1, 8); // versão do formato
+    buf.writeUInt32LE(TAM_CABECALHO, 12);
+    buf.writeUInt32LE(flags, 16); // flags: bit0 = seção em deflate cru (etapa 12)
+    buf.writeUInt32LE(secoes.length, 20);
+    buf.writeBigUInt64LE(BigInt(secoes[0].offset), 24); // manifesto: offset
+    buf.writeBigUInt64LE(BigInt(secoes[0].dadosArquivo.length), 32); // manifesto: tamanho no arquivo
+    // 40..48 reservado; 48..80 sha256 de tudo depois do cabeçalho
+    secoes.forEach((s, i) => {
+      const p = TAM_CABECALHO + i * TAM_ENTRADA;
+      buf.writeUInt32LE(s.tipo, p);
+      buf.writeUInt32LE(s.tamanhoDescomprimido, p + 4); // 0 = crua (etapa 12)
+      buf.writeBigUInt64LE(BigInt(s.offset), p + 8);
+      buf.writeBigUInt64LE(BigInt(s.dadosArquivo.length), p + 16);
+      buf.writeBigUInt64LE(BigInt(s.count), p + 24);
+      s.dadosArquivo.copy(buf, s.offset);
+    });
+    createHash('sha256').update(buf.subarray(TAM_CABECALHO)).digest().copy(buf, 48);
+    mkdirSync(dirname(destino), { recursive: true });
+    writeFileSync(destino, buf);
+    writeFileSync(`${destino}.manifesto.json`, manifestoBuf);
+    return {
+      tamanho: buf.length, manifestoTamanho: manifestoBuf.length,
+      secoes: secoes.map((s) => ({ nome: s.nome, offset: s.offset, tamanho: s.tamanho, tamanhoArquivo: s.dadosArquivo.length, count: s.count })),
+      quantizacao: quant, ...contagens,
+      hashArquivo: sha(buf),
+    };
   };
 }
+
 
 // ---------- em partes: uma cena por vez, liberando entre partes ----------
 // Solta tudo que uma cena reteve: cena montada (grp fora da scene; a
@@ -1873,18 +2006,28 @@ function exportarParte(i, dirPartes) {
   };
   pacoteParte.hashPacote = medirFase('hash', () => hashJsonCompacto(pacoteParte));
   const arquivo = `parte-${String(i).padStart(3, '0')}.mmcena`;
-  const r = medirFase('binario', () => escreverPacoteBinario([tr], [dados], pacoteParte.hashPacote, join(dirPartes, arquivo)));
-  return {
+  const pendente = medirFase('binario', () => escreverPacoteBinario([tr], [dados], pacoteParte.hashPacote, join(dirPartes, arquivo)));
+  gravarFundoV7(join(dirPartes, arquivo), [i]);
+  const info = {
     arquivo, cenas: [i],
     quadroInicial: tr.quadroInicial, quadroFinalExclusivo: tr.quadroFinalExclusivo,
     quadros: tr.contagensTrilha.quadros, nos: tr.contagensTrilha.nosTotal,
-    hashPacote: pacoteParte.hashPacote, sha256Arquivo: r.hashArquivo,
-    tamanho: r.tamanho, geometrias: r.geometrias, materiais: r.materiais, texturas: r.texturas,
+    hashPacote: pacoteParte.hashPacote,
   };
+  // compressão + gravação terminam depois (finalizar), sobrepostas à cena seguinte
+  return terminarParte(pendente, info);
   // tr/dados/pacoteParte morrem no retorno; liberarEntrePartes faz o resto
 }
+// fora de exportarParte de propósito: a função devolvida só segura pendente/info (um closure criado lá dentro
+// seguraria o contexto inteiro — tr e dados da parte — até a parte seguinte terminar de avaliar)
+function terminarParte(pendente, info) {
+  return async () => {
+    const r = await pendente.finalizar();
+    return { ...info, sha256Arquivo: r.hashArquivo, tamanho: r.tamanho, geometrias: r.geometrias, materiais: r.materiais, texturas: r.texturas };
+  };
+}
 
-function exportarEmPartes() {
+async function exportarEmPartes() {
   const dirPartes = resolve(saida);
   mkdirSync(dirPartes, { recursive: true });
   // parte velha de rodada anterior (mais cenas) não fica p/ trás
@@ -1894,12 +2037,22 @@ function exportarEmPartes() {
     }
   }
   const partes = [];
-  for (let i = 0; i < sb.cenas.length; i++) {
-    const info = exportarParte(i, dirPartes);
+  // a parte i comprime/grava nas threads do zlib enquanto a parte i+1 é avaliada (mesmos bytes, mesma ordem no log)
+  let anterior = null;
+  const fechar = async (pendente) => {
+    const t0 = performance.now();
+    const info = await pendente.terminar();
+    fasesMs.espera += performance.now() - t0;
     partes.push(info);
+    console.log(`parte=${pendente.i} cena=${pendente.i} quadros=${info.quadros} nos=${info.nos} arquivo=${info.arquivo} tamanho=${info.tamanho} B rssMB=${Math.round(process.memoryUsage().rss / 1048576)}`);
+  };
+  for (let i = 0; i < sb.cenas.length; i++) {
+    const terminar = exportarParte(i, dirPartes);
     liberarEntrePartes();
-    console.log(`parte=${i} cena=${i} quadros=${info.quadros} nos=${info.nos} arquivo=${info.arquivo} tamanho=${info.tamanho} B rssMB=${Math.round(process.memoryUsage().rss / 1048576)}`);
+    if (anterior) await fechar(anterior);
+    anterior = { i, terminar };
   }
+  if (anterior) await fechar(anterior);
   escreverJsonIndentado(join(dirPartes, 'partes.json'), {
     formato: 'mundomodelado-pacote-em-partes',
     versaoFormato: 1,
@@ -1923,7 +2076,7 @@ let pacote = null;
 let resultadoBinario = null;
 let partes = null;
 if (modoPartes) {
-  partes = exportarEmPartes();
+  partes = await exportarEmPartes();
 } else {
   trilhas = modoTrilhas
     ? medirFase('avaliar', () => sb.cenas.map((_, i) => i).filter((i) => cenaFiltro === null || i === cenaFiltro).map(exportarTrilhasCena))
@@ -1949,11 +2102,15 @@ if (modoPartes) {
   };
   pacote.hashPacote = medirFase('hash', () => hashJsonCompacto(pacote));
   if (modoBinario) {
-    resultadoBinario = medirFase('binario', () => escreverPacoteBinario(trilhas, dadosBinarios, pacote.hashPacote));
+    const pendente = medirFase('binario', () => escreverPacoteBinario(trilhas, dadosBinarios, pacote.hashPacote));
+    const t0 = performance.now();
+    resultadoBinario = await pendente.finalizar();
+    fasesMs.binario += performance.now() - t0;
   } else {
     mkdirSync(dirname(resolve(saida)), { recursive: true });
     medirFase('binario', () => escreverJsonIndentado(resolve(saida), pacote));
   }
+  gravarFundoV7(resolve(saida), Object.keys(fundoV7).map(Number));
 }
 for (const tr of trilhas || []) {
   const c = tr.contagensTrilha; const e = tr.estimativaBinario;
@@ -1983,5 +2140,9 @@ if (resultadoBinario) {
 }
 // tempo/RAM só no console (fora do pacote, pra não quebrar o determinismo)
 console.log(`tempoExportacaoMs: ${Math.round(performance.now() - inicioExport)}`);
-console.log(`fasesExportacaoMs: preparar=${Math.max(0, Math.round(inicioExport - inicioProcesso))} avaliar=${Math.round(fasesMs.avaliar)} hash=${Math.round(fasesMs.hash)} binario=${Math.round(fasesMs.binario)} total=${Math.round(performance.now() - inicioProcesso)}${modoPrevia ? ` previa=1 fpsPacote=${fpsPacote}` : ''}`);
+console.log(`fasesExportacaoMs: preparar=${Math.max(0, Math.round(inicioExport - inicioProcesso))} avaliar=${Math.round(fasesMs.avaliar)} hash=${Math.round(fasesMs.hash)} binario=${Math.round(fasesMs.binario)}${fasesMs.espera ? ` esperaCompressao=${Math.round(fasesMs.espera)}` : ''} total=${Math.round(performance.now() - inicioProcesso)}${modoPrevia ? ` previa=1 fpsPacote=${fpsPacote}` : ''}`);
 console.log(`ramRssMB: ${Math.round(process.memoryUsage().rss / 1048576)} heapMB: ${Math.round(process.memoryUsage().heapUsed / 1048576)}`);
+{
+  const { estatisticaCacheDesempate: ed } = await import('../assets/scenery/desempate72.js');
+  if (ed.acertos || ed.faltas) console.log(`cacheDesempate: acertos=${ed.acertos} faltas=${ed.faltas} semCache=${ed.semCache}`);
+}

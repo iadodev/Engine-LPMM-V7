@@ -1,0 +1,14 @@
+{
+ "id": "mascara_oxigenio",
+ "nome": "Máscara de oxigênio de avião",
+ "categoria": "transporte",
+ "descricao": "Máscara de oxigênio amarela pendurada pelo tubo transparente (cai do bagageiro na emergência); a máscara fica embaixo (y=0) e o tubo sobe 0,45 m",
+ "cores": {"principal": "#ffca28"},
+ "pecas": [
+  {"forma": "cilindro", "raio": 0.06, "raioTopo": 0.045, "altura": 0.08, "pos": [0, 0, 0], "cor": "$principal", "nome": "mascara"},
+  {"forma": "toro", "raio": 0.058, "espessura": 0.008, "pos": [0, 0.0, 0], "giro": [90, 0, 0], "cor": "#f9a825"},
+  {"forma": "cilindro", "raio": 0.035, "altura": 0.05, "pos": [0, 0.08, 0], "cor": "#ffffff", "opacidade": 0.7, "nome": "bolsa"},
+  {"forma": "tubo", "pontos": [[0, 0.13, 0], [0.02, 0.3, 0.01], [0, 0.45, 0]], "raio": 0.006, "cor": "#e0f7fa", "opacidade": 0.8, "nome": "tubo"},
+  {"forma": "tubo", "pontos": [[-0.06, 0.04, 0], [0, 0.12, -0.06], [0.06, 0.04, 0]], "raio": 0.004, "cor": "#795548", "nome": "elastico"}
+ ]
+}

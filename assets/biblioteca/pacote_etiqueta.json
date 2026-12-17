@@ -1,0 +1,104 @@
+{
+ "id": "pacote_etiqueta",
+ "nome": "Pacote com etiqueta",
+ "categoria": "interior",
+ "descricao": "Caixa de encomenda laranja com fita e etiqueta de envio com código de barras",
+ "cores": {
+  "principal": "#ee4d2d"
+ },
+ "variantes": {
+  "parda": {
+   "principal": "#c8a165"
+  },
+  "azul": {
+   "principal": "#1e88e5"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.36,
+    0.4
+   ],
+   "arredondar": 0.015,
+   "cor": "$principal",
+   "nome": "caixa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.005,
+    0.402
+   ],
+   "pos": [
+    0,
+    0.36,
+    0
+   ],
+   "cor": "#f5e6c8",
+   "nome": "fita"
+  },
+  {
+   "forma": "placa",
+   "tam": [
+    0.3,
+    0.2
+   ],
+   "pos": [
+    0,
+    0.08,
+    0.202
+   ],
+   "cor": "#ffffff",
+   "nome": "etiqueta"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.011,
+    0.09,
+    0.004
+   ],
+   "pos": [
+    -0.1,
+    0.14,
+    0.204
+   ],
+   "cor": "#111111",
+   "repetir": {
+    "n": 11,
+    "passo": [
+     0.02,
+     0,
+     0
+    ]
+   },
+   "nome": "codigo_barras"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.24,
+    0.012,
+    0.004
+   ],
+   "pos": [
+    0,
+    0.11,
+    0.204
+   ],
+   "cor": "#555555",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     -0.022,
+     0
+    ]
+   }
+  }
+ ]
+}

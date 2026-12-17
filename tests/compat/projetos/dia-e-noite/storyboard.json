@@ -1,0 +1,826 @@
+{
+ "versao": 3,
+ "titulo": "Por que existe dia e noite?",
+ "estrutura": "tentativa_e_erro",
+ "musica": {
+  "estilo": "curiosidade"
+ },
+ "progresso": true,
+ "capa": 2.0,
+ "vida": {
+  "populacao": 0.8,
+  "detalhe": "alto"
+ },
+ "cenas": [
+  {
+   "frases": [
+    1,
+    2
+   ],
+   "ambiente": {
+    "fundo": "espaco"
+   },
+   "objetos": [
+    {
+     "id": "terra",
+     "asset": "planeta",
+     "params": {
+      "nome": "terra",
+      "tamanho": 4,
+      "altura": 3,
+      "velocidade": 6
+     }
+    },
+    {
+     "id": "sol",
+     "asset": "sol",
+     "params": {
+      "tamanho": 2.6,
+      "altura": 3
+     },
+     "pos": [
+      7,
+      0
+     ],
+     "movimentos": [
+      {
+       "caminho": [
+        [
+         0,
+         7
+        ],
+        [
+         -7,
+         0
+        ],
+        [
+         0,
+         -7
+        ],
+        [
+         7,
+         0
+        ]
+       ],
+       "vira": false
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "QUEM GIRA?",
+     "estilo": "titulo",
+     "animacao": "palavras"
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "icone",
+     "icone": "interrogacao",
+     "ancora": "sol",
+     "alturaRel": 1.25,
+     "de": "+1.2",
+     "tamanho": 0.12
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     0,
+     9,
+     19
+    ],
+    "olha": [
+     0,
+     2.5,
+     0
+    ]
+   }
+  },
+  {
+   "frases": [
+    3
+   ],
+   "ambiente": {
+    "fundo": "cidade",
+    "horario": [
+     [
+      "inicio",
+      "amanhecer"
+     ],
+     [
+      "fim",
+      "dia"
+     ]
+    ]
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      -2,
+      2.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "para": [
+        2,
+        2.5
+       ]
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     2.2,
+     3.4,
+     11
+    ],
+    "olha": [
+     0,
+     1.7,
+     -2.5
+    ]
+   }
+  },
+  {
+   "frases": [
+    4
+   ],
+   "ambiente": {
+    "fundo": "cidade",
+    "sol": true
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      0,
+      2.5
+     ],
+     "giro": 20,
+     "acoes": [
+      {
+       "clip": "point"
+      }
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": [
+        3,
+        9,
+        -8
+       ]
+      }
+     ]
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "icone",
+     "icone": "sol",
+     "pos": [
+      0.72,
+      0.2
+     ],
+     "tamanho": 0.13,
+     "de": "+0.2"
+    }
+   ],
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": -20,
+    "elevacao": -6
+   }
+  },
+  {
+   "frases": [
+    5
+   ],
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      0,
+      2.5
+     ],
+     "acoes": [
+      {
+       "clip": "facepalm"
+      }
+     ]
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "erro",
+     "texto": "ILUSÃO!",
+     "alvo": "guia"
+    }
+   ],
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": 10
+   }
+  },
+  {
+   "frases": [
+    6
+   ],
+   "transicao": "zoom",
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      0,
+      2.5
+     ],
+     "acoes": [
+      {
+       "clip": "wave"
+      }
+     ],
+     "viraPara": [
+      {
+       "em": "inicio",
+       "alvo": "camera"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      0,
+      2.5,
+      8
+     ],
+     "olha": [
+      0,
+      1.5,
+      0
+     ]
+    },
+    "para": {
+     "pos": [
+      0,
+      55,
+      40
+     ],
+     "olha": [
+      0,
+      0,
+      -20
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    7
+   ],
+   "transicao": "flash",
+   "ambiente": {
+    "fundo": "espaco"
+   },
+   "objetos": [
+    {
+     "id": "terra",
+     "asset": "planeta",
+     "params": {
+      "nome": "terra",
+      "tamanho": 5,
+      "altura": 3,
+      "velocidade": 70
+     }
+    },
+    {
+     "id": "sol",
+     "asset": "sol",
+     "params": {
+      "tamanho": 5,
+      "altura": 4
+     },
+     "pos": [
+      -14,
+      -10
+     ]
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "acerto",
+     "texto": "A TERRA GIRA!",
+     "alvo": "terra"
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "estrelas",
+     "origem": [
+      0,
+      3,
+      0
+     ],
+     "raio": 4,
+     "taxa": 6
+    }
+   ],
+   "camera": {
+    "tipo": "enquadrar",
+    "alvo": "terra",
+    "plano": "geral",
+    "angulo": 15,
+    "elevacao": 12,
+    "aproxima": 1.2,
+    "deriva": 10
+   }
+  },
+  {
+   "frases": [
+    8
+   ],
+   "ambiente": {
+    "fundo": "espaco"
+   },
+   "objetos": [
+    {
+     "id": "terra",
+     "asset": "planeta",
+     "params": {
+      "nome": "terra",
+      "tamanho": 5,
+      "altura": 3,
+      "velocidade": 120
+     }
+    }
+   ],
+   "textos": [
+    {
+     "texto": "24 HORAS",
+     "estilo": "tempo",
+     "de": "+0.3"
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "contador",
+     "rotulo": "uma volta",
+     "valorAte": 24,
+     "unidade": "h",
+     "pos": [
+      0.5,
+      0.25
+     ],
+     "de": "+0.4"
+    }
+   ],
+   "camera": {
+    "alvo": "terra",
+    "plano": "geral",
+    "angulo": -10,
+    "elevacao": 20,
+    "deriva": -12
+   }
+  },
+  {
+   "frases": [
+    9,
+    10
+   ],
+   "ambiente": {
+    "fundo": "espaco",
+    "horario": "noite"
+   },
+   "objetos": [
+    {
+     "id": "terra",
+     "asset": "planeta",
+     "params": {
+      "nome": "terra",
+      "tamanho": 5,
+      "altura": 3,
+      "velocidade": 20
+     }
+    },
+    {
+     "id": "sol",
+     "asset": "sol",
+     "params": {
+      "tamanho": 3.2,
+      "altura": 10,
+      "luz": false
+     },
+     "pos": [
+      -4.5,
+      -7
+     ]
+    }
+   ],
+   "luzes": [
+    {
+     "pos": [
+      -4.5,
+      10,
+      -7
+     ],
+     "cor": "#fff1c8",
+     "intensidade": 260,
+     "alcance": 70
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "etiqueta",
+     "texto": "DIA",
+     "ancora": "terra",
+     "alturaRel": 0.85,
+     "dx": -0.22,
+     "de": "+0.4",
+     "ponto": "#ffd60a"
+    },
+    {
+     "tipo": "etiqueta",
+     "texto": "NOITE",
+     "ancora": "terra",
+     "alturaRel": 0.15,
+     "dx": 0.24,
+     "de": "+2.2",
+     "ponto": "#3949ab"
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     2.5,
+     4,
+     22
+    ],
+    "olha": [
+     -0.6,
+     4.5,
+     -1
+    ]
+   },
+   "fluxos": [
+    {
+     "material": "luz",
+     "origem": {
+      "ancora": "sol"
+     },
+     "destino": {
+      "ancora": "terra"
+     },
+     "taxa": 12
+    }
+   ]
+  },
+  {
+   "frases": [
+    11
+   ],
+   "transicao": "zoom",
+   "ambiente": {
+    "fundo": "fazenda",
+    "horario": [
+     [
+      "inicio",
+      "amanhecer"
+     ],
+     [
+      "fim",
+      "dia"
+     ]
+    ]
+   },
+   "personagens": [
+    {
+     "id": "agr",
+     "preset": "agricultora",
+     "pos": [
+      1.5,
+      1
+     ],
+     "giro": -30,
+     "acoes": [
+      {
+       "clip": "wave"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     3,
+     4.5,
+     13
+    ],
+    "olha": [
+     -2,
+     1.2,
+     -10
+    ]
+   }
+  },
+  {
+   "frases": [
+    12
+   ],
+   "ambiente": {
+    "fundo": "sala_de_aula"
+   },
+   "receitas": [
+    {
+     "receita": "escrever_lousa",
+     "texto": "BOM DIA!",
+     "preset": "professora"
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     0.3,
+     3.4,
+     7.8
+    ],
+    "olha": [
+     0.2,
+     1.2,
+     -3.6
+    ]
+   }
+  },
+  {
+   "frases": [
+    13
+   ],
+   "transicao": "zoom",
+   "ambiente": {
+    "fundo": "parque",
+    "horario": "tarde"
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      0,
+      1.5
+     ],
+     "acoes": [
+      {
+       "clip": "present"
+      }
+     ],
+     "viraPara": [
+      {
+       "em": "inicio",
+       "alvo": "camera"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "MAIS AR = LARANJA",
+     "estilo": "dado",
+     "de": "+0.6"
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     1.4,
+     2.8,
+     8.5
+    ],
+    "olha": [
+     -0.4,
+     1.8,
+     -6
+    ]
+   }
+  },
+  {
+   "frases": [
+    14
+   ],
+   "ambiente": {
+    "fundo": "cidade",
+    "horario": [
+     [
+      "inicio",
+      "tarde"
+     ],
+     [
+      "+2.5",
+      "noite"
+     ]
+    ]
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      0,
+      1.5
+     ],
+     "acoes": [
+      {
+       "clip": "surprised"
+      }
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": [
+        0,
+        8,
+        -20
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -2.6,
+     3.2,
+     10
+    ],
+    "olha": [
+     0.4,
+     2.4,
+     -4
+    ]
+   }
+  },
+  {
+   "frases": [
+    15
+   ],
+   "transicao": "zoom",
+   "ambiente": {
+    "fundo": "quarto"
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "preset": "mundinho",
+     "pos": [
+      -1.2,
+      -2.75
+     ],
+     "acoes": [
+      {
+       "clip": "sit",
+       "ate": "+1.2",
+       "params": {
+        "seatHeight": 0.5
+       }
+      },
+      {
+       "clip": "stand_up",
+       "de": "+1.2",
+       "ate": "+2.2",
+       "params": {
+        "seatHeight": 0.5
+       }
+      },
+      {
+       "clip": "cheer",
+       "de": "+2.2"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "6H DA MANHÃ",
+     "estilo": "tempo",
+     "de": "+0.3"
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     1.5,
+     3.6,
+     7.5
+    ],
+    "olha": [
+     -1,
+     1.2,
+     -3
+    ]
+   },
+   "objetos": [
+    {
+     "id": "vent",
+     "asset": "ventilador",
+     "pos": [
+      1.4,
+      -3.2
+     ],
+     "giro": -30
+    }
+   ]
+  },
+  {
+   "frases": [
+    16,
+    17
+   ],
+   "transicao": "flash",
+   "ambiente": {
+    "fundo": "espaco"
+   },
+   "objetos": [
+    {
+     "id": "terra",
+     "asset": "planeta",
+     "params": {
+      "nome": "terra",
+      "tamanho": 4,
+      "altura": 3,
+      "velocidade": 40
+     }
+    },
+    {
+     "id": "sol",
+     "asset": "sol",
+     "params": {
+      "tamanho": 3,
+      "altura": 3
+     },
+     "pos": [
+      -9,
+      -6
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "astro",
+     "preset": "astronauta",
+     "pos": [
+      1.7,
+      2.4
+     ],
+     "giro": -40,
+     "acoes": [
+      {
+       "clip": "shrug"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "QUEM GIRA: O SOL OU A TERRA?",
+     "estilo": "pergunta",
+     "de": "+0.4"
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     0.9,
+     3.4,
+     13
+    ],
+    "olha": [
+     0.2,
+     2.6,
+     0
+    ]
+   }
+  }
+ ]
+}

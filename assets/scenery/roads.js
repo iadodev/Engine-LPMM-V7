@@ -2,6 +2,9 @@
 
 import * as THREE from 'three';
 import { register, PAL, bx, cyl, rng, mesh, rbox } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const CURB_H = 0.2;
 const ASPHALT_H = 0.06;
@@ -132,3 +135,5 @@ register('campo_futebol', {
     }
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

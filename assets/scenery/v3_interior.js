@@ -2,8 +2,11 @@
 // supermercado, restaurante, fábrica). Escala real (m). Frente para +Z.
 
 import * as THREE from 'three';
-import { register, bx, cyl, ball, mesh, wheel } from './kit.js';
+import { register, bx, cyl, ball, mesh, wheel, cylinder, versaoDoCenario } from './kit.js';
 import { placaTexto } from './texto.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x));
@@ -31,6 +34,7 @@ register('ferro_passar', {
     const base = new THREE.Shape(); base.moveTo(-0.12, -0.07); base.lineTo(0.08, -0.07); base.lineTo(0.15, 0); base.lineTo(0.08, 0.07); base.lineTo(-0.12, 0.07); base.closePath();
     const geo = new THREE.ExtrudeGeometry(base, { depth: 0.04, bevelEnabled: false }); geo.rotateX(Math.PI / 2); geo.translate(0, 0.04, 0); m3(g, geo, '#cfd8dc');
     bx(g, p.cor, 0.22, 0.07, 0.12, -0.01, 0.04, 0, 0.03); bx(g, '#37474f', 0.16, 0.03, 0.04, -0.03, 0.14, 0, 0.01);
+    if (versaoDoCenario() >= 7) for (const x of [-0.09, 0.03]) bx(g, '#37474f', 0.025, 0.035, 0.03, x, 0.108, 0, 0.004); // V7.2: a alça tem pés
   },
 });
 register('ventilador', {
@@ -40,10 +44,12 @@ register('ventilador', {
     cyl(g, p.cor, 0.22, 0.24, 0.05, 0, 0, 0, 16); cyl(g, '#bdbdbd', 0.02, 0.02, 1.1, 0, 0.05, 0, 6);
     const cab = new THREE.Group(); cab.position.y = 1.2; g.add(cab);
     ball(cab, p.cor, 0.08, 0, 0, -0.08, [1, 1, 1.4], 1);
-    const grade = m3(cab, new THREE.TorusGeometry(0.24, 0.008, 4, 24), '#9e9e9e', [0, 0, 0.06]); void grade;
-    const helice = new THREE.Group(); helice.position.z = 0.05; cab.add(helice);
+    const v7 = versaoDoCenario() >= 7; // V7.2: hélice encostada no motor e grade na hélice
+    const grade = m3(cab, new THREE.TorusGeometry(0.24, 0.008, 4, 24), '#9e9e9e', [0, 0, v7 ? 0.045 : 0.06]); void grade;
+    const helice = new THREE.Group(); helice.position.z = v7 ? 0.035 : 0.05; cab.add(helice);
     for (let i = 0; i < 3; i++) { const pa = bx(helice, '#81d4fa', 0.09, 0.2, 0.01, 0, 0.02, 0, 0.01); pa.rotation.z = (i / 3) * TAU; pa.position.set(Math.sin((i / 3) * TAU) * -0.1, Math.cos((i / 3) * TAU) * 0.1, 0); }
     g.userData.update = (t) => { if (!p.ligado) return; helice.rotation.z = t * 25; cab.rotation.y = Math.sin(t * 0.6) * 0.6; };
+    g.userData.mexem = [cab, helice]; // V7.1: o resto funde em lote
   },
 });
 register('luminaria', {
@@ -77,6 +83,7 @@ register('cortina', {
     const partes = [];
     for (const s of [-1, 1]) { const lado = new THREE.Group(); lado.position.set(s * p.largura * 0.32, p.altura, 0); g.add(lado); for (let i = 0; i < 4; i++) { const prega = bx(lado, p.cor, 0.12, p.altura - 0.05, 0.05, (i - 1.5) * 0.11, -p.altura + 0.05, (i % 2) * 0.04, 0.02); void prega; } partes.push(lado); }
     g.userData.update = (t) => partes.forEach((l, i) => { l.rotation.x = Math.sin(t * 0.9 + i) * 0.02; });
+    g.userData.mexem = partes;
   },
 });
 const TEMAS = { paisagem: ['#81d4fa', '#66bb6a', '#fff59d'], comida: ['#ffe0b2', '#e53935', '#ffb300'], abstrato: ['#7e57c2', '#26c6da', '#ff7043'], familia: ['#ffe0b2', '#8d6e63', '#64b5f6'] };
@@ -122,7 +129,7 @@ register('camera', {
   params: { tipo: ['seguranca', 'seguranca | foto'] }, variants: { foto: { tipo: 'foto' } },
   make(g, p) {
     if (p.tipo === 'foto') { bx(g, '#212121', 0.14, 0.09, 0.07, 0, 0, 0, 0.015); cyl(g, '#424242', 0.035, 0.035, 0.07, 0, 0.045, 0.035, 14).rotation.x = Math.PI / 2; m3(g, new THREE.CircleGeometry(0.028, 14), '#4fc3f7', [0, 0.045, 0.1]); bx(g, '#9e9e9e', 0.03, 0.015, 0.02, 0.04, 0.09, 0, 0.004); return; }
-    bx(g, '#eceff1', 0.06, 0.3, 0.06, 0, 2.2, -0.1, 0.01); const cab = new THREE.Group(); cab.position.set(0, 2.45, 0); g.add(cab);
+    (versaoDoCenario() >= 7 ? bx(g, '#eceff1', 0.06, 0.3, 0.08, 0, 2.2, -0.09, 0.01) : bx(g, '#eceff1', 0.06, 0.3, 0.06, 0, 2.2, -0.1, 0.01)); /* V7.2: suporte vai até a cabeça (sem passar da parede) */ const cab = new THREE.Group(); cab.position.set(0, 2.45, 0); g.add(cab);
     bx(cab, '#eceff1', 0.12, 0.1, 0.28, 0, -0.05, 0.08, 0.03); m3(cab, new THREE.CircleGeometry(0.035, 12), '#212121', [0, 0, 0.225]);
     const led = ball(cab, '#ff1744', 0.012, 0.04, 0.03, 0.22, [1, 1, 1], 0); led.material = brilha('#ff1744', 2);
     g.userData.update = (t) => { cab.rotation.y = Math.sin(t * 0.4) * 0.6; led.visible = Math.floor(t * 2) % 2 === 0; };
@@ -136,6 +143,7 @@ register('antena', {
     for (let i = 0; i < 3; i++) { const a = (i / 3) * TAU; cyl(g, '#e53935', 0.04, 0.04, p.altura, Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5, 5); }
     for (let k = 0; k < n; k++) { const y = (k + 0.5) * (p.altura / n); m3(g, new THREE.TorusGeometry(0.5, 0.02, 3, 3), k % 2 ? '#e53935' : '#ffffff', [0, y, 0], [Math.PI / 2, 0, 0]); }
     for (const s of [-1, 1]) bx(g, '#bdbdbd', 1.2, 0.1, 0.05, s * 0.4, p.altura - 1.5, 0, 0.01);
+    if (versaoDoCenario() >= 7) cyl(g, '#bdbdbd', 0.04, 0.04, 1.65, 0, p.altura - 1.5, 0, 6); // V7.2: mastro central segura a luz e as barras
     const luz = ball(g, '#ff1744', 0.12, 0, p.altura + 0.1, 0, [1, 1, 1], 1); luz.material = brilha('#ff1744', 1.5);
     g.userData.update = (t) => { luz.material.emissiveIntensity = Math.sin(t * 3) > 0 ? 2.5 : 0.2; };
   },
@@ -187,7 +195,7 @@ register('cama_hospital', {
     bx(g, '#b0bec5', 1.0, 0.1, 2.05, 0, 0.55, 0, 0.02); bx(g, p.cor, 0.95, 0.14, 1.95, 0, 0.65, 0, 0.05);
     const enc = bx(g, p.cor, 0.95, 0.12, 0.8, 0, 0, 0, 0.05); enc.rotation.x = -0.5; enc.position.set(0, 0.85, -0.65);
     ball(g, '#ffffff', 0.2, 0, 0.98, -0.75, [1.6, 0.5, 1], 1);
-    bx(g, '#90a4ae', 1.0, 0.6, 0.05, 0, 0.55, -1.05, 0.02); for (const s of [-1, 1]) bx(g, '#cfd8dc', 0.03, 0.22, 0.9, s * 0.5, 0.72, -0.2, 0.01);
+    bx(g, '#90a4ae', 1.0, 0.6, 0.05, 0, 0.55, -1.05, 0.02); for (const s of [-1, 1]) bx(g, '#cfd8dc', 0.03, versaoDoCenario() >= 7 ? 0.29 : 0.22, 0.9, s * 0.5, versaoDoCenario() >= 7 ? 0.65 : 0.72, -0.2, 0.01); // V7.2: grade apoiada no estrado
   },
 });
 register('monitor_cardiaco', {
@@ -202,12 +210,13 @@ register('monitor_cardiaco', {
     const linha = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: '#00e676' })); linha.position.set(-0.2, 1.45, 0.063); g.add(linha);
     const ecg = (x) => { const f = ((x % 1) + 1) % 1; return f > 0.42 && f < 0.46 ? (f - 0.42) * 2.4 : f > 0.46 && f < 0.5 ? 0.096 - (f - 0.46) * 4.2 : f > 0.5 && f < 0.53 ? -0.072 + (f - 0.5) * 2.4 : f > 0.62 && f < 0.72 ? Math.sin(((f - 0.62) / 0.1) * Math.PI) * 0.02 : 0; };
     g.userData.update = (t) => { const ciclo = p.bpm / 60; for (let i = 0; i < N; i++) { const x = (i / (N - 1)) * 0.38; pos.set([x, ecg(t * ciclo - (1 - i / (N - 1)) * 1.5), 0], i * 3); } geo.attributes.position.needsUpdate = true; };
+    g.userData.mexem = [linha];
   },
 });
 register('suporte_soro', {
   category: 'interior', label: 'Suporte de soro', description: 'Suporte com bolsa de soro e mangueira (hospital).',
   params: {},
-  make(g) { cyl(g, '#bdbdbd', 0.015, 0.015, 1.9, 0, 0, 0, 6); for (let i = 0; i < 4; i++) { const pe = bx(g, '#9e9e9e', 0.03, 0.03, 0.32, 0, 0, 0, 0.01); pe.rotation.y = (i / 4) * TAU + 0.4; pe.position.set(Math.sin((i / 4) * TAU + 0.4) * 0.14, 0.02, Math.cos((i / 4) * TAU + 0.4) * 0.14); } const b = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.05), vidro('#e1f5fe', 0.7)); b.position.set(0.12, 1.72, 0); g.add(b); cyl(g, '#e0e0e0', 0.004, 0.004, 0.9, 0.12, 0.7, 0, 4); } });
+  make(g) { cyl(g, '#bdbdbd', 0.015, 0.015, 1.9, 0, 0, 0, 6); for (let i = 0; i < 4; i++) { const pe = bx(g, '#9e9e9e', 0.03, 0.03, 0.32, 0, 0, 0, 0.01); pe.rotation.y = (i / 4) * TAU + 0.4; pe.position.set(Math.sin((i / 4) * TAU + 0.4) * 0.14, 0.02, Math.cos((i / 4) * TAU + 0.4) * 0.14); } const b = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.05), vidro('#e1f5fe', 0.7)); b.position.set(0.12, 1.72, 0); g.add(b); cyl(g, '#e0e0e0', 0.004, 0.004, versaoDoCenario() >= 7 ? 0.92 : 0.9, 0.12, 0.7, 0, 4); if (versaoDoCenario() >= 7) { bx(g, '#bdbdbd', 0.14, 0.015, 0.015, 0.07, 1.86, 0, 0.004); cyl(g, '#bdbdbd', 0.005, 0.005, 0.05, 0.12, 1.82, 0, 4); } } }); // V7.2: braço e gancho seguram a bolsa
 register('cortina_hospital', {
   category: 'interior', label: 'Cortina de hospital', description: 'Divisória de cortina em trilho entre leitos.',
   params: { cor: ['#80cbc4', 'cor'], largura: [2.2, 'largura'] },
@@ -223,7 +232,7 @@ register('prateleira_mercado', {
     for (const s of [-1, 1]) for (let nivel = 0; nivel < 4; nivel++) {
       const y = 0.12 + nivel * 0.42; bx(g, '#cfd8dc', 0.42, 0.03, L, s * 0.25, y, 0, 0.005);
       let z = -L / 2 + 0.1;
-      while (z < L / 2 - 0.15) { const tipo = r(); const cor = cores[Math.floor(r() * cores.length)]; const w = tipo < 0.4 ? 0.1 : 0.18; if (tipo < 0.4) cyl(g, cor, 0.045, 0.045, 0.14, s * 0.3, y + 0.03, z + w / 2, 8); else if (tipo < 0.75) bx(g, cor, 0.25, 0.28, w - 0.02, s * 0.3, y + 0.03, z + w / 2, 0.01); else { cyl(g, cor, 0.04, 0.045, 0.24, s * 0.3, y + 0.03, z + w / 2, 8); cyl(g, '#eceff1', 0.015, 0.015, 0.06, s * 0.3, y + 0.27, z + w / 2, 6); } z += w; }
+      while (z < L / 2 - 0.15) { const tipo = r(); const cor = cores[Math.floor(r() * cores.length)] ?? '#ffffff'; /* semente negativa (fundos.js) sorteia índice < 0: branco, que já era o padrão */ const w = tipo < 0.4 ? 0.1 : 0.18; if (tipo < 0.4) cyl(g, cor, 0.045, 0.045, 0.14, s * 0.3, y + 0.03, z + w / 2, 8); else if (tipo < 0.75) bx(g, cor, 0.25, 0.28, w - 0.02, s * 0.3, y + 0.03, z + w / 2, 0.01); else { cyl(g, cor, 0.04, 0.045, 0.24, s * 0.3, y + 0.03, z + w / 2, 8); cyl(g, '#eceff1', 0.015, 0.015, 0.06, s * 0.3, y + 0.27, z + w / 2, 6); } z += w; }
     }
   },
 });
@@ -232,9 +241,11 @@ register('carrinho_compras', {
   params: { cheio: [true, 'com produtos'] },
   make(g, p) {
     for (const [x, z] of [[-0.22, -0.3], [0.22, -0.3], [-0.22, 0.3], [0.22, 0.3]]) wheel(g, x, 0.06, z, 0.05, 0.03);
-    bx(g, '#9e9e9e', 0.5, 0.03, 0.7, 0, 0.12, 0, 0.01);
+    const v7 = versaoDoCenario() >= 7; // V7.2: chassi nas rodas, cesto em hastes e alça no cesto (nada solto)
+    bx(g, '#9e9e9e', 0.5, 0.03, 0.7, 0, v7 ? 0.11 : 0.12, 0, 0.01);
+    if (v7) for (const [x, z] of [[-0.25, -0.35], [0.25, -0.35], [-0.25, 0.35], [0.25, 0.35]]) cyl(g, '#9e9e9e', 0.012, 0.012, 0.26, x, 0.14, z, 6);
     const cesto = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.45, 0.8, 4, 3, 5), new THREE.MeshStandardMaterial({ color: '#b0bec5', wireframe: true })); cesto.position.set(0, 0.62, 0); g.add(cesto);
-    cyl(g, '#e53935', 0.02, 0.02, 0.56, 0, 0, 0, 6).rotation.z = Math.PI / 2; g.children[g.children.length - 1].position.set(0, 0.95, -0.45);
+    cyl(g, '#e53935', 0.02, 0.02, 0.56, 0, 0, 0, 6).rotation.z = Math.PI / 2; g.children[g.children.length - 1].position.set(0, v7 ? 0.86 : 0.95, v7 ? -0.42 : -0.45);
     if (p.cheio) { const cores = ['#e53935', '#fdd835', '#43a047', '#1e88e5', '#fb8c00']; for (let i = 0; i < 6; i++) bx(g, cores[i % 5], 0.15, 0.2, 0.12, -0.15 + (i % 3) * 0.15, 0.42, -0.2 + Math.floor(i / 3) * 0.3, 0.01); }
   },
 });
@@ -249,6 +260,7 @@ register('caixa_mercado', {
     cyl(g, '#9e9e9e', 0.02, 0.02, 0.5, -0.35, 0.9, 0.9, 6); bx(g, '#e53935', 0.2, 0.2, 0.04, -0.35, 1.45, 0.9, 0.01);
     for (const [x, z, c] of [[0.1, -0.5, '#fdd835'], [-0.15, -0.2, '#43a047']]) bx(g, c, 0.16, 0.12, 0.12, x, 0.91, z, 0.01);
     g.userData.update = (t) => faixas.forEach((f, i) => { f.position.z = -1.0 + (((i / 6) * 1.4 + t * 0.3) % 1.4); });
+    g.userData.mexem = faixas;
   },
 });
 register('freezer_mercado', {
@@ -287,8 +299,9 @@ register('maquina_industrial', {
   make(g, p) {
     bx(g, p.cor, 1.8, 0.8, 1.4, 0, 0, 0, 0.04); for (const s of [-1, 1]) bx(g, p.cor, 0.3, 2.2, 0.4, s * 0.75, 0.8, -0.3, 0.03); bx(g, p.cor, 1.8, 0.5, 0.6, 0, 3.0, -0.3, 0.04);
     const pistao = new THREE.Group(); pistao.position.set(0, 2.9, -0.25); g.add(pistao); cyl(pistao, '#bdbdbd', 0.1, 0.1, 0.9, 0, -0.9, 0, 10); bx(pistao, '#757575', 0.9, 0.2, 0.6, 0, -1.1, 0, 0.02);
+    const v7 = versaoDoCenario() >= 7; if (v7) cyl(g, '#78909c', 0.14, 0.14, 0.92, 0, 2.1, -0.25, 12); // V7.2: camisa do pistão presa na viga (a haste não fica solta)
     for (let i = 0; i < 8; i++) bx(g, i % 2 ? '#fdd835' : '#212121', 0.22, 0.12, 0.02, -0.79 + i * 0.225, 0.62, 0.71, 0);
-    bx(g, '#37474f', 0.5, 0.6, 0.15, 1.2, 0.8, 0.4, 0.02); const luzes = ['#00e676', '#ffc400', '#ff1744'].map((c, i) => { const l = ball(g, c, 0.04, 1.2, 1.25 - i * 0.12, 0.49, [1, 1, 0.5], 0); l.material = brilha(c, 1.5); return l; });
+    const px = v7 ? 1.15 : 1.2; bx(g, '#37474f', 0.5, 0.6, 0.15, px, 0.8, 0.4, 0.02); const luzes = ['#00e676', '#ffc400', '#ff1744'].map((c, i) => { const l = ball(g, c, 0.04, px, 1.25 - i * 0.12, 0.49, [1, 1, 0.5], 0); l.material = brilha(c, 1.5); return l; });
     g.userData.update = (t) => { const f = (t * p.velocidade) % 1; pistao.position.y = 2.9 - (f < 0.3 ? sm(f / 0.3) : f < 0.45 ? 1 : 1 - sm((f - 0.45) / 0.55)) * 0.75; luzes[0].visible = f > 0.45; luzes[2].visible = f < 0.45; };
   },
 });
@@ -299,7 +312,7 @@ register('empilhadeira', {
     bx(g, p.cor, 1.1, 0.9, 1.9, 0, 0.25, -0.1, 0.06); bx(g, '#424242', 1.0, 0.5, 0.6, 0, 0.25, -1.0, 0.05);
     for (const [x, z] of [[-0.6, 0.5], [0.6, 0.5], [-0.6, -0.8], [0.6, -0.8]]) wheel(g, x, 0.25, z, 0.25, 0.2);
     for (const s of [-1, 1]) cyl(g, '#424242', 0.04, 0.04, 2.1, s * 0.45, 0.5, -0.4, 6); bx(g, '#424242', 1.0, 0.06, 0.06, 0, 2.6, -0.4, 0.01);
-    for (const s of [-1, 1]) bx(g, '#37474f', 0.06, 2.4, 0.08, s * 0.4, 0.15, 0.95, 0.01);
+    for (const s of [-1, 1]) { if (versaoDoCenario() >= 7) bx(g, '#37474f', 0.06, 2.5, 0.14, s * 0.4, 0.05, 0.91, 0.01); else bx(g, '#37474f', 0.06, 2.4, 0.08, s * 0.4, 0.15, 0.95, 0.01); } // V7.2: torre presa no corpo
     const garfo = new THREE.Group(); garfo.position.set(0, 0.12, 1.0); g.add(garfo);
     bx(garfo, '#37474f', 0.9, 0.5, 0.06, 0, 0, 0, 0.01); for (const s of [-1, 1]) bx(garfo, '#37474f', 0.1, 0.05, 1.0, s * 0.3, 0, 0.5, 0.01);
     bx(garfo, '#a1887f', 1.0, 0.12, 1.0, 0, 0.05, 0.55, 0.01); bx(garfo, '#c8a165', 0.8, 0.55, 0.8, 0, 0.17, 0.55, 0.02);
@@ -318,7 +331,7 @@ register('prateleira_industrial', {
 register('armario_arquivo', {
   category: 'interior', label: 'Arquivo de gavetas', description: 'Arquivo de escritório com 4 gavetas (etapa 0..1 abre a gaveta de cima).',
   params: { cor: ['#90a4ae', 'cor'], progress: [0, 'gaveta aberta 0..1'] },
-  make(g, p) { bx(g, p.cor, 0.5, 1.35, 0.6, 0, 0, 0, 0.02); const gs = []; for (let i = 0; i < 4; i++) { const gv = new THREE.Group(); gv.position.set(0, 0.05 + i * 0.32, 0); g.add(gv); bx(gv, p.cor, 0.46, 0.28, 0.05, 0, 0, 0.29, 0.01); bx(gv, '#cfd8dc', 0.16, 0.03, 0.03, 0, 0.18, 0.33, 0.01); gs.push(gv); } const set = (q) => { gs[3].position.z = sm(cl(q)) * 0.4; }; set(p.progress); g.userData.setProgress = set; } });
+  make(g, p) { bx(g, p.cor, 0.5, 1.35, 0.6, 0, 0, 0, 0.02); const gs = []; for (let i = 0; i < 4; i++) { const gv = new THREE.Group(); gv.position.set(0, 0.05 + i * 0.32, 0); g.add(gv); bx(gv, p.cor, 0.46, 0.28, 0.05, 0, 0, 0.29, 0.01); bx(gv, '#cfd8dc', 0.16, 0.03, 0.03, 0, 0.18, 0.33, 0.01); gs.push(gv); } const set = (q) => { gs[3].position.z = sm(cl(q)) * 0.4; }; set(p.progress); g.userData.setProgress = set; g.userData.mexem = [gs[3]]; } });
 register('bebedouro', {
   category: 'interior', label: 'Bebedouro', description: 'Bebedouro com galão de água azul.',
   params: {},
@@ -334,12 +347,13 @@ register('elevador_porta', {
     const set = (q) => { const k = sm(cl(q)); fol[0].position.x = -0.275 - k * 0.5; fol[1].position.x = 0.275 + k * 0.5; };
     set(p.progress); g.userData.setProgress = set;
     g.userData.update = (t) => { if (!p.ciclo) return; const f = (t % p.ciclo) / p.ciclo; set(f < 0.15 ? f / 0.15 : f < 0.45 ? 1 : f < 0.6 ? 1 - (f - 0.45) / 0.15 : 0); };
+    g.userData.mexem = fol;
   },
 });
 register('catraca', {
   category: 'interior', label: 'Catraca', description: 'Catraca de acesso com braços girando (portaria, metrô).',
   params: {},
-  make(g) { bx(g, '#90a4ae', 0.3, 1.0, 0.9, 0, 0, 0, 0.04); bx(g, '#263238', 0.28, 0.02, 0.3, 0, 1.0, 0.2, 0.01); const rot = new THREE.Group(); rot.position.set(0.15, 0.85, 0); g.add(rot); for (let i = 0; i < 3; i++) { const b = cyl(rot, '#cfd8dc', 0.025, 0.025, 0.5, 0, 0, 0, 6); b.rotation.z = Math.PI / 2; b.position.x = 0.25; const piv = new THREE.Group(); piv.rotation.x = (i / 3) * TAU; rot.add(piv); piv.add(b); } g.userData.update = (t) => { rot.rotation.x = Math.floor(t / 3) * (TAU / 3) + sm(cl((t % 3) / 0.6)) * (TAU / 3); }; } });
+  make(g) { bx(g, '#90a4ae', 0.3, 1.0, 0.9, 0, 0, 0, 0.04); bx(g, '#263238', 0.28, 0.02, 0.3, 0, 1.0, 0.2, 0.01); const rot = new THREE.Group(); rot.position.set(0.15, 0.85, 0); g.add(rot); if (versaoDoCenario() >= 7) mesh(cylinder(0.28, 0.28, 0.06, 12), '#90a4ae', { pos: [0.03, 0, 0], rot: [0, 0, Math.PI / 2], parent: rot }); /* V7.2: tambor prende os braços ao corpo */ for (let i = 0; i < 3; i++) { const b = cyl(rot, '#cfd8dc', 0.025, 0.025, 0.5, 0, 0, 0, 6); b.rotation.z = Math.PI / 2; b.position.x = 0.25; const piv = new THREE.Group(); piv.rotation.x = (i / 3) * TAU; rot.add(piv); piv.add(b); } g.userData.update = (t) => { rot.rotation.x = Math.floor(t / 3) * (TAU / 3) + sm(cl((t % 3) / 0.6)) * (TAU / 3); }; g.userData.mexem = [rot]; } });
 register('porta', {
   category: 'interior', label: 'Porta', description: 'Porta de madeira com batente e maçaneta (etapa 0..1 abre).',
   params: { cor: ['#8d6e63', 'cor'], progress: [0, 'aberta 0..1'] },
@@ -348,6 +362,7 @@ register('porta', {
     const folha = new THREE.Group(); folha.position.set(-0.45, 0, 0); g.add(folha);
     bx(folha, p.cor, 0.9, 2.08, 0.04, 0.45, 0, 0, 0.01); for (const y of [0.4, 1.25]) bx(folha, '#795548', 0.7, 0.6, 0.045, 0.45, y, 0, 0.01); ball(folha, '#ffd54f', 0.035, 0.8, 1.0, 0.05, [1, 1, 1], 0);
     const set = (q) => { folha.rotation.y = -sm(cl(q)) * 1.7; }; set(p.progress); g.userData.setProgress = set;
+    g.userData.mexem = [folha];
   },
 });
 
@@ -379,3 +394,5 @@ register('raizes', {
     raiz(0, topo, 0, p.profundidade * 0.45, 0.025, 0);
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

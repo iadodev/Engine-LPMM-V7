@@ -1,7 +1,10 @@
 // Objetos de rua e de obra (cone, barreira, tijolos, poste, semáforo...). Cada um centrado no chão, frente para +Z.
 
 import * as THREE from 'three';
-import { register, PAL, bx, cyl, wheel, mesh, rbox, sphere, cylinder } from './kit.js';
+import { register, PAL, bx, cyl, wheel, mesh, rbox, sphere, cylinder, versaoDoCenario } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const glow = (color) => new THREE.MeshBasicMaterial({ color });
 
@@ -92,12 +95,15 @@ register('escada', {
   variants: { alta: { height: 3.6 } },
   make(g, p) {
     const len = p.height / Math.cos(0.2);
+    const v7 = versaoDoCenario() >= 7;
     for (const sx of [-1, 1]) {
       const r = bx(g, PAL.wood, 0.07, len, 0.07, sx * 0.25, 0, 0, 0.02);
       r.rotation.x = -0.2;
+      if (v7) r.position.y -= (len / 2) * (1 - Math.cos(0.2));
     }
     for (let y = 0.35; y < p.height; y += 0.35) {
-      bx(g, PAL.woodDark, 0.5, 0.05, 0.06, 0, y, -y * Math.tan(0.2) + 0.03, 0.01);
+      // V7.2: degraus no plano dos montantes (antes ficavam 25 cm à frente, soltos no ar)
+      bx(g, PAL.woodDark, 0.5, 0.05, 0.06, 0, y, v7 ? -(y + 0.025 - p.height / 2) * Math.tan(0.2) : -y * Math.tan(0.2) + 0.03, 0.01);
     }
   },
 });
@@ -112,7 +118,7 @@ register('poste_luz', {
     cyl(g, p.color, 0.08, 0.14, p.height, 0, 0, 0, 8);
     bx(g, p.color, 0.1, 0.1, 1.3, 0, p.height - 0.1, 0.55, 0.02);
     bx(g, '#2b2f34', 0.35, 0.12, 0.6, 0, p.height - 0.2, 1.1, 0.03);
-    mesh(new THREE.BoxGeometry(0.28, 0.04, 0.5), glow('#fff4b0'), { pos: [0, p.height - 0.24, 1.1], parent: g });
+    mesh(new THREE.BoxGeometry(0.28, 0.04, 0.5), glow('#fff4b0'), { pos: [0, p.height - (versaoDoCenario() >= 7 ? 0.21 : 0.24), 1.1], parent: g }); // V7.2: lâmpada encostada na luminária
   },
 });
 
@@ -241,3 +247,5 @@ register('bueiro', {
     for (let i = -3; i <= 3; i++) bx(g, '#7b8794', 0.05, 0.05, 0.42, i * 0.11, 0, 0, 0.005);
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

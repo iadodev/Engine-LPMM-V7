@@ -1,0 +1,354 @@
+{
+ "id": "estante_garagem",
+ "nome": "Estante de garagem",
+ "categoria": "ferramentas",
+ "descricao": "Estante de aço com caixa organizadora, balde, caixa de ferramentas, latas, extensão, frascos e capacete",
+ "cores": {
+  "principal": "#78909c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.035,
+    1.85,
+    0.035
+   ],
+   "pos": [
+    -0.48,
+    0,
+    -0.18
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.96,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.035,
+    1.85,
+    0.035
+   ],
+   "pos": [
+    -0.48,
+    0,
+    0.18
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.96,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.025,
+    0.4
+   ],
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0.43,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.25,
+    0.35
+   ],
+   "pos": [
+    -0.24,
+    0.125,
+    0
+   ],
+   "cor": "#1e88e5",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.41,
+    0.03,
+    0.36
+   ],
+   "pos": [
+    -0.24,
+    0.375,
+    0
+   ],
+   "cor": "#0d47a1",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.12,
+   "raioTopo": 0.14,
+   "altura": 0.25,
+   "lados": 12,
+   "pos": [
+    0.25,
+    0.125,
+    0
+   ],
+   "cor": "#fb8c00"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.18,
+    0.2
+   ],
+   "pos": [
+    0.2,
+    0.555,
+    0.05
+   ],
+   "cor": "#e53935",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.03,
+    0.03
+   ],
+   "pos": [
+    0.2,
+    0.735,
+    0.05
+   ],
+   "cor": "#212121",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 0.17,
+   "lados": 12,
+   "pos": [
+    -0.32,
+    0.555,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.18,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.082,
+   "altura": 0.08,
+   "lados": 12,
+   "pos": [
+    -0.32,
+    0.6,
+    0
+   ],
+   "cor": "#43a047",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.18,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.25,
+    0.3
+   ],
+   "pos": [
+    -0.25,
+    0.985,
+    0
+   ],
+   "cor": "#c8a165",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.012,
+    0.06
+   ],
+   "pos": [
+    -0.25,
+    1.235,
+    0
+   ],
+   "cor": "#a1887f",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "toro",
+   "raio": 0.1,
+   "espessura": 0.025,
+   "lados": 14,
+   "pos": [
+    0.3,
+    1.01,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#ff9800"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.06,
+   "espessura": 0.025,
+   "lados": 12,
+   "pos": [
+    0.3,
+    1.06,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#ff9800"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.2,
+   "lados": 8,
+   "pos": [
+    -0.38,
+    1.415,
+    0
+   ],
+   "cor": "#00897b",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    -0.38,
+    1.615,
+    0
+   ],
+   "cor": "#e53935",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.14,
+   "altura": 0.012,
+   "lados": 12,
+   "pos": [
+    0.27,
+    1.415,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "raioTopo": 0.07,
+   "altura": 0.09,
+   "lados": 12,
+   "pos": [
+    0.27,
+    1.427,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "achatar": [
+    1,
+    0.5,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    0.27,
+    1.517,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.3,
+    0.35
+   ],
+   "pos": [
+    0,
+    1.845,
+    0
+   ],
+   "cor": "#d7b27c",
+   "arredondar": 0.001
+  }
+ ]
+}

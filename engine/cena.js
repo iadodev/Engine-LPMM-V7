@@ -1,3 +1,5 @@
+import { vertices74 } from './orcamento74.js';
+import { desgaste } from './composicao74.js';
 // Montagem e atualização das cenas: objetos, personagens, multidões, fluxos, rastros, escritas e luzes.
 // Tudo é função do tempo t (render exato e repetível).
 
@@ -11,18 +13,24 @@ import { prepararDeformacoesV7 } from './deformar.js';
 import { prepararDidaticos, entradaSaida, adicionarContorno } from './didaticos.js';
 import { prepararPorDentro } from './por_dentro.js';
 import { criarEscrita } from './escritas.js';
-import { fundirEstatico, fundirPersonagem, assetParado, instanciarLotes } from './lotes.js';
+import { fundirEstatico, fundirPersonagem, assetParado, instanciarLotes, fundivelComMoveis, fundirComPartesMoveis } from './lotes.js';
 import { bocaNaFalaV4 } from './labios.js';
 import { criarDetalhes } from './detalhes.js';
+import { rotearCenaV7 } from './caminhos.js';
 import { prepararFisica } from './fisica.js';
 import { prepararObjetoV6, iluminacaoV6 } from '../assets/scenery/v4_cidade.js';
+import { ligarLodV72 } from '../assets/scenery/v72_casas.js';
+import { prepararAssentosV7 } from '../assets/scenery/v72_veiculos.js';
+import { personagensDosAssentos } from './assentos.js';
+import { ligarLodAnimal } from '../assets/scenery/v72_animais.js';
+import { definirVersaoCenario } from '../assets/scenery/kit.js';
 import { CLIPS as CLIPS_MAP, sampleClip } from '../assets/index.js';
 import { DEG, clamp, smooth, dif, norm3, chaves, chavesVec, curva, spline, hash, semente } from './util.js';
 
 // ---------- trajetórias (linha reta, caminho curvo, arco/pulo, curva de velocidade) ----------
 function prepararMovimentos(ent) {
   let cur = ent.pos0.slice();
-  ent.segs = ent.movimentos.map((m) => {
+  ent.segs = ent.movimentos.map((m, i) => {
     const a = cur.slice();
     let b;
     let sp = null;
@@ -34,10 +42,45 @@ function prepararMovimentos(ent) {
       const para = m.para || [a[0], a[2]];
       b = para.length === 3 ? [para[0], para[1], para[2]] : [para[0], a[1], para[1]];
     }
+    // V7 (engine/caminhos.js): fim tirado de dentro do móvel e/ou rota que desvia (mesmos "de"/"ate" e curva)
+    const r = ent.rotasV7?.[i];
+    if (r?.b) b = r.b.slice();
+    const curvaPadrao = sp ? 'suave' : 'linear';
+    if (r?.sp) sp = r.sp;
     const len = sp ? sp.comprimento : Math.hypot(b[0] - a[0], b[2] - a[2]);
     cur = b;
-    return { m, a, b, sp, len, ease: curva(m.curva || (sp ? 'suave' : 'linear')), altura: m.altura || 0 };
+    return { m, a, b, sp, len, ease: curva(m.curva || curvaPadrao), altura: m.altura || 0 };
   });
+}
+// V7: refaz os trechos e os giros de quem andou (depois das rotas): vira para onde anda no começo de cada trecho,
+// segue a tangente da rota durante o trecho e, se o fim foi tirado de dentro de um móvel, vira para ele ao chegar
+function refazerMovimentosV7(ent) {
+  prepararMovimentos(ent);
+  const vira = ent.eventosYaw.filter((e) => 'alvo' in e); // viraPara (guardam o giro já calculado)
+  const mov = [];
+  ent.segs.forEach((s, i) => {
+    if (s.sp?.rota && s.m.vira !== false) {
+      const p = s.sp.pts; const k = p.length - 1;
+      if (Math.hypot(p[k][0] - p[k - 1][0], p[k][2] - p[k - 1][2]) > 1e-4) mov.push({ t: s.m.de, yaw: Math.atan2(p[k][0] - p[k - 1][0], p[k][2] - p[k - 1][2]), rapido: true });
+    } else if (!s.sp) {
+      const dx = s.b[0] - s.a[0];
+      const dz = s.b[2] - s.a[2];
+      if (Math.hypot(dx, dz) > 0.01 && s.m.vira !== false) mov.push({ t: s.m.de, yaw: Math.atan2(dx, dz), rapido: true });
+    }
+    const olha = ent.rotasV7?.[i]?.olha;
+    if (olha !== null && olha !== undefined && s.m.vira !== false) mov.push({ t: s.m.ate, yaw: olha });
+  });
+  ent.eventosYaw = [...mov, ...vira].sort((a, b) => a.t - b.t);
+}
+// V7: rotas de todos os personagens, na primeira atualização completa da cena (o cenário dela já está aplicado:
+// o grupo "fundo:…" visível tem os móveis). Antes disso (só a câmera de outra cena olhando), vale a linha reta.
+function finalizarCaminhosV7(cena) {
+  const cv = cena.caminhosV7;
+  cv.pendente = false;
+  const fundo = cena.ctx.scene?.children.find((o) => o.visible && o.name?.startsWith('fundo:')) || null;
+  cv.fundo = fundo;
+  cena.sentarNoFundoV7?.(fundo); // V7.3 (engine/assentos.js): clip de sentar perto de um sofá/cadeira do cômodo
+  try { cv.relatorio = rotearCenaV7(cena, { fundo, refazer: refazerMovimentosV7, trajeto }); } catch (e) { cv.erro = e.message; }
 }
 
 export function trajeto(ent, t) {
@@ -53,6 +96,8 @@ export function trajeto(ent, t) {
     dist += s.len * u;
     break;
   }
+  // V7: "anim.pos" também é lugar: etiqueta, balão, fluxo e câmera presos no objeto vão junto
+  if (ent.animPos) [x, y, z] = chavesVec(ent.animPos, t, ent.def.anim.suave !== false);
   return { x, y, z, dist };
 }
 
@@ -88,7 +133,12 @@ export function yawDe(cena, ent, t) {
     if (s.sp && t > s.m.de && t < s.m.ate && s.m.vira !== false) {
       const a = trajeto(ent, t - 0.04);
       const b = trajeto(ent, t + 0.04);
-      if (Math.hypot(b.x - a.x, b.z - a.z) > 1e-4) return Math.atan2(b.x - a.x, b.z - a.z);
+      if (Math.hypot(b.x - a.x, b.z - a.z) > 1e-4) {
+        const y = Math.atan2(b.x - a.x, b.z - a.z);
+        // V7: rota que desvia começa a virar de onde estava olhando (sem estalo no primeiro passo)
+        if (s.sp.rota && t - s.m.de < 0.3) { const y0 = yawDe(cena, ent, s.m.de - 1e-3); return y0 + dif(y - y0) * smooth((t - s.m.de) / 0.3); }
+        return y;
+      }
     }
   }
   let prev = ent.yaw0;
@@ -231,13 +281,15 @@ function aplicarToon(raiz) {
 // recursos didáticos que mexem nas peças/materiais do objeto (aí ele não pode ser fundido em lote)
 const MEXE_NAS_PECAS = ['montagem', 'explodir', 'corte', 'cor', 'matiz', 'brilho', 'piscar', 'contorno', 'raiox', 'rosto', 'murchar'];
 // V5: objetos com partes nomeadas (rótulos, camadas, ciclo) e opacidade animada também não
-const podeFundir = (o, obj, ctx) => ctx.lotes && !(ctx.versao >= 7 && (o.deformar || o.rachadura)) && !ctx.visual?.toon && !ctx.visual?.contorno && !(o.opacidade !== undefined && ((ctx.versao >= 5 && Array.isArray(o.opacidade)) || o.opacidade < 1)) && !obj.userData.partes
+// V7.1 (moveis = true): asset animado que diz o que se mexe (userData.mexem) funde o resto (lotes.js)
+const podeFundir = (o, obj, ctx, moveis = false) => ctx.lotes && !(ctx.versao >= 7 && (o.deformar || o.rachadura || o.marca)) && !ctx.visual?.toon && !ctx.visual?.contorno && !(o.opacidade !== undefined && ((ctx.versao >= 5 && Array.isArray(o.opacidade)) || o.opacidade < 1)) && !obj.userData.partes
   && !MEXE_NAS_PECAS.some((k) => o[k] !== undefined && o[k] !== false) && !(o.etapa !== undefined && !obj.userData.setProgress)
-  && assetParado(obj, { usaEtapa: o.etapa !== undefined, anda: (o.movimentos || []).length > 0 });
+  && (moveis ? fundivelComMoveis(obj, { anda: (o.movimentos || []).length > 0 }) : assetParado(obj, { usaEtapa: o.etapa !== undefined, anda: (o.movimentos || []).length > 0 }));
 
 // V7: perfil econômico deixa a arquibancada leve (metade dos torcedores e da taxa de atualização da torcida)
 export function paramsDoPerfil(o, ctx) {
   const p = { ...(o.params || {}) };
+  if (ctx.versao>=7 && /^celular(?:_|$)/.test(o.asset) && p.leve===undefined && ctx.perfil?.nome==='economico') p.leve=true;
   if (ctx.versao >= 7 && o.asset === 'arquibancada' && ctx.perfil?.nome === 'economico') {
     p.torcedores = Math.round((p.torcedores ?? 1500) * 0.5);
     p.hz = Math.max(2, Math.round((p.hz ?? 10) / 2));
@@ -252,6 +304,7 @@ export function construirCena(def, ctx) {
   ctx.scene.add(grp);
   const ents = {};
   const cena = { def, grp, ents, ctx, textos: [], extras: [] };
+  definirVersaoCenario(ctx.versao); // V7.2: ids de veículo montam o modelo com interior (v72_veiculos.js)
 
   const novaEnt = (id, tipo, holder, d, tamanho, extra = {}) => {
     if (!id) throw new Error(`Toda entidade precisa de "id" (cena ${def.inicio}s).`);
@@ -259,6 +312,7 @@ export function construirCena(def, ctx) {
     const pos0 = norm3(d.pos || [0, 0], 0);
     const ent = {
       id, tipo, holder, def: d, pos0, yaw0: (d.giro || 0) * DEG, tamanho,
+      animPos: ctx.versao >= 7 ? d.anim?.pos : null,
       movimentos: (d.movimentos || []).slice().sort((a, b) => a.de - b.de),
       eventosYaw: [], ...extra,
     };
@@ -278,9 +332,11 @@ export function construirCena(def, ctx) {
   for (const o of def.objetos || []) {
     // V7: objeto da biblioteca que se monta ou explode peça a peça fica com uma malha por peça (sem fundir por material)
     const separar = (o.montagem || o.explodir || o.etapa) && SCENERY[o.asset]?.objetoNovo ? { pecasSeparadas: true } : {};
-    const obj = makeScenery(o.asset, { ...(o.variante ? { variant: o.variante } : {}), ...paramsDoPerfil(o, ctx), ...separar });
+    const obj = makeScenery(o.asset, { ...(o.variante ? { variant: o.variante } : {}), ...paramsDoPerfil(o, ctx), ...separar, ...(ctx.versao >= 7 && SCENERY[o.asset]?.v72 ? { v72: true } : {}) });
+    if (ctx.versao >= 7) desgaste(obj,o);
     if (ctx.versao >= 6) prepararObjetoV6(obj, ctx); // V6: vidro com céu e marcas dos cones de luz (antes de fundir)
     if (podeFundir(o, obj, ctx)) fundirEstatico(obj, { chave: `${o.asset}|${o.variante || ''}|${JSON.stringify(o.params || {})}` });
+    else if (ctx.versao >= 7 && podeFundir(o, obj, ctx, true)) fundirComPartesMoveis(obj, { chave: `${o.asset}|${o.variante || ''}|${JSON.stringify(o.params || {})}` });
     if (o.opacidade !== undefined && o.opacidade < 1) {
       obj.traverse((m) => {
         if (!m.isMesh || m.userData.opacidadePropria) return; // V7: água dentro do cano guarda a opacidade dela
@@ -296,6 +352,8 @@ export function construirCena(def, ctx) {
     const holder = new THREE.Group();
     holder.add(obj);
     grp.add(holder);
+    if (ctx.versao >= 7 && obj.userData.lodInterior) ligarLodV72(cena, obj); // V7.2: interior da casa só de perto
+    if (ctx.versao >= 7 && obj.userData.lodAnimal) ligarLodAnimal(cena, obj); // V7.2: animal longe da câmera usa a malha leve
     const s = o.escala || 1;
     holder.scale.setScalar(s);
     const caixa = sceneryBox(obj);
@@ -303,18 +361,21 @@ export function construirCena(def, ctx) {
     const ent = novaEnt(o.id, 'objeto', holder, o, [size.x, size.y, size.z], { obj, escala: s, baseY: Math.max(0, caixa.min.y * s), centro: caixa.getCenter(new THREE.Vector3()).multiplyScalar(s) });
     ent.didatico = prepararDidaticos(ent);
     ent.porDentro = prepararPorDentro(ent, ctx.versao);
-    if (ctx.versao >= 7) ent.deformarV7 = prepararDeformacoesV7(ent, o); // V7: torcer, esticar, quebrar, rachadura PNG
+    if (ctx.versao >= 7) ent.deformarV7 = prepararDeformacoesV7(ent, o, o.deformar ? vertices74(def.fim-def.inicio,ctx.fps||30,def.objetos.filter(a=>a.deformar).length) : undefined); // V7: torcer, esticar, quebrar, rachadura PNG
   }
 
-  for (const c of def.personagens || []) {
+  // V7.3: ônibus com "cobrador"/"motorista": true trazem a pessoa sentada (engine/assentos.js)
+  for (const c of ctx.versao >= 7 ? [...(def.personagens || []), ...personagensDosAssentos(def)] : def.personagens || []) {
     // "pessoa": gente comum variada (idade, gênero e profissão opcionais), sempre igual para a mesma semente
     const sem = c.semente ?? [...String(c.id || 'p')].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 99991, 7);
     // "pessoa": gente comum. V4 → gerarPessoa (idade, gênero, profissão, contexto, estilo); antes → pessoaAleatoria (igual à V3)
+    const opcoes = ctx.versao>=7 ? { itensLeves:ctx.perfil?.nome==='economico', ...c.overrides, v74:true,
+      aparelho:{ luz: (def.ambiente?.horario === 'noite'), ...c.overrides?.aparelho } } : c.overrides || {};
     const ch = c.preset === 'pessoa'
       ? makeCharacter({ ...(ctx.versao >= 4 && !PRESET_NAMES.includes(c.profissao)
         ? gerarPessoa(sem, { idade: c.idade, genero: c.genero, profissao: c.profissao, contexto: c.contexto, estilo: c.estilo })
-        : pessoaAleatoria(sem, { idade: c.idade, genero: c.genero, profissao: c.profissao })), ...(c.overrides || {}), name: c.id })
-      : makePreset(c.preset, c.overrides || {});
+        : pessoaAleatoria(sem, { idade: c.idade, genero: c.genero, profissao: c.profissao })), ...opcoes, name: c.id })
+      : makePreset(c.preset, opcoes);
     if (ctx.visual?.toon) aplicarToon(ch.root);
     if (ctx.visual?.contorno) adicionarContorno(ch.root, '#1d1d1d', 0.012);
     else if (ctx.lotes && !ctx.visual?.toon) fundirPersonagem(ch);
@@ -352,9 +413,34 @@ export function construirCena(def, ctx) {
   // física (V5): a cena inteira assada de uma vez, todos os corpos juntos (para colidirem). Fica depois dos
   // personagens porque a pose em "de" pode virar para um deles (viraPara). Sem "fisica" nos objetos, não cria nada.
   // V6: a física entre cenas monta a cena anterior só até aqui (ctx.soFisica) para saber onde cada objeto parou.
+  if (ctx.versao >= 7) cena.assentos = prepararAssentosV7(cena, { resolverPonto, yawDe, trajeto, refazer: refazerMovimentosV7 }); // V7.3: sentar em qualquer lugar (engine/assentos.js)
   prepararFisica(cena, poseBase, construirCena);
   if (ctx.soFisica) return cena;
+  // V7 (engine/caminhos.js): quem anda desvia de móveis, objetos e dos outros; calculado na 1ª atualização completa
+  if (ctx.versao >= 7 && Object.values(ents).some((e) => e.tipo === 'personagem')) {
+    const pers = Object.values(ents).filter((e) => e.tipo === 'personagem');
+    cena.caminhosV7 = { pendente: true, trajeto };
+    // posição e velocidade de cada personagem em t (a vida do fundo abre caminho para eles)
+    cena.personagensEmV7 = (t) => pers.map((e) => {
+      const p = trajeto(e, t); const a = trajeto(e, t - 0.05); const b = trajeto(e, t + 0.05);
+      return { x: p.x, z: p.z, vx: (b.x - a.x) / 0.1, vz: (b.z - a.z) / 0.1, raio: 0.24 * (e.escala || 1) };
+    });
+  }
 
+  // "icado": cabo do guindaste em cima do objeto enquanto ele desce ou sobe (some quando pousa)
+  for (const ent of Object.values(ents)) {
+    const d = ent.def;
+    if (ent.tipo !== 'objeto' || (d.entrada !== 'icado' && d.saida !== 'icado')) continue;
+    const cabo = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 60, 6), new THREE.MeshStandardMaterial({ color: '#263238', roughness: 0.8 }));
+    cabo.visible = false;
+    grp.add(cabo);
+    cena.extras.push((t) => {
+      const es = entradaSaida(d, t, ent.tamanho[1]);
+      cabo.visible = es.vis && es.dy > 0.05;
+      cabo.position.copy(ent.holder.position);
+      cabo.position.y += ent.tamanho[1] * 0.95 + 30;
+    });
+  }
   for (const m of def.multidoes || []) cena.extras.push(criarMultidao(grp, m, ctx));
   // vida ambiente (V3): pessoas, carros e animais de fundo pelos caminhos do cenário
   // detalhamento automático (V4): objetos secundários, vegetação rasteira e luz ambiente, fora do caminho da câmera
@@ -450,6 +536,7 @@ export function poseBase(cena, ent, t, h) {
 // ---------- atualização (t = tempo do vídeo, já remapeado se houver câmera lenta) ----------
 // soObjetos: só posiciona os objetos (o que o desvio de parede da câmera usa), sem personagens, textos nem vida
 export function atualizarCena(cena, t, palavras, soObjetos = false) {
+  if (!soObjetos && cena.caminhosV7?.pendente) finalizarCaminhosV7(cena);
   for (const ent of Object.values(cena.ents)) {
     if (soObjetos && ent.tipo !== 'objeto') continue;
     const { p, yaw, esc } = poseBase(cena, ent, t, ent.holder);
@@ -460,8 +547,10 @@ export function atualizarCena(cena, t, palavras, soObjetos = false) {
     if (ent.tipo === 'objeto') {
       // vento: árvores e plantas balançam
       if (cena.ctx.vento && /arvore|palmeira|arbusto|girassol|flor|plantacao|horta|pinheiro/.test(d.asset)) ent.holder.rotation.z += Math.sin(t * 1.9 + p.x * 0.7) * 0.05 + 0.03;
-      if (d.etapa && ent.obj.userData.setProgress) setProgress(ent.obj, clamp(chaves(d.etapa, t), 0, 1));
-      updateScenery(ent.obj, t);
+      if (cena.ctx.versao>=7 && typeof d.etapa==='number' && ent.obj.userData.setProgress)
+        setProgress(ent.obj,clamp(d.etapa,0,1));
+      else if (d.etapa && ent.obj.userData.setProgress) setProgress(ent.obj, clamp(chaves(d.etapa, t), 0, 1));
+      updateScenery(ent.obj, ent.obj.userData.tela ? t - cena.def.inicio : t);
       rollWheels(ent.obj, p.dist);
       if (ent.fisica) ent.fisica(t);
       const es = entradaSaida(d, t, ent.tamanho[1]);
@@ -482,7 +571,31 @@ export function atualizarCena(cena, t, palavras, soObjetos = false) {
         }
       }
       animate(ent.ch, ent.camadas, t);
-      if (d.crescer) ent.holder.scale.setScalar(Math.max(0.0001, escAnim));
+      for (const item of ent.ch.itens74) {
+        item.userData.update?.(t-cena.def.inicio);
+        if (!item.userData.puxar && !item.userData.exibir) continue;
+        // No referencial do personagem, neutralizar o giro do pulso e ajustar a alça à mão.
+        const mao=item.parent, local=new THREE.Matrix4();
+        mao.updateWorldMatrix(true,false);
+        local.copy(ent.holder.matrixWorld).invert().multiply(mao.matrixWorld);
+        item.quaternion.setFromRotationMatrix(new THREE.Matrix4().extractRotation(local)).invert();
+        // Centro da palma definido em makeCharacter. Na pose de apresentação,
+        // o visor permanece voltado para a frente do corpo mesmo se o punho vira.
+        if (item.userData.exibir) {
+          item.position.set(0,.014,.061).applyQuaternion(item.quaternion);
+          item.position.y-=.035;
+          continue;
+        }
+        const altura=local.elements[13]-.035*local.elements[5];
+        item.userData.ajustarAlca(altura);
+        item.position.set(0,-altura,.074).applyQuaternion(item.quaternion);
+        item.position.y-=.035;
+        rollWheels(item,p.dist);
+      }
+      // V7: "aparece"/"some" (com "entrada"/"saida") também valem para personagem; antes eram ignorados em silêncio
+      const es = cena.ctx.versao >= 7 && (d.aparece !== undefined || d.some !== undefined) ? entradaSaida(d, t, ent.tamanho[1]) : null;
+      if (es) { ent.holder.visible = es.vis; ent.holder.position.y += es.dy; ent.holder.rotation.y += es.giro; }
+      if (d.crescer || es) ent.holder.scale.setScalar(Math.max(0.0001, escAnim * (es ? es.esc : 1)));
       // olhaPara: cabeça segue um alvo sem girar o corpo
       if (d.olhaPara) {
         const ev = [].concat(d.olhaPara).filter((o) => o.em <= t && (o.ate ?? Infinity) > t).pop();
@@ -496,6 +609,7 @@ export function atualizarCena(cena, t, palavras, soObjetos = false) {
     }
   }
   if (soObjetos) return;
+  cena.assentos?.(t);
   // objetos segurados na mão
   for (const s of cena.segurados) {
     if (t < s.de || t >= s.ate) continue;

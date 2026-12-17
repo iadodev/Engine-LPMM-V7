@@ -18,3 +18,10 @@ export function formatarCompacto(sb) {
   });
   return `{\n${linhas.join('\n')}\n}\n`;
 }
+
+// Tamanho do vídeo: final no formato cheio; prévia em 480p (lado menor 480, medidas pares por causa do H.264).
+export function tamanhoSaida({ largura, altura }, previa) {
+  const k = previa ? Math.min(1, 480 / Math.min(largura, altura)) : 1;
+  const medida = (n) => (k === 1 ? Math.round(n) : 2 * Math.round((n * k) / 2));
+  return { W: medida(largura), H: medida(altura) };
+}

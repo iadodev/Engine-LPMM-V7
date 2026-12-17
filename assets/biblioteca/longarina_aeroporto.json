@@ -1,0 +1,146 @@
+{
+ "id": "longarina_aeroporto",
+ "nome": "Longarina de aeroporto (4 lugares)",
+ "categoria": "transporte",
+ "descricao": "Fileira de 4 cadeiras de aeroporto presas numa viga de aço (2,3 m), assentos estofados virados para +Z (assento a 0.45 m), braços e pés cromados",
+ "cores": {
+  "principal": "#37474f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.36,
+    0.06,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.27,
+    -0.05
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.8
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.3,
+    0.5
+   ],
+   "pos": [
+    -0.95,
+    0,
+    -0.05
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.8,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.9,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.07,
+    0.46
+   ],
+   "pos": [
+    -0.87,
+    0.385,
+    0.02
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.58,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.52,
+    0.06
+   ],
+   "pos": [
+    -0.87,
+    0.4625,
+    -0.1838
+   ],
+   "cor": "$principal",
+   "giro": [
+    -8,
+    0,
+    0
+   ],
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.58,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.04,
+    0.4
+   ],
+   "pos": [
+    -1.16,
+    0.56,
+    0.02
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.8,
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.58,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "pos": [
+    -1.16,
+    0.42,
+    0.2
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.8,
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.58,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "chave_casa",
+ "nome": "Chave de casa",
+ "categoria": "ferramentas",
+ "descricao": "Chave de porta dourada, de pé: cabeça redonda com furo, haste e dentes",
+ "cores": {"principal": "#f2c200"},
+ "pecas": [
+  {"forma": "toro", "raio": 0.035, "espessura": 0.012, "pos": [0, 0.2, 0], "cor": "$principal", "metal": 0.8, "nome": "cabeca"},
+  {"forma": "caixa", "tam": [0.016, 0.14, 0.008], "pos": [0, 0.025, 0], "cor": "$principal", "metal": 0.8, "nome": "haste"},
+  {"forma": "caixa", "tam": [0.025, 0.015, 0.008], "pos": [0.018, 0.03, 0], "cor": "$principal", "metal": 0.8},
+  {"forma": "caixa", "tam": [0.018, 0.012, 0.008], "pos": [0.015, 0.06, 0], "cor": "$principal", "metal": 0.8},
+  {"forma": "caixa", "tam": [0.022, 0.012, 0.008], "pos": [0.017, 0.09, 0], "cor": "$principal", "metal": 0.8}
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "rampa_triagem",
+ "nome": "Rampa de triagem",
+ "categoria": "maquinas",
+ "descricao": "Rampa inclinada de saída da esteira de triagem, com placa do destino",
+ "cores": {
+  "principal": "#78909c",
+  "placa": "#43a047"
+ },
+ "variantes": {
+  "azul": {
+   "placa": "#1e88e5"
+  },
+  "laranja": {
+   "placa": "#fb8c00"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.05,
+    2
+   ],
+   "pos": [
+    0,
+    0.55,
+    1
+   ],
+   "giro": [
+    16,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "metal": 0.6,
+   "nome": "chapa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.2,
+    2
+   ],
+   "pos": [
+    -0.42,
+    0.58,
+    1
+   ],
+   "giro": [
+    16,
+    0,
+    0
+   ],
+   "cor": "#ffc107",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.84,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.55,
+   "pos": [
+    -0.35,
+    0,
+    1.9
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.7,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 1.9,
+   "pos": [
+    0,
+    0,
+    0.1
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "placa",
+   "tam": [
+    0.8,
+    0.3
+   ],
+   "pos": [
+    0,
+    1.95,
+    0.1
+   ],
+   "cor": "$placa",
+   "nome": "placa"
+  }
+ ]
+}

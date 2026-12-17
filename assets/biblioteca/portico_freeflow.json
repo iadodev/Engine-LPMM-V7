@@ -1,0 +1,827 @@
+{
+ "id": "portico_freeflow",
+ "nome": "Pórtico de pedágio sem cancela",
+ "categoria": "urbano",
+ "descricao": "Arco metálico de pedágio free flow sobre 3 faixas (centros em x = -3.8, 0, 3.8): treliça, antenas brancas, câmeras e refletores apontados para os carros",
+ "cores": {
+  "principal": "#00897b"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1565c0"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.3,
+    0.5,
+    2.2
+   ],
+   "pos": [
+    -7,
+    0,
+    0
+   ],
+   "cor": "#b0b5b9",
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    6.6,
+    0.5
+   ],
+   "pos": [
+    -7,
+    0.5,
+    -0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    6.6,
+    0.5
+   ],
+   "pos": [
+    -7,
+    0.5,
+    0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "pos": [
+    -7,
+    1.6,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "pos": [
+    -7,
+    3.2,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "pos": [
+    -7,
+    4.8,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.3,
+    0.5,
+    2.2
+   ],
+   "pos": [
+    7,
+    0,
+    0
+   ],
+   "cor": "#b0b5b9",
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    6.6,
+    0.5
+   ],
+   "pos": [
+    7,
+    0.5,
+    -0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    6.6,
+    0.5
+   ],
+   "pos": [
+    7,
+    0.5,
+    0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "pos": [
+    7,
+    1.6,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "pos": [
+    7,
+    3.2,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    1.2
+   ],
+   "pos": [
+    7,
+    4.8,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.5,
+    0.28,
+    0.28
+   ],
+   "pos": [
+    0,
+    6.1,
+    -0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.5,
+    0.28,
+    0.28
+   ],
+   "pos": [
+    0,
+    7.2,
+    -0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -6.75,
+     6.2,
+     -0.6
+    ],
+    [
+     -5.25,
+     7.3,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -5.25,
+     7.3,
+     -0.6
+    ],
+    [
+     -3.75,
+     6.2,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -3.75,
+     6.2,
+     -0.6
+    ],
+    [
+     -2.25,
+     7.3,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -2.25,
+     7.3,
+     -0.6
+    ],
+    [
+     -0.75,
+     6.2,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.75,
+     6.2,
+     -0.6
+    ],
+    [
+     0.75,
+     7.3,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.75,
+     7.3,
+     -0.6
+    ],
+    [
+     2.25,
+     6.2,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     2.25,
+     6.2,
+     -0.6
+    ],
+    [
+     3.75,
+     7.3,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     3.75,
+     7.3,
+     -0.6
+    ],
+    [
+     5.25,
+     6.2,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     5.25,
+     6.2,
+     -0.6
+    ],
+    [
+     6.75,
+     7.3,
+     -0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.5,
+    0.28,
+    0.28
+   ],
+   "pos": [
+    0,
+    6.1,
+    0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14.5,
+    0.28,
+    0.28
+   ],
+   "pos": [
+    0,
+    7.2,
+    0.6
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -6.75,
+     6.2,
+     0.6
+    ],
+    [
+     -5.25,
+     7.3,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -5.25,
+     7.3,
+     0.6
+    ],
+    [
+     -3.75,
+     6.2,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -3.75,
+     6.2,
+     0.6
+    ],
+    [
+     -2.25,
+     7.3,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -2.25,
+     7.3,
+     0.6
+    ],
+    [
+     -0.75,
+     6.2,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.75,
+     6.2,
+     0.6
+    ],
+    [
+     0.75,
+     7.3,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.75,
+     7.3,
+     0.6
+    ],
+    [
+     2.25,
+     6.2,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     2.25,
+     6.2,
+     0.6
+    ],
+    [
+     3.75,
+     7.3,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     3.75,
+     7.3,
+     0.6
+    ],
+    [
+     5.25,
+     6.2,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     5.25,
+     6.2,
+     0.6
+    ],
+    [
+     6.75,
+     7.3,
+     0.6
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.18,
+    0.95
+   ],
+   "pos": [
+    -3.8,
+    5.5,
+    -0.9
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    25,
+    0,
+    0
+   ],
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.25,
+    0.06,
+    0.75
+   ],
+   "pos": [
+    -3.8,
+    5.45,
+    -0.92
+   ],
+   "cor": "#29b6f6",
+   "giro": [
+    25,
+    0,
+    0
+   ],
+   "brilho": 1.2
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.5,
+   "pos": [
+    -3.8,
+    5.7,
+    -0.8
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.4,
+    0.9
+   ],
+   "pos": [
+    -2.5,
+    5.45,
+    0.9
+   ],
+   "cor": "#263238",
+   "giro": [
+    20,
+    0,
+    0
+   ],
+   "arredondar": 0.06
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "pos": [
+    -2.5,
+    5.75,
+    1.36
+   ],
+   "cor": "#4fc3f7",
+   "brilho": 0.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.5,
+   "pos": [
+    -2.5,
+    5.8,
+    0.8
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.18,
+    0.95
+   ],
+   "pos": [
+    0,
+    5.5,
+    -0.9
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    25,
+    0,
+    0
+   ],
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.25,
+    0.06,
+    0.75
+   ],
+   "pos": [
+    0,
+    5.45,
+    -0.92
+   ],
+   "cor": "#29b6f6",
+   "giro": [
+    25,
+    0,
+    0
+   ],
+   "brilho": 1.2
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.5,
+   "pos": [
+    0,
+    5.7,
+    -0.8
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.4,
+    0.9
+   ],
+   "pos": [
+    1.3,
+    5.45,
+    0.9
+   ],
+   "cor": "#263238",
+   "giro": [
+    20,
+    0,
+    0
+   ],
+   "arredondar": 0.06
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "pos": [
+    1.3,
+    5.75,
+    1.36
+   ],
+   "cor": "#4fc3f7",
+   "brilho": 0.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.5,
+   "pos": [
+    1.3,
+    5.8,
+    0.8
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.18,
+    0.95
+   ],
+   "pos": [
+    3.8,
+    5.5,
+    -0.9
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    25,
+    0,
+    0
+   ],
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.25,
+    0.06,
+    0.75
+   ],
+   "pos": [
+    3.8,
+    5.45,
+    -0.92
+   ],
+   "cor": "#29b6f6",
+   "giro": [
+    25,
+    0,
+    0
+   ],
+   "brilho": 1.2
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.5,
+   "pos": [
+    3.8,
+    5.7,
+    -0.8
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.4,
+    0.9
+   ],
+   "pos": [
+    5.1,
+    5.45,
+    0.9
+   ],
+   "cor": "#263238",
+   "giro": [
+    20,
+    0,
+    0
+   ],
+   "arredondar": 0.06
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "pos": [
+    5.1,
+    5.75,
+    1.36
+   ],
+   "cor": "#4fc3f7",
+   "brilho": 0.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.5,
+   "pos": [
+    5.1,
+    5.8,
+    0.8
+   ],
+   "cor": "#78909c"
+  }
+ ]
+}

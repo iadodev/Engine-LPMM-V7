@@ -1,0 +1,267 @@
+{
+ "id": "freezer_horizontal",
+ "nome": "Freezer horizontal",
+ "categoria": "interior",
+ "descricao": "Freezer de mercado deitado com tampas de vidro de correr e sorvetes dentro",
+ "cores": {
+  "principal": "#eceff1"
+ },
+ "variantes": {
+  "vermelho": {
+   "principal": "#ef5350"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.46,
+    0.08,
+    0.68
+   ],
+   "cor": "#37474f",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.72,
+    0.72
+   ],
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.502,
+    0.1,
+    0.722
+   ],
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "cor": "#1e88e5",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.06,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.52,
+    0.362
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.08,
+    0.012
+   ],
+   "pos": [
+    0.5,
+    0.12,
+    0.362
+   ],
+   "cor": "#90a4ae",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.08,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.8,
+    0.34
+   ],
+   "cor": "#cfd8dc",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     -0.68
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.08,
+    0.72
+   ],
+   "pos": [
+    -0.73,
+    0.8,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.46,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.42,
+    0.012,
+    0.64
+   ],
+   "pos": [
+    0,
+    0.8,
+    0
+   ],
+   "cor": "#455a64",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.06,
+   "lados": 10,
+   "pos": [
+    -0.55,
+    0.812,
+    -0.16
+   ],
+   "cor": "#f48fb1",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.27,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.06,
+   "lados": 10,
+   "pos": [
+    -0.42,
+    0.812,
+    0
+   ],
+   "cor": "#8d6e63",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.27,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.05,
+    0.1
+   ],
+   "pos": [
+    -0.55,
+    0.812,
+    0.16
+   ],
+   "cor": "#42a5f5",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.27,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.02,
+    0.18
+   ],
+   "pos": [
+    -0.38,
+    0.872,
+    0.12
+   ],
+   "cor": "#ffca28",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.3,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.74,
+    0.02,
+    0.66
+   ],
+   "pos": [
+    -0.36,
+    0.86,
+    0
+   ],
+   "cor": "#b3e5fc",
+   "opacidade": 0.35,
+   "nome": "tampa_esq",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.74,
+    0.02,
+    0.66
+   ],
+   "pos": [
+    0.36,
+    0.88,
+    0
+   ],
+   "cor": "#b3e5fc",
+   "opacidade": 0.35,
+   "nome": "tampa_dir",
+   "arredondar": 0.001
+  }
+ ]
+}

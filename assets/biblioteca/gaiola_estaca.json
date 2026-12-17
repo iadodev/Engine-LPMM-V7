@@ -1,0 +1,124 @@
+{
+ "id": "gaiola_estaca",
+ "nome": "Gaiola de ferro de estaca",
+ "categoria": "obra",
+ "descricao": "Armadura cilíndrica de estaca: barras verticais e estribos (concreto armado)",
+ "cores": {
+  "principal": "#bf5f2c"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    0.36,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    0.255,
+    0,
+    0.255
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    0,
+    0,
+    0.36
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    -0.255,
+    0,
+    0.255
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    -0.36,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    -0.255,
+    0,
+    -0.255
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    0,
+    0,
+    -0.36
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 18,
+   "pos": [
+    0.255,
+    0,
+    -0.255
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.37,
+   "espessura": 0.028,
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 24,
+    "passo": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "nome": "estribos"
+  }
+ ]
+}

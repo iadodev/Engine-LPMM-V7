@@ -1,0 +1,433 @@
+{
+ "id": "bandeirinhas",
+ "nome": "Bandeirinhas",
+ "categoria": "objetos",
+ "descricao": "Varal de bandeirinhas coloridas entre dois postes (festa junina, quermesse)",
+ "cores": {
+  "principal": "#a1887f"
+ },
+ "variantes": {
+  "branco": {
+   "principal": "#eceff1"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 2.3,
+   "lados": 8,
+   "pos": [
+    -1.6,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     3.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    0.1,
+    0.22
+   ],
+   "pos": [
+    -1.6,
+    0,
+    0
+   ],
+   "cor": "#757575",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     3.2,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4283,
+   "lados": 4,
+   "pos": [
+    -1.6,
+    2.2,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -69.0525
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4147,
+   "lados": 4,
+   "pos": [
+    -1.2,
+    2.0469,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -74.707
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4053,
+   "lados": 4,
+   "pos": [
+    -0.8,
+    1.9375,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -80.6829
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4006,
+   "lados": 4,
+   "pos": [
+    -0.4,
+    1.8719,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -86.8698
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4006,
+   "lados": 4,
+   "pos": [
+    0,
+    1.85,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -86.8698
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4053,
+   "lados": 4,
+   "pos": [
+    0.4,
+    1.8719,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -80.6829
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4147,
+   "lados": 4,
+   "pos": [
+    0.8,
+    1.9375,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -74.707
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.4283,
+   "lados": 4,
+   "pos": [
+    1.2,
+    2.0469,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -69.0525
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -1.4,
+    2.073,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -1.1846,
+    1.9969,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -0.9692,
+    1.9334,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#1e88e5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -0.7538,
+    1.8827,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#43a047"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -0.5385,
+    1.8446,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fb8c00"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -0.3231,
+    1.8193,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#8e24aa"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    -0.1077,
+    1.8066,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    0.1077,
+    1.8066,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    0.3231,
+    1.8193,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#1e88e5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    0.5385,
+    1.8446,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#43a047"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    0.7538,
+    1.8827,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fb8c00"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    0.9692,
+    1.9334,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#8e24aa"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    1.1846,
+    1.9969,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.01,
+   "lados": 3,
+   "pos": [
+    1.4,
+    2.073,
+    -0.005
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fdd835"
+  }
+ ]
+}

@@ -25,7 +25,7 @@ npm run studio       # abre em http://localhost:8787
 | **A. Projeto** | escolhe um projeto ou cria um novo; edita o roteiro (`narracao.txt`); abre um `.txt` ou copia o roteiro de outro projeto | `tools/novo-projeto.mjs` |
 | **B. Narração** | escolhe o provedor e a voz e gera; ou importa um áudio gravado; ouve o resultado e mostra a duração real (medida pelo ffprobe) | `tools/voz.mjs gerar` · `tools/voz.mjs importar` |
 | **C. Preparação** | confere os arquivos, cria o esboço do storyboard (se não houver) e valida | `tools/esboco.mjs` · `tools/validar.mjs --corrigir` |
-| **D. Renderização** | prévia (540×960) ou vídeo final (1080×1920), com a etapa e os quadros reais, tempo decorrido e cancelamento | `tools/video.mjs` |
+| **D. Renderização** | prévia (480×854) ou vídeo final (1080×1920), com a etapa e os quadros reais, tempo decorrido e cancelamento | `tools/video.mjs` |
 | **E. Resultados** | assiste ao vídeo e à prévia, baixa MP4, capa, legendas e auxiliares | arquivos de `projects/<nome>/render/` |
 
 Os vídeos ficam salvos em `projects/<nome>/render/` mesmo depois de fechar o navegador.

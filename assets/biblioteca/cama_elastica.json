@@ -1,0 +1,205 @@
+{
+ "id": "cama_elastica",
+ "nome": "Cama elástica",
+ "categoria": "objetos",
+ "descricao": "Cama elástica redonda com lona, proteção acolchoada, rede de segurança e escadinha",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "variantes": {
+  "verde": {
+   "principal": "#43a047"
+  },
+  "vermelha": {
+   "principal": "#e53935"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.04,
+    0.5
+   ],
+   "pos": [
+    1.2,
+    0,
+    0
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 6,
+    "giro": 60
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.74,
+   "lados": 8,
+   "pos": [
+    1.2,
+    0.02,
+    0
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 6,
+    "giro": 60
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 1.2,
+   "espessura": 0.03,
+   "lados": 32,
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 1.1,
+   "altura": 0.02,
+   "lados": 32,
+   "pos": [
+    0,
+    0.74,
+    0
+   ],
+   "cor": "#212121",
+   "nome": "lona"
+  },
+  {
+   "forma": "toro",
+   "raio": 1.22,
+   "espessura": 0.06,
+   "lados": 32,
+   "pos": [
+    0,
+    0.78,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 1.55,
+   "lados": 8,
+   "pos": [
+    1.25,
+    0.8,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 6,
+    "giro": 60
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 1.25,
+   "espessura": 0.025,
+   "lados": 32,
+   "pos": [
+    0,
+    2.35,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "toro",
+   "raio": 1.25,
+   "espessura": 0.006,
+   "lados": 24,
+   "pos": [
+    0,
+    1.1,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.75,
+    0.04
+   ],
+   "pos": [
+    -0.2,
+    0,
+    1.42
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    0,
+    0.25,
+    1.42
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  }
+ ]
+}

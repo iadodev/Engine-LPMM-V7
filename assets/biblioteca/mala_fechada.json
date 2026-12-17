@@ -1,0 +1,144 @@
+{
+ "id": "mala_fechada",
+ "nome": "Mala fechada boiando",
+ "categoria": "viagem",
+ "descricao": "A mala vermelha da Parte 1 fechada e deitada (46 × 29 × 66 cm)",
+ "cores": {
+  "principal": "#e53935",
+  "friso": "#b71c1c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.22,
+    0.66
+   ],
+   "pos": [
+    0,
+    0.01,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.07,
+    0.66
+   ],
+   "pos": [
+    0,
+    0.225,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.025
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.47,
+    0.012,
+    0.67
+   ],
+   "pos": [
+    0,
+    0.222,
+    0
+   ],
+   "cor": "#9e9e9e"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.47,
+    0.006,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.294,
+    0
+   ],
+   "cor": "$friso",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     0.16
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.47,
+    0.006,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.294,
+    -0.16
+   ],
+   "cor": "$friso"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.04,
+   "pos": [
+    0.16,
+    0.03,
+    -0.35
+   ],
+   "cor": "#212121",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "repetir": {
+    "n": 2,
+    "passo": [
+     -0.36,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.03,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.125,
+    0.345
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.006,
+    0.1
+   ],
+   "pos": [
+    0.17,
+    0.302,
+    0.2
+   ],
+   "cor": "#fffde7"
+  }
+ ]
+}

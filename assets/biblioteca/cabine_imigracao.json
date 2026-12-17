@@ -1,0 +1,211 @@
+{
+ "id": "cabine_imigracao",
+ "nome": "Cabine da imigração",
+ "categoria": "transporte",
+ "descricao": "Guichê da Polícia Federal / imigração (passageiro em +Z): balcão com prateleira para o passaporte (y=1.02, z=0.45), vidro com fenda, laterais baixas (aberto em cima), placa azul em dois postes para o nome, mesa interna com computador e cadeira do agente (agente sentado em x=0, z=-0.45)",
+ "cores": {
+  "principal": "#263238"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    1.1,
+    0.5
+   ],
+   "pos": [
+    0,
+    0,
+    0.05
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.05,
+    0.32
+   ],
+   "pos": [
+    0,
+    0.975,
+    0.45
+   ],
+   "cor": "#8d6e63"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.6,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.03,
+    0.1
+   ],
+   "cor": "#cfe8ff",
+   "opacidade": 0.25
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.06,
+    0.04
+   ],
+   "pos": [
+    0,
+    1,
+    0.1
+   ],
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    1.15,
+    1.6
+   ],
+   "pos": [
+    0.85,
+    0,
+    -0.55
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    1.15,
+    1.6
+   ],
+   "pos": [
+    -0.85,
+    0,
+    -0.55
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 1.32,
+   "pos": [
+    0.7,
+    1.1,
+    0.2
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.7,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     -1.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.45,
+    0.08
+   ],
+   "pos": [
+    0,
+    2.395,
+    0.2
+   ],
+   "cor": "#0d47a1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.05,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.715,
+    -0.15
+   ],
+   "cor": "#8d6e63"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.3,
+    0.03
+   ],
+   "pos": [
+    0.4,
+    0.8,
+    -0.2
+   ],
+   "cor": "#212121",
+   "giro": [
+    0,
+    -15,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.36,
+    0.24,
+    0.01
+   ],
+   "pos": [
+    0.4,
+    0.83,
+    -0.18
+   ],
+   "cor": "#4fc3f7",
+   "giro": [
+    0,
+    -15,
+    0
+   ],
+   "brilho": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "pos": [
+    0,
+    0.025,
+    -0.55
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.45,
+    0.6,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.45,
+    -0.8
+   ],
+   "cor": "#37474f"
+  }
+ ]
+}

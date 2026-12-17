@@ -49,7 +49,7 @@ Os ids criados começam com o nome da receita (ex.: `composteira_pilha`), para v
 ```
 - `pos`: [x, z] no chão ou [x, y, z]. Metros. `giro` 0 olha para +Z (para a câmera padrão).
 - `etapa`: progresso 0..1 nos assets com * no catálogo (cresce, enche, abre, decola...). Nos outros, vira "montagem".
-- `entrada`: pop (padrão) | cai_do_ceu (quica) | sobe_do_chao | gira. `saida`: encolhe | sobe | afunda.
+- `entrada`: pop (padrão) | cai_do_ceu (quica) | sobe_do_chao | gira | icado. `saida`: encolhe | sobe | afunda | icado. `icado` = peça de obra pendurada no cabo do guindaste (use em vez de deixar a peça voar sozinha). Na V7, `aparece`/`some`/`entrada`/`saida` valem também para personagens.
 - `anim`: `{ "pos": [[t,[x,y,z]],...], "giro": [[t,graus]], "gira": 90, "eixo": "y", "escala": [[t,k]], "oscila": { "eixo": "y", "amp": 0.3, "freq": 1 }, "pulsa": 0.05, "balanca": { "amp": 8, "freq": 1 } }`.
 - Animais andam sozinhos (patas) quando têm `movimentos`; veículos giram as rodas.
 

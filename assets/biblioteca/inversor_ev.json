@@ -1,0 +1,14 @@
+{
+ "id": "inversor_ev",
+ "nome": "Inversor de carro elétrico",
+ "categoria": "tecnologia",
+ "descricao": "Inversor de carro elétrico: caixa de alumínio com aletas de resfriamento, etiqueta amarela de alta tensão, luz verde, 2 cabos laranja de entrada (bateria) e 3 de saída (motor)",
+ "pecas": [
+  {"forma": "caixa", "tam": [0.9, 0.3, 0.6], "cor": "#90a4ae", "metal": 0.8, "arredondar": 0.03, "nome": "caixa"},
+  {"forma": "caixa", "tam": [0.86, 0.08, 0.02], "pos": [0, 0.3, -0.25], "repetir": {"n": 12, "passo": [0, 0, 0.045]}, "cor": "#b0bec5", "metal": 0.8},
+  {"forma": "placa", "tam": [0.34, 0.12], "pos": [-0.12, 0.09, 0.302], "cor": "#ffd600"},
+  {"forma": "esfera", "raio": 0.025, "pos": [0.3, 0.2, 0.3], "cor": "#00e676", "brilho": 1.5, "nome": "luz"},
+  {"forma": "tubo", "pontos": [[0.45, 0.12, -0.15], [0.7, 0.12, -0.15], [0.9, 0.04, -0.05]], "raio": 0.025, "repetir": {"n": 3, "passo": [0, 0, 0.15]}, "cor": "#ff6d00"},
+  {"forma": "tubo", "pontos": [[-0.45, 0.15, -0.1], [-0.75, 0.12, -0.1], [-0.95, 0.04, 0]], "raio": 0.03, "repetir": {"n": 2, "passo": [0, 0, 0.22]}, "cor": "#ff6d00"}
+ ]
+}

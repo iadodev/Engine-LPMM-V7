@@ -1,0 +1,116 @@
+[
+ {
+  "n": 1,
+  "texto": "Eu criei uma cidade que cresce com vocês, e ela está vazia agora.",
+  "inicio": 0,
+  "fim": 4.1
+ },
+ {
+  "n": 2,
+  "texto": "Olha esse terreno, nenhuma casa, nenhum morador, nada acontecendo.",
+  "inicio": 4.42,
+  "fim": 8.96
+ },
+ {
+  "n": 3,
+  "texto": "Eu programei assim: cada seguidor novo faz uma casa nascer aqui.",
+  "inicio": 9.38,
+  "fim": 13.4
+ },
+ {
+  "n": 4,
+  "texto": "E a casa vem com uma placa com o nome de quem seguiu.",
+  "inicio": 13.88,
+  "fim": 16.66
+ },
+ {
+  "n": 5,
+  "texto": "Mas eu esqueci de um detalhe e a cidade não andava sozinha.",
+  "inicio": 17.12,
+  "fim": 20.88
+ },
+ {
+  "n": 6,
+  "texto": "Sem seguidor, sem casa, a cidade ficou presa no zero.",
+  "inicio": 20.88,
+  "fim": 24.52
+ },
+ {
+  "n": 7,
+  "texto": "Até que o primeiro seguidor chegou, e olha o que aconteceu.",
+  "inicio": 25.02,
+  "fim": 28.4
+ },
+ {
+  "n": 8,
+  "texto": "Uma casa caiu do céu, com o nome dele brilhando na frente.",
+  "inicio": 28.92,
+  "fim": 32.62
+ },
+ {
+  "n": 9,
+  "texto": "Aí veio o primeiro comentário, e a regra dois entrou em ação.",
+  "inicio": 33.18,
+  "fim": 36.88
+ },
+ {
+  "n": 10,
+  "texto": "Cada comentário coloca um morador novo dentro de uma casa vaga.",
+  "inicio": 37.34,
+  "fim": 40.94
+ },
+ {
+  "n": 11,
+  "texto": "A porta abriu sozinha e uma pessoa pequena entrou correndo.",
+  "inicio": 41.42,
+  "fim": 44.76
+ },
+ {
+  "n": 12,
+  "texto": "Agora as duas regras rodam juntas: seguidor traz casa, comentário traz gente.",
+  "inicio": 45.24,
+  "fim": 50.88
+ },
+ {
+  "n": 13,
+  "texto": "Mas eu guardei a regra mais perigosa pro final.",
+  "inicio": 51.38,
+  "fim": 53.84
+ },
+ {
+  "n": 14,
+  "texto": "Cada curtida faz um morador sumir, sem aviso nenhum.",
+  "inicio": 53.84,
+  "fim": 58.06
+ },
+ {
+  "n": 15,
+  "texto": "Um vulto estranho aparece, pega a pessoa pelo braço e some na noite.",
+  "inicio": 58.48,
+  "fim": 62.62
+ },
+ {
+  "n": 16,
+  "texto": "Ninguém sabe pra onde esse morador misterioso está levando todo mundo.",
+  "inicio": 63.12,
+  "fim": 66.98
+ },
+ {
+  "n": 17,
+  "texto": "Eu vou voltar aqui e andar pela cidade com os números reais.",
+  "inicio": 67.46,
+  "fim": 70.54
+ },
+ {
+  "n": 18,
+  "texto": "Quem seguir vai ver a própria casa nessa rua.",
+  "inicio": 71.02,
+  "fim": 73.58
+ },
+ {
+  "n": 19,
+  "texto": "Então me diz: você curte e arrisca sumir com alguém daqui, ou comenta pra trazer mais gente.",
+  "inicio": 74.04,
+  "fim": 79.5
+ }
+]

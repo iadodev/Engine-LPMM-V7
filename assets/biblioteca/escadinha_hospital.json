@@ -1,0 +1,211 @@
+{
+ "id": "escadinha_hospital",
+ "nome": "Escadinha de dois degraus",
+ "categoria": "interior",
+ "descricao": "Escadinha cromada de dois degraus com piso de borracha e corrimão, para subir na maca",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.2,
+    0,
+    -0.12
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    -0.2,
+    0,
+    0.2
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.4,
+   "lados": 8,
+   "pos": [
+    -0.2,
+    0.02,
+    -0.12
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.2,
+   "lados": 8,
+   "pos": [
+    -0.2,
+    0.02,
+    0.2
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.01,
+   "altura": 0.32,
+   "lados": 6,
+   "pos": [
+    -0.2,
+    0.1,
+    -0.12
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.03,
+    0.2
+   ],
+   "pos": [
+    0,
+    0.2,
+    0.12
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.012,
+    0.18
+   ],
+   "pos": [
+    0,
+    0.23,
+    0.12
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.03,
+    0.24
+   ],
+   "pos": [
+    0,
+    0.4,
+    -0.1
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.012,
+    0.22
+   ],
+   "pos": [
+    0,
+    0.43,
+    -0.1
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.55,
+   "lados": 8,
+   "pos": [
+    -0.21,
+    0.43,
+    -0.2
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.016,
+   "altura": 0.22,
+   "lados": 8,
+   "pos": [
+    -0.21,
+    0.97,
+    -0.2
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#424242"
+  }
+ ]
+}

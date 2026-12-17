@@ -9,9 +9,11 @@
 //   raiox     true | [[t, 0..1]]  fica translúcido azulado (ver por dentro)
 //   rosto     true | { expressao, olha, tamanho, altura }  olhinhos e boca (objeto com personalidade)
 //   murchar   [[t, 0..1]]  planta murcha e amarela;  crescer [[t, 0..1]] cresce do chão
-//   entrada   "pop" | "cai_do_ceu" | "sobe_do_chao" | "gira" (no instante "aparece")
-//   saida     "encolhe" | "sobe" | "afunda" (no instante "some")
+//   entrada   "pop" | "cai_do_ceu" | "sobe_do_chao" | "gira" | "icado" (no instante "aparece")
+//   saida     "encolhe" | "sobe" | "afunda" | "icado" (no instante "some")
+//   "icado" desce/sobe pendurado num cabo de guindaste (o cabo é desenhado em cena.js)
 
+import { versaoDoCenario } from '../assets/scenery/kit.js';
 import * as THREE from 'three';
 import { clamp, chaves, chavesCor, CURVAS, smooth, popBack } from './util.js';
 
@@ -100,6 +102,7 @@ function criarRosto(obj, cfg) {
   const L = Math.min(tamanho.x, tamanho.y) * (c.tamanho ?? 0.22);
   const branco = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4 });
   const preto = new THREE.MeshBasicMaterial({ color: '#141414' });
+  const v74=versaoDoCenario()>=7;
   const olhos = [];
   for (const s of [-1, 1]) {
     const o = new THREE.Mesh(new THREE.SphereGeometry(L * 0.5, 14, 10), branco);
@@ -129,7 +132,7 @@ function criarRosto(obj, cfg) {
       for (const { o } of olhos) o.scale.y = pisca;
       const olha = c.olha || [Math.sin(t * 0.7) * 0.3, 0];
       for (const { p } of olhos) p.position.set(olha[0] * L * 0.2, olha[1] * L * 0.2, L * 0.36);
-      sob.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * e.sobr * 0.35; });
+      sob.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * e.sobr * (v74 ? -.35 : .35); });
       boca.rotation.z = e.boca === 'triste' ? 0 : Math.PI;
       boca.scale.set(1, e.boca === 'reta' ? 0.15 : e.boca === 'o' ? 1.6 : 1, 1);
       if (e.boca === 'o') boca.rotation.z = Math.PI * 1.5 + Math.sin(t * 8) * 0.1;
@@ -222,7 +225,7 @@ export function prepararDidaticos(ent) {
       const p = clamp(corDe(montagem, t), 0, 1);
       const n = P.lista.length;
       P.lista.forEach((pc, i) => {
-        const a = i / n; const b = (i + 1.6) / n;
+        const a = i / n; const b = Math.min(1, (i + 1.6) / n); // em 1 a última peça também já pousou
         const k = clamp((p - a) / Math.max(1e-4, b - a), 0, 1);
         pc.o.visible = pc.vis0 && k > 0;
         pc.o.position.copy(pc.pos0);
@@ -309,20 +312,22 @@ export function entradaSaida(d, t, alturaObj) {
   let giro = 0;
   if (d.aparece !== undefined) {
     const tipo = d.entrada || 'pop';
-    const dur = tipo === 'cai_do_ceu' ? 0.8 : tipo === 'sobe_do_chao' ? 0.6 : 0.4;
+    const dur = tipo === 'icado' ? 0.9 : tipo === 'cai_do_ceu' ? 0.8 : tipo === 'sobe_do_chao' ? 0.6 : 0.4;
     const k = (t - d.aparece) / dur;
     if (k < 0) vis = false;
     else if (k < 1) {
       if (tipo === 'cai_do_ceu') dy = (1 - CURVAS.quica(k)) * Math.max(6, alturaObj * 3);
+      else if (tipo === 'icado') dy = (1 - CURVAS.freia(k)) * Math.max(12, alturaObj * 3);
       else if (tipo === 'sobe_do_chao') dy = -(1 - CURVAS.freia(k)) * alturaObj;
       else if (tipo === 'gira') { esc = clamp(popBack(k), 0, 1.25); giro = (1 - k) * Math.PI * 2; } else esc = clamp(popBack(k), 0, 1.25);
     }
   }
   if (d.some !== undefined && t >= d.some) {
     const tipo = d.saida || 'encolhe';
-    const k = (t - d.some) / (tipo === 'encolhe' ? 0.25 : 0.35);
+    const k = (t - d.some) / (tipo === 'icado' ? 1.1 : tipo === 'encolhe' ? 0.25 : 0.35);
     if (k >= 1) vis = false;
     else if (tipo === 'sobe') dy += k * k * 8;
+    else if (tipo === 'icado') dy += k * k * Math.max(28, alturaObj * 3);
     else if (tipo === 'afunda') dy -= k * alturaObj;
     else esc *= Math.max(0, 1 - k);
   }

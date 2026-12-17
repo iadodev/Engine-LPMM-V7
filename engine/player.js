@@ -6,7 +6,7 @@
 //      /engine/player.html?projeto=projects/exemplo&render=1   (usado pelo render, sem controles)
 
 import * as THREE from 'three';
-import { setEnvironmentTime, SKIES } from '../assets/index.js';
+import { setEnvironmentTime } from '../assets/index.js';
 import { criarLegendas } from './legendas.js';
 import { criarPalco } from './palco.js';
 import { criarFundos, CHAO, INTERNOS } from './fundos.js';
@@ -14,6 +14,7 @@ import { definirVento } from './vegetacao.js';
 import { construirCena, atualizarCena, trajeto, resolverPonto } from './cena.js';
 import { criarCameraEm } from './camera.js';
 import { aplicarSubmerso } from './submerso.js';
+import { horarioEm, aplicarHorario, ELEV } from './horario.js';
 import { carregarImagens, imagensDoStoryboard, definirPastaProjeto } from './imagens.js';
 import { criarSobreposicoes } from './sobreposicao.js';
 import { criarEfeitos } from './efeitos.js';
@@ -98,7 +99,7 @@ const capLotes = capacidade || detectarCapacidade();
 const lotes = urlBool('lotes') ?? desemp.lotes ?? !capLotes.software;
 const sobDemanda = urlBool('sobdemanda') ?? desemp.sobDemanda ?? true; // monta cada cena só quando ela vai aparecer e libera as distantes
 const canvas = document.getElementById('tela');
-const palco = criarPalco({ canvas, W, H, qualidade, ambiente: sb.ambiente?.horario || 'dia', perfil, profundidade: !!sb.visual?.profundidade && sb.versao >= 4 });
+const palco = criarPalco({ versao:sb.versao, canvas, W, H, qualidade, ambiente: sb.ambiente?.horario || 'dia', perfil, profundidade: !!sb.visual?.profundidade && sb.versao >= 4 });
 const { scene, camera, env } = palco;
 const fundos = criarFundos(scene, { lotes, maxFundos: sobDemanda ? 3 : 0, texturaLeve: perfil?.nome === 'economico' });
 const fx = document.getElementById('fx');
@@ -173,61 +174,7 @@ function cenaEm(t) {
   return r;
 }
 
-// ---------- dia e noite ----------
-// "horario": "dia" (fixo) | ["dia", "tarde", "noite"] (espalhados pela cena) | [["inicio","dia"], ["+3","noite"]] (tempos)
-// "ciclo": true no ambiente do vídeo → amanhecer → dia → tarde → noite ao longo do vídeo inteiro
-const ORDEM_CICLO = ['amanhecer', 'dia', 'dia', 'tarde', 'noite'];
-function horarioEm(cena, t) {
-  const amb = { ...(sb.ambiente || {}), ...(cena.def.ambiente || {}) };
-  if (amb.ciclo) {
-    const lista = Array.isArray(amb.ciclo) ? amb.ciclo : ORDEM_CICLO;
-    const x = clamp(t / DUR, 0, 1) * (lista.length - 1);
-    const i = Math.min(lista.length - 2, Math.floor(x));
-    return { a: lista[i], b: lista[i + 1], k: x - i, dinamico: true };
-  }
-  const h = amb.horario;
-  if (!Array.isArray(h)) return { a: h || 'dia', b: h || 'dia', k: 0, dinamico: false };
-  const ini = cena.def.inicio; const fim = cena.def.fim;
-  const chaves = h.map((x, i) => (Array.isArray(x) ? [tempoRel(x[0], ini, fim), x[1]] : [ini + ((fim - ini) * i) / Math.max(1, h.length - 1), x]));
-  if (t <= chaves[0][0]) return { a: chaves[0][1], b: chaves[0][1], k: 0, dinamico: true };
-  for (let i = 1; i < chaves.length; i++) if (t <= chaves[i][0]) { const k = (t - chaves[i - 1][0]) / Math.max(1e-3, chaves[i][0] - chaves[i - 1][0]); return { a: chaves[i - 1][1], b: chaves[i][1], k: k * k * (3 - 2 * k), dinamico: true }; }
-  const u = chaves[chaves.length - 1][1];
-  return { a: u, b: u, k: 0, dinamico: true };
-}
-function tempoRel(v, ini, fim) {
-  if (typeof v === 'number') return v;
-  if (v === 'inicio') return ini;
-  if (v === 'fim') return fim;
-  if (/^[+-]/.test(v)) return (v.startsWith('-') ? fim : ini) + Number(v);
-  if (/%$/.test(v)) return ini + ((fim - ini) * parseFloat(v)) / 100;
-  return Number(v) || ini;
-}
-const ELEV = { dia: 1, nublado: 1, tarde: 0.42, amanhecer: 0.34, noite: 0.75 };
-const C1 = new THREE.Color(); const C2 = new THREE.Color();
 let elevSol = 1;
-function aplicarHorario(h) {
-  const A = SKIES[h.a] || SKIES.dia; const B = SKIES[h.b] || SKIES.dia; const k = h.k;
-  const noiteK = (h.a === 'noite' ? 1 - k : 0) + (h.b === 'noite' ? k : 0);
-  const horiz = fundos.misturarCeu(h.a, h.b, k);
-  if (!ambInfo.interno && !ambInfo.espaco && !ambInfo.fundoAgua) { scene.fog.color.copy(horiz); scene.background = horiz.clone(); }
-  env.hemi.groundColor.copy(C1.set(A.ground).lerp(C2.set(B.ground), k));
-  env.hemi.intensity = (A.hemi + (B.hemi - A.hemi) * k) * 0.8;
-  env.sun.color.copy(C1.set(A.sun).lerp(C2.set(B.sun), k));
-  env.sun.intensity = A.sunI + (B.sunI - A.sunI) * k;
-  if (ambInfo.clima === 'chuva' || ambInfo.clima === 'tempestade') env.sun.intensity *= 0.45;
-  elevSol = (ELEV[h.a] ?? 1) + ((ELEV[h.b] ?? 1) - (ELEV[h.a] ?? 1)) * k;
-  scene.environmentIntensity = ambInfo.fundoAgua ? 0.22 : 0.32 + (0.07 - 0.32) * noiteK;
-  palco.renderer.toneMappingExposure = 0.88 + (0.72 - 0.88) * noiteK;
-  fundos.noite(noiteK);
-  noiteAgora = noiteK;
-  if (!ambInfo.interno && !ambInfo.espaco) {
-    fundos.estrelas.visible = noiteK > 0.25;
-    fundos.estrelas.material.transparent = true; fundos.estrelas.material.opacity = clamp((noiteK - 0.25) / 0.5, 0, 1);
-    fundos.lua.visible = noiteK > 0.45;
-    fundos.sol.visible = noiteK < 0.5 && ambInfo.clima === 'limpo' && (h.a === 'tarde' || h.b === 'tarde' || h.a === 'amanhecer' || h.b === 'amanhecer');
-    fundos.nuvens.userData.mat.emissiveIntensity = 0.32 + (0.04 - 0.32) * noiteK;
-  }
-}
 
 function aplicarAmbiente(cena) {
   const amb = { ...(sb.ambiente || {}), ...(cena.def.ambiente || {}) };
@@ -237,12 +184,13 @@ function aplicarAmbiente(cena) {
   const temRua = (cena.def.objetos || []).some((o) => o.asset === 'rua_reta' || o.asset === 'cruzamento');
   const v3 = !!cena.def.vida;
   const v4 = sb.versao >= 4;
-  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios]);
+  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios, ...(sb.versao >= 7 && (amb.ciclo || Array.isArray(amb.horario)) ? [amb.horario, amb.ciclo] : [])]); // V7: cena fixa depois de uma que anoitece não herda a noite
   if (chave === ambAtual) return;
   ambAtual = chave;
   setEnvironmentTime(scene, env, horario);
   ambInfo = fundos.aplicar(env, { fundo, chao: amb.chao, clima, horario, nuvens: amb.nuvens, sol: amb.sol, v3, v4, v5: sb.versao >= 5, horizonte: amb.horizonte, v6: sb.versao >= 6, v7: sb.versao >= 7, corte: amb.corte, buraco: amb.buraco, povoado: amb.povoado, raios: amb.raios, variacao: amb.variacao || 0, vegetacao: (cena.def.vida?.vegetacao ?? 1) * (v4 && perfil ? perfil.vegetacao : 1) });
   elevSol = ELEV[horario] ?? 1;
+  if (sb.versao >= 7) fundos.estrelas.material.opacity = 1; // o horário dinâmico de outra cena deixa as estrelas apagadas
   fundos.noite(horario === 'noite' ? 1 : 0);
   noiteAgora = horario === 'noite' ? 1 : 0;
   const horiz = ambInfo.ceu[1];
@@ -275,8 +223,14 @@ window.renderAt = (tReal) => {
     liberarDistantes(cena);
   }
   aplicarAmbiente(cena);
-  const hor = horarioEm(cena, t);
-  if (hor.dinamico) aplicarHorario(hor);
+  const hor = horarioEm({ ...(sb.ambiente || {}), ...(cena.def.ambiente || {}) }, cena.def, t, DUR);
+  if (hor.dinamico) {
+    const r = aplicarHorario(hor, { scene, env, fundos, ambInfo });
+    elevSol = r.elevSol;
+    noiteAgora = r.noiteK;
+    scene.environmentIntensity = r.intensidadeAmbiente;
+    palco.renderer.toneMappingExposure = r.exposicao;
+  }
   const tv = efeitos.tempoVisual(cena, t);
   ctx.vento = ambInfo?.clima === 'vento' || ambInfo?.clima === 'tempestade';
   definirVento(ctx.vento, sb.versao >= 6 && ambInfo); // V6: força das rajadas pelo clima da cena

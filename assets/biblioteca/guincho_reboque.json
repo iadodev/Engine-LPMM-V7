@@ -1,0 +1,307 @@
+{
+ "id": "guincho_reboque",
+ "nome": "Caminhão guincho",
+ "categoria": "transporte",
+ "descricao": "Guincho de rodovia com plataforma, braço, cabo e giroflex (socorro, pedágio)",
+ "cores": {
+  "principal": "#fbc02d"
+ },
+ "variantes": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.1,
+    0.25,
+    6.4
+   ],
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    1.7,
+    1.8
+   ],
+   "pos": [
+    0,
+    0.8,
+    2.2
+   ],
+   "cor": "$principal",
+   "arredondar": 0.14,
+   "nome": "cabine"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    0.65,
+    0.08
+   ],
+   "pos": [
+    0,
+    1.6,
+    3.09
+   ],
+   "cor": "#80d8ff",
+   "metal": 0.4
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.6,
+    0.8
+   ],
+   "pos": [
+    -1.1,
+    1.6,
+    2.4
+   ],
+   "cor": "#80d8ff",
+   "metal": 0.4
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.6,
+    0.8
+   ],
+   "pos": [
+    1.1,
+    1.6,
+    2.4
+   ],
+   "cor": "#80d8ff",
+   "metal": 0.4
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.18,
+    0.3
+   ],
+   "pos": [
+    0,
+    2.5,
+    2.2
+   ],
+   "cor": "#ff6f00",
+   "brilho": 1.6,
+   "arredondar": 0.05,
+   "nome": "giroflex"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    0.16,
+    4.4
+   ],
+   "pos": [
+    0,
+    0.95,
+    -1.1
+   ],
+   "cor": "#90a4ae",
+   "nome": "plataforma"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.24,
+    0.1,
+    4.42
+   ],
+   "pos": [
+    0,
+    0.85,
+    -1.1
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     1.1,
+     0.7
+    ],
+    [
+     0,
+     2.6,
+     -1.6
+    ]
+   ],
+   "raio": 0.11,
+   "cor": "#e53935",
+   "nome": "braco"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     2.6,
+     -1.6
+    ],
+    [
+     0,
+     1.5,
+     -2.2
+    ]
+   ],
+   "raio": 0.03,
+   "cor": "#212121",
+   "conexoes": false
+  },
+  {
+   "forma": "toro",
+   "raio": 0.14,
+   "espessura": 0.035,
+   "arco": 260,
+   "pos": [
+    0,
+    1.36,
+    -2.2
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.44,
+   "altura": 0.28,
+   "pos": [
+    1.1,
+    0.44,
+    2.1
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.44,
+   "altura": 0.28,
+   "pos": [
+    -0.82,
+    0.44,
+    2.1
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.44,
+   "altura": 0.28,
+   "pos": [
+    1.1,
+    0.44,
+    -1.3
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.44,
+   "altura": 0.28,
+   "pos": [
+    -0.82,
+    0.44,
+    -1.3
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.44,
+   "altura": 0.28,
+   "pos": [
+    1.1,
+    0.44,
+    -2.4
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.44,
+   "altura": 0.28,
+   "pos": [
+    -0.82,
+    0.44,
+    -2.4
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    0.05
+   ],
+   "pos": [
+    -0.75,
+    1,
+    3.12
+   ],
+   "cor": "#fff59d",
+   "brilho": 1.2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    0.05
+   ],
+   "pos": [
+    0.75,
+    1,
+    3.12
+   ],
+   "cor": "#fff59d",
+   "brilho": 1.2
+  }
+ ]
+}

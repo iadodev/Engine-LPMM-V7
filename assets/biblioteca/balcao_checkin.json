@@ -1,0 +1,320 @@
+{
+ "id": "balcao_checkin",
+ "nome": "Balcão de check-in",
+ "categoria": "transporte",
+ "descricao": "Balcão de check-in de companhia aérea (passageiro em +Z): balcão azul com faixa laranja, tampo branco, monitor, balança de bagagem com visor à direita (x=+1.6) e esteira que leva a mala para trás por uma cortina de borracha na parede (z=-2.2); painel azul no alto da parede para o nome",
+ "cores": {
+  "principal": "#0d47a1"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    1.1,
+    0.6
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.3,
+    0.05,
+    0.75
+   ],
+   "pos": [
+    0,
+    1.095,
+    -0.05
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.79,
+    0.305
+   ],
+   "cor": "#ff6d00"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.4,
+    0.75,
+    0.5
+   ],
+   "pos": [
+    0,
+    0.125,
+    -0.9
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.34,
+    0.04
+   ],
+   "pos": [
+    -0.4,
+    1.15,
+    -0.25
+   ],
+   "cor": "#212121",
+   "giro": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.28,
+    0.01
+   ],
+   "pos": [
+    -0.4,
+    1.18,
+    -0.23
+   ],
+   "cor": "#4fc3f7",
+   "giro": [
+    0,
+    20,
+    0
+   ],
+   "brilho": 1
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 0.03,
+   "pos": [
+    -0.4,
+    1.14,
+    -0.27
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.08,
+    0.16
+   ],
+   "pos": [
+    0.25,
+    1.12,
+    -0.1
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.28,
+    0.9
+   ],
+   "pos": [
+    1.6,
+    0,
+    0.15
+   ],
+   "cor": "#9e9e9e",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.01,
+    0.8
+   ],
+   "pos": [
+    1.6,
+    0.28,
+    0.15
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.16,
+    0.05
+   ],
+   "pos": [
+    1.6,
+    0.47,
+    0.62
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    0.08,
+    0.01
+   ],
+   "pos": [
+    1.6,
+    0.52,
+    0.645
+   ],
+   "cor": "#76ff03",
+   "brilho": 1.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.4,
+    1.8
+   ],
+   "pos": [
+    1.6,
+    0,
+    -1.15
+   ],
+   "cor": "#9e9e9e",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.01,
+    1.8
+   ],
+   "pos": [
+    1.6,
+    0.4,
+    -1.15
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.2,
+    1.8
+   ],
+   "pos": [
+    1.25,
+    0.4,
+    -1.15
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.6,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.7,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6,
+    3.2,
+    0.15
+   ],
+   "pos": [
+    0,
+    0,
+    -2.2
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.9,
+    0.02
+   ],
+   "pos": [
+    1.6,
+    0.4,
+    -2.12
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.88,
+    0.01
+   ],
+   "pos": [
+    1.28,
+    0.41,
+    -2.1
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     0.107,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.4,
+    0.55,
+    0.06
+   ],
+   "pos": [
+    0,
+    2.175,
+    -2.1
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.4,
+    0.06,
+    0.04
+   ],
+   "pos": [
+    0,
+    2.15,
+    -2.09
+   ],
+   "cor": "#ff6d00"
+  }
+ ]
+}

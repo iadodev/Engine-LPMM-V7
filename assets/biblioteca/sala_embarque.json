@@ -1,0 +1,371 @@
+{
+ "id": "sala_embarque",
+ "nome": "Sala de embarque (portão)",
+ "categoria": "transporte",
+ "descricao": "Sala de embarque fechada de 16 × 12 m: piso de carpete, parede de vidro com caixilhos em z=-6 (vê o pátio), teto com luminárias, duas colunas com TV de voos, balcão do portão e paredes laterais; placa azul alta para o número do portão",
+ "cores": {
+  "principal": "#0d47a1"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.05,
+    12
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#5c6f82"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.004,
+    0.4
+   ],
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "cor": "#6d8196",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0,
+     0,
+     1.4
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.5,
+    0.2
+   ],
+   "pos": [
+    0,
+    0,
+    -6
+   ],
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    3,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.5,
+    -6.05
+   ],
+   "cor": "#cfe8ff",
+   "opacidade": 0.18
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    3,
+    0.14
+   ],
+   "pos": [
+    -7.5,
+    0.5,
+    -6
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 11,
+    "passo": [
+     1.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.08,
+    0.14
+   ],
+   "pos": [
+    0,
+    1.66,
+    -6
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.2,
+    0.2
+   ],
+   "pos": [
+    0,
+    3.4,
+    -6
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    16,
+    0.1,
+    12
+   ],
+   "pos": [
+    0,
+    3.6,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    14,
+    0.03,
+    0.5
+   ],
+   "pos": [
+    0,
+    3.565,
+    -3
+   ],
+   "cor": "#fffde7",
+   "brilho": 1.5,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0,
+     2.6
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    3.7,
+    12
+   ],
+   "pos": [
+    8,
+    0,
+    0
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    3.7,
+    12
+   ],
+   "pos": [
+    -8,
+    0,
+    0
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.3,
+   "altura": 3.6,
+   "pos": [
+    -3,
+    0,
+    -1
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     6,
+     0,
+     0
+    ]
+   },
+   "lados": 16
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.55,
+    0.06
+   ],
+   "pos": [
+    -3,
+    2.125,
+    -0.68
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.82,
+    0.47,
+    0.01
+   ],
+   "pos": [
+    -3,
+    2.165,
+    -0.645
+   ],
+   "cor": "#0d47a1",
+   "brilho": 1.2,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.05,
+    0.01
+   ],
+   "pos": [
+    -3,
+    2.455,
+    -0.64
+   ],
+   "cor": "#ffd54f",
+   "brilho": 1.2,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    1.1,
+    0.6
+   ],
+   "pos": [
+    5.5,
+    0,
+    -4.2
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.1,
+    0.05,
+    0.75
+   ],
+   "pos": [
+    5.5,
+    1.095,
+    -4.25
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    5.5,
+    0.8,
+    -3.89
+   ],
+   "cor": "#ff6d00"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    0.6,
+    0.1
+   ],
+   "pos": [
+    5.5,
+    2.7,
+    -4.2
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.45,
+    0.7,
+    0.45
+   ],
+   "pos": [
+    -7,
+    0,
+    4.5
+   ],
+   "cor": "#78909c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.25,
+   "altura": 0.5,
+   "pos": [
+    7.2,
+    0,
+    4.5
+   ],
+   "cor": "#8d6e63",
+   "raioTopo": 0.3
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.45,
+   "pos": [
+    7.2,
+    0.9,
+    4.5
+   ],
+   "cor": "#43a047"
+  }
+ ]
+}

@@ -11,6 +11,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { semente } from './util.js';
 import { compartilhar } from '../assets/characters/helpers.js';
 import { registrarEspeciesV4, BIOMAS } from './especies_v4.js';
+import { marcarVegetacao } from './vegetacao_v72.js'; // V7.2: a poda tira o que fica debaixo de veículos e casas
 export { BIOMAS };
 
 const TAU = Math.PI * 2;
@@ -397,6 +398,7 @@ export function plantar(g, ctx, { especies = GRUPOS.arvores, n = 20, area = [-30
       im.receiveShadow = true;
       im.userData.mantemSombra = true;
       im.computeBoundingSphere();
+      marcarVegetacao(im);
       g.add(im);
       malhas.push(im);
     }

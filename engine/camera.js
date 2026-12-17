@@ -1,3 +1,4 @@
+import { liberarAtrio } from './composicao74.js';
 // Câmera: posição, alvo e fov em função de t.
 // Tipos: enquadrar (padrão) | fixa | travelling | chaves | segue | drone | revela
 // Extras em qualquer tipo: "balanco" (câmera na mão, 0..1), "antiParede": false (desliga o desvio automático).
@@ -257,6 +258,25 @@ export function criarCameraEm({ aspecto, cenaAnterior, posicionar }) {
       const p = desviar(cena, c.alvo, r.pos, r.look);
       const bur = p.y < 0.4 && p !== r.pos ? buracoDa(cena) : null;
       if (!bur || naColuna(bur, p)) r.pos = p; // V6.1: não desvia para dentro da terra em volta do buraco
+    }
+    if (cena.ctx?.versao >= 7 && c.antiParede !== false) liberarAtrio(r,cena.def.ambiente?.fundo || cena.ctx.ambienteDe?.(cena.def)?.fundo);
+    // Plano livre: manter direção e movimento escritos. Recuar apenas o
+    // necessário para os alvos explícitos caberem com margem nas laterais.
+    if (r.livre && cena.ctx?.versao>=7 && c.proteger?.length) {
+      const frente=r.look.clone().sub(r.pos).normalize();
+      const direita=frente.clone().cross(new THREE.Vector3(0,1,0)).normalize();
+      const cima=direita.clone().cross(frente);
+      const tan=Math.tan(r.fov*DEG/2)*.9;
+      let recuo=0;
+      for (const id of c.proteger) {
+        const e=cena.ents[id];if(!e)continue;
+        const p=trajeto(e,t), [w,h,d]=e.tamanho;
+        const a=new THREE.Vector3(p.x,p.y+(e.baseY||0)+h/2,p.z).sub(r.pos);
+        const z=a.dot(frente)-d*.25;
+        recuo=Math.max(recuo,(Math.abs(a.dot(direita))+w*.51)/(tan*aspecto)-z,
+          (Math.abs(a.dot(cima))+h*.5)/tan-z);
+      }
+      r.pos.addScaledVector(frente,-recuo);
     }
     // câmera na mão
     const b = c.balanco ?? 0;

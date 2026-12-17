@@ -1,0 +1,116 @@
+{
+ "id": "sensor_eixos",
+ "nome": "Sensor de eixos",
+ "categoria": "urbano",
+ "descricao": "Três faixas de borracha no asfalto que contam os eixos quando a roda passa por cima (3,4 m de largura, no eixo X)",
+ "cores": {
+  "principal": "#1b1b1b"
+ },
+ "variantes": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    3.5,
+    0.03,
+    1.7
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#8d9297"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.3,
+    0.09,
+    0.26
+   ],
+   "pos": [
+    0,
+    0.02,
+    -0.55
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.3,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.11,
+    -0.55
+   ],
+   "cor": "#fdd835",
+   "brilho": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.3,
+    0.09,
+    0.26
+   ],
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.3,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.11,
+    0
+   ],
+   "cor": "#fdd835",
+   "brilho": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.3,
+    0.09,
+    0.26
+   ],
+   "pos": [
+    0,
+    0.02,
+    0.55
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.3,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.11,
+    0.55
+   ],
+   "cor": "#fdd835",
+   "brilho": 0.6
+  }
+ ]
+}

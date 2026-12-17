@@ -6,7 +6,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { register, ball, cyl, bx, mesh } from './kit.js';
+import { register, ball, cyl, bx, mesh, versaoDoCenario } from './kit.js';
 
 const TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x));
@@ -36,7 +36,9 @@ function tuboVar(curva, raioFn, seg = 64, lados = 14) {
   const pts = curva.getSpacedPoints(seg); const fr = curva.computeFrenetFrames(seg, false);
   const pos = []; const idx = [];
   for (let i = 0; i <= seg; i++) { const r = raioFn(i / seg); for (let j = 0; j <= lados; j++) { const a = (j / lados) * TAU; const n = fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a))); pos.push(pts[i].x + n.x * r, pts[i].y + n.y * r, pts[i].z + n.z * r); } }
-  for (let i = 0; i < seg; i++) for (let j = 0; j < lados; j++) { const a = i * (lados + 1) + j; const b = a + lados + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  // V7.2: a ordem antiga (a, b, a+1) deixa as faces para dentro (tubo do avesso); na V7 vira para fora
+  const fora = versaoDoCenario() >= 7;
+  for (let i = 0; i < seg; i++) for (let j = 0; j < lados; j++) { const a = i * (lados + 1) + j; const b = a + lados + 1; if (fora) idx.push(a, a + 1, b, b, a + 1, b + 1); else idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 }

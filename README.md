@@ -1,4 +1,4 @@
-# Engine LPMM V7
+# Engine LPMM V7 (7.3)
 
 **Engine Low Poly Mundo Modelado** — motor de vídeos 3D explicativos em estilo cartoon low-poly (render em Rust + JS, narração, música e legendas automáticas).
 
@@ -32,8 +32,33 @@ Ligue com `"versao": 7` (o esboço já sai assim; `--v6` gera V6). Projetos V1�
   - cômodos e cenários abertos mais caprichados (nada em cima dos móveis, objetos altos na parede, objetos da biblioteca na praia, no campo, na cidade e na obra) e objetos da biblioteca montados com menos malhas.
 - Autoteste novo `tests/v7/`, demo `projects/demo-v7` (encanamento em corrente de erros), ajuda `npm run ajuda -- v7`. Relatório: `RELATORIO_V7.md`.
 
----
+### V7.1 (7.1.0)
+- **Marcas em PNG coloridas:** `"marca": [{"imagem": "queimado", "lado": "frente"}]` com `queimado`, `ferrugem`, `mofo`, `mancha_agua` e `sujeira` (4 estágios cada, ou um PNG seu); parada ou crescendo com `"de"`/`"ate"`.
+- **Deformações novas:** `achatar` (pancada, com quique), `murchar` (perde o ar e enruga), `partir_ao_meio` (as metades tombam) e `lascar` (só a quina voa).
+- **Biblioteca com 99 objetos:** 41 novos de festa, hospital, mercado e quintal, e 4 casas (`casa_palafita`, `casa_tabuas`, `predinho`, `casa_em_obra`).
+- **6 cômodos novos:** `cozinha_restaurante`, `loja_eletronicos`, `sala_de_reuniao`, `vestiario`, `sala_de_servidores`, `atelie_costura`; os lustres da sala de jantar e da sala de jogos agora pendem do teto.
+- **10 animações do mascote:** lavar_louca, trocar_lampada, apertar_cano, assoprar_velas, abrir_presente, cochilar_sofa, procurar_chaves, passar_roupa, pendurar_roupa, esfregar_maos_frio.
+- **Inspetor de cenário vazio:** a folha de problemas marca a cena cujo fundo ficou vazio atrás do personagem (`fundo_vazio`).
+- **Casa por dentro mais leve:** objetos animados fundem as partes que não mexem (−53% de desenhos; cozinha 78 → 65, apartamento 112 → 83), com os mesmos triângulos.
+- **Rust mais rápido:** o pacote abre cerca de 3× mais rápido (descompressão nova e conferência em paralelo), com os mesmos bytes.
+- Demo `projects/demo-v71`, ajuda `npm run ajuda -- marca` (e `achatar`, `murchar`, `partir`, `lascar`, `festa`...). Relatório: `RELATORIO_V71.md`.
 
+### V7.2 (7.2.0)
+- **Veículos por dentro:** vidro transparente, retrovisores, bancos de verdade; o ônibus tem corredor, balaústres, catraca e cobrador. Personagem senta com `"assento": "carro"`.
+- **Vidro e reflexos no Rust:** o mais perto de ray tracing sem placa de vídeo.
+- **Casas e prédios por dentro:** janelas de vidro, cômodos mobiliados, porta que abre sozinha e câmera `"tipo": "janela"` que entra pela janela.
+- **Geladeira e móveis ocos:** partir ao meio mostra prateleiras e comida; portas e gavetas abrem com `etapa`.
+- **Ninguém atravessa nada:** o caminho contorna mesas, móveis e gente, e entra pela porta; sem mato dentro de veículos e casas.
+- **Fundos `cidade_real` e `favela`:** ruas até o horizonte com postes e fios, bar, mercado, quadra, montanhas; favela com becos, escadarias e moradores na janela.
+- **20 animais refeitos:** pelagens, andar certo, pastar, deitar, sentar; 1 desenho por animal.
+- **Objetos sem erro:** auditoria de todos, peças do avesso e faces piscando corrigidas. Relatório: `RELATORIO_V72.md`.
+
+### V7.3 (7.3.0)
+- **Sentar sem erro em tudo:** cadeiras, sofás, bancos, privada, arquibancada, carros e ônibus têm pontos de assento; `"assento": {"objeto": "sofa"}` em qualquer objeto. Cobrador e motorista sentados com `cobrador: true` e `motorista: true`.
+- **Fundo `shopping`:** 3 andares, escadas rolantes, 42 lojas, BRASILEIRANAS, supermercado, praça de alimentação e cinema com sala de projeção.
+- **Mais rápido, mesma imagem:** exportação até 33% mais rápida e bokeh mais barato no Rust, com os mesmos bytes e pixels. `node tools/medir-tempo.mjs <projeto>` mede cada etapa. Relatório: `RELATORIO_V73.md`.
+
+---
 # Kit de Vídeos 3D Explicativos — MundoModelado (v4)
 
 Uma pasta que transforma o seu agente de IA (Claude Code, Codex ou outro que leia arquivos e rode comandos) em um **criador de vídeos 3D explicativos** no estilo cartoon low-poly: personagens, cenário completo, roteiro que prende, narração, **música e efeitos sonoros gerados na hora (sem direitos autorais)**, legendas, capa e texto de postagem. Você só diz **a ideia** e **a duração**.

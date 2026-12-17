@@ -1,10 +1,10 @@
 // Um comando só: valida (e corrige o mecânico) → inspetor 3D (confere e conserta) → renderiza → capa → legendas → resumo curto.
 //   node tools/video.mjs projects/<nome>            → vídeo final 1080×1920 + capa + legendas.srt
-//   node tools/video.mjs projects/<nome> --previa   → só a prévia rápida (540×960)
+//   node tools/video.mjs projects/<nome> --previa   → só a prévia rápida (480×854)
 //   motor padrão: Rust, sem Chrome (tools/render-rust.mjs). --motor js → motor JS/Chrome (reserva).
-//                  Sem --motor e com opção que o Rust não sabe (ex.: --qualidade, --perfil), vai pelo JS sozinho.
+//                  Sem --motor e com opção que o Rust não sabe (ex.: --corrigir), vai pelo JS sozinho.
 //   --detalhes → mostra tudo (avisos, correções, progresso). Sem ele: poucas linhas; o resto vai para render/relatorio.json.
-//   opções extras passam para o render (ex.: --qualidade media, --trabalhadores 2)
+//   opções extras passam para o render (ex.: --corrigir)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,10 +27,10 @@ for (let i = 2; i < process.argv.length; i++) {
   } else args.push(a);
 }
 if (motor !== 'js' && motor !== 'rust') { console.error(`--motor inválido: "${motor}". Use --motor rust (padrão, sem a opção) ou --motor js (reserva).`); process.exit(2); }
-const projeto = args.find((a) => !a.startsWith('--'));
+const projeto = args.find((a,i) => !a.startsWith('--') && !['--perfil','--qualidade','--trabalhadores','--encoder'].includes(args[i-1]));
 if (!projeto) { console.error('Uso: node tools/video.mjs projects/<nome> [--previa] [--detalhes]'); process.exit(1); }
 const extras = args.filter((a) => a !== projeto);
-// padrão rust: opção que o motor rust ainda não sabe (ex.: --qualidade do Studio, --perfil, --corrigir) cai no JS em vez de parar
+// padrão rust: opção que o motor rust ainda não sabe (ex.: --corrigir) cai no JS em vez de parar
 if (!motorEscolhido) {
   const { analisarArgs } = await import('./render-rust.mjs');
   try { analisarArgs([projeto, ...extras]); } catch { motor = 'js'; console.log('Opção sem suporte no motor rust: usando o motor js (reserva).'); }

@@ -1,9 +1,12 @@
 // Casa por dentro, transporte, tecnologia e energia.
 
 import * as THREE from 'three';
-import { register, bx, cyl, ball, mesh, wheel, rbox, cylinder, sphere, mat } from './kit.js';
+import { register, bx, cyl, ball, mesh, wheel, rbox, cylinder, sphere, mat, versaoDoCenario } from './kit.js';
 import { montarCano } from './cano_geo.js';
 import { placaTexto } from './texto.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x));
@@ -30,6 +33,7 @@ register('geladeira', {
     const set = (q) => { pb.rotation.y = -sm(cl(q)) * 1.8; luz.intensity = 2 * cl(q); };
     set(p.progress);
     g.userData.setProgress = set;
+    g.userData.mexem = [pb]; // V7.1: o resto funde em lote (o que a etapa mexe fica de fora)
   },
 });
 register('fogao', {
@@ -46,6 +50,7 @@ register('fogao', {
     });
     for (let i = 0; i < 4; i++) cyl(g, '#263238', 0.025, 0.025, 0.03, -0.24 + i * 0.16, 0.72, 0.33, 8).rotation.x = Math.PI / 2;
     g.userData.update = (t) => chamas.forEach((c, i) => { c.scale.y = 1 + 0.3 * Math.sin(t * 25 + i); });
+    g.userData.mexem = chamas;
   },
 });
 register('forno', {
@@ -68,6 +73,7 @@ register('micro_ondas', {
     const prato = new THREE.Group(); prato.position.set(-0.06, 0.05, 0); g.add(prato);
     cyl(prato, '#ffffff', 0.14, 0.14, 0.01, 0, 0, 0, 16); bx(prato, '#e53935', 0.08, 0.05, 0.08, 0.05, 0.01, 0, 0.02);
     if (p.ligado) g.userData.update = (t) => { prato.rotation.y = t * 1.5; };
+    g.userData.mexem = [prato];
   },
 });
 register('pia', {
@@ -82,6 +88,7 @@ register('pia', {
     const agua = m3(g, new THREE.CylinderGeometry(0.015, 0.02, 0.26, 8), vidro('#4fc3f7', 0.75), [0, 1.04, -0.04]);
     agua.visible = p.aberta;
     g.userData.update = (t) => { agua.scale.x = agua.scale.z = 1 + 0.15 * Math.sin(t * 30); };
+    g.userData.mexem = [agua];
   },
 });
 register('maquina_lavar', {
@@ -96,6 +103,7 @@ register('maquina_lavar', {
     ['#e53935', '#1e88e5', '#fdd835', '#43a047'].forEach((c, i) => ball(tambor, c, 0.07, Math.cos(i * 1.6) * 0.12, Math.sin(i * 1.6) * 0.12, 0, [1.2, 0.8, 0.8], 1));
     bx(r, '#cfd8dc', 0.63, 0.12, 0.05, 0, 0.73, 0.29, 0.01);
     if (p.ligada) g.userData.update = (t) => { tambor.rotation.z = t * 6; r.position.x = Math.sin(t * 40) * 0.004; };
+    g.userData.mexem = [r, tambor];
   },
 });
 register('chuveiro', {
@@ -108,6 +116,7 @@ register('chuveiro', {
     const N = 30; const gotas = new THREE.InstancedMesh(new THREE.BoxGeometry(0.015, 0.12, 0.015), new THREE.MeshBasicMaterial({ color: '#81d4fa' }), N); g.add(gotas); gotas.visible = p.ligado;
     const m = new THREE.Matrix4();
     g.userData.update = (t) => { for (let i = 0; i < N; i++) { const f = (t * 1.8 + i / N) % 1; const a = i * 2.4; m.makeTranslation(Math.cos(a) * 0.08 * (1 + f), (p.altura - 0.1) * (1 - f), 0.05 + Math.sin(a) * 0.08 * (1 + f)); gotas.setMatrixAt(i, m); } gotas.instanceMatrix.needsUpdate = true; };
+    g.userData.mexem = [gotas];
   },
 });
 register('vaso_sanitario', {
@@ -131,6 +140,7 @@ register('caixa_dagua', {
     const set = (q) => { const h = Math.max(0.001, 0.85 * k * cl(q)); agua.scale.y = h; agua.position.y = h / 2 + 0.01; };
     set(p.progress);
     g.userData.setProgress = set;
+    g.userData.mexem = [agua];
   },
 });
 register('sofa', {
@@ -176,6 +186,7 @@ register('armario', {
     const set = (q) => ps.forEach(({ pv, s }) => { pv.rotation.y = s * sm(cl(q)) * 1.6; });
     set(p.progress);
     g.userData.setProgress = set;
+    g.userData.mexem = ps.map(({ pv }) => pv);
   },
 });
 register('abajur', {
@@ -196,6 +207,7 @@ register('ventilador_teto', {
     cyl(pas, '#eceff1', 0.1, 0.12, 0.12, 0, -0.06, 0, 10);
     for (let i = 0; i < 4; i++) { const pv = new THREE.Group(); pv.rotation.y = (i * TAU) / 4; pas.add(pv); bx(pv, '#a1887f', 0.55, 0.015, 0.12, 0.35, -0.02, 0, 0.005); }
     g.userData.update = (t) => { pas.rotation.y = (t * p.velocidade * Math.PI) / 180; };
+    g.userData.mexem = [pas];
   },
 });
 register('ar_condicionado', {
@@ -224,6 +236,7 @@ register('liquidificador', {
     bx(suco, '#ffffff', 0.04, 0.2, 0.03, 0.05, -0.1, 0, 0.01);
     cyl(g, '#263238', 0.12, 0.12, 0.04, 0, 0.53, 0, 12);
     if (p.ligado) g.userData.update = (t) => { suco.rotation.y = t * 12; g.position.x = Math.sin(t * 50) * 0.003; };
+    g.userData.mexem = [suco];
   },
 });
 register('tomada', {
@@ -239,6 +252,7 @@ register('interruptor', {
     const tecla = new THREE.Group(); tecla.position.set(0, p.altura + 0.09, 0.02); g.add(tecla); bx(tecla, '#eceff1', 0.05, 0.08, 0.02, 0, -0.04, 0, 0.005);
     const set = (q) => { tecla.rotation.x = (cl(q) - 0.5) * 0.5; };
     set(p.progress); g.userData.setProgress = set;
+    g.userData.mexem = [tecla];
   },
 });
 register('quadro_luz', {
@@ -250,6 +264,7 @@ register('quadro_luz', {
     const teclas = []; for (let i = 0; i < 8; i++) { const t = bx(g, '#263238', 0.04, 0.08, 0.04, -0.15 + (i % 4) * 0.1, p.altura - 0.15 - Math.floor(i / 4) * 0.2, 0.07, 0.005); teclas.push(t); }
     const set = (q) => teclas.forEach((t, i) => { t.material = t.material.clone(); t.material.color.set((i / 8) < cl(q) ? '#43a047' : '#e53935'); });
     set(p.progress); g.userData.setProgress = set;
+    g.userData.mexem = teclas;
   },
 });
 register('casa_corte', {
@@ -397,6 +412,7 @@ register('submarino', {
     m3(r, new THREE.CapsuleGeometry(1, 4, 6, 14), new THREE.MeshStandardMaterial({ color: p.cor, flatShading: true }), [0, 0, 0], [Math.PI / 2, 0, 0]);
     bx(r, p.cor, 0.8, 1, 1.4, 0, 0.8, 0.5, 0.2); cyl(r, '#90a4ae', 0.06, 0.06, 0.8, 0.2, 1.8, 0.8, 6);
     for (let i = 0; i < 3; i++) for (const s of [-1, 1]) ball(r, '#4fc3f7', 0.22, s * 0.95, 0.1, 1.3 - i * 1.1, [0.3, 1, 1], 1);
+    if (versaoDoCenario() >= 7) mesh(cylinder(0.12, 0.12, 0.35, 8), '#78909c', { pos: [0, 0, -2.95], rot: [Math.PI / 2, 0, 0], parent: r }); // V7.2: eixo liga a hélice ao casco
     const h = new THREE.Group(); h.position.z = -3.1; r.add(h); for (let k = 0; k < 3; k++) { const pv = new THREE.Group(); pv.rotation.z = (k * TAU) / 3; h.add(pv); bx(pv, '#78909c', 0.12, 0.6, 0.06, 0, 0, 0, 0.01); }
     g.userData.update = (t) => { h.rotation.z = t * 10; r.position.y = p.altura + Math.sin(t) * 0.1; };
   },
@@ -459,7 +475,10 @@ register('colheitadeira', {
     const mol = new THREE.Group(); mol.position.set(0, 1.2, 3.2); g.add(mol);
     cyl(mol, '#e53935', 0.08, 0.08, 5.8, 0, -2.9, 0, 8).rotation.z = Math.PI / 2;
     const c0 = mol.children[0]; c0.position.set(0, 0, 0);
-    for (let i = 0; i < 6; i++) { const pv = new THREE.Group(); pv.rotation.x = (i * TAU) / 6; mol.add(pv); bx(pv, '#e53935', 5.6, 0.05, 0.08, 0, 0.6, 0, 0.01); }
+    const v7 = versaoDoCenario() >= 7; // V7.2: plataforma presa no corpo, molinete em braços e pás em discos (nada solto)
+    for (let i = 0; i < 6; i++) { const pv = new THREE.Group(); pv.rotation.x = (i * TAU) / 6; mol.add(pv); bx(pv, '#e53935', 5.6, 0.05, 0.08, 0, 0.6, 0, 0.01);}
+    if (v7) for (const x of [-2.5, 2.5]) mesh(cylinder(0.66, 0.66, 0.04, 12), '#c62828', { pos: [x, 0, 0], rot: [0, 0, Math.PI / 2], parent: mol }); // discos seguram as pás
+    if (v7) { bx(g, '#757575', 1.4, 0.6, 0.6, 0, 0.5, 2.15, 0.04); for (const s of [-1, 1]) bx(g, '#9e9e9e', 0.1, 0.6, 0.12, s * 2.95, 0.72, 3.2, 0.02); }
     cyl(g, '#9e9e9e', 0.25, 0.25, 3.5, 1.6, 3, -1.5, 8).rotation.z = -0.6;
     g.userData.update = (t) => { mol.rotation.x = -t * 2.5; };
   },
@@ -580,7 +599,8 @@ register('braco_robotico', {
     const o2 = new THREE.Group(); o2.position.y = 1.2; o1.add(o2); ball(o2, '#455a64', 0.14, 0, 0, 0, [1, 1, 1], 1); bx(o2, p.cor, 0.16, 1.0, 0.16, 0, 0, 0, 0.05);
     const o3 = new THREE.Group(); o3.position.y = 1.0; o2.add(o3); bx(o3, '#455a64', 0.25, 0.1, 0.1, 0, 0, 0, 0.02);
     const dedos = [-1, 1].map((s) => { const d = bx(o3, '#90a4ae', 0.04, 0.2, 0.06, s * 0.1, -0.2, 0, 0.01); return { d, s }; });
-    g.userData.update = (t) => { const f = (t / p.ciclo) % 1; base.rotation.y = Math.sin(f * TAU) * 1.2; o1.rotation.x = 0.4 + Math.sin(f * TAU * 2) * 0.25; o2.rotation.x = 1.2 + Math.cos(f * TAU * 2) * 0.3; dedos.forEach(({ d, s }) => { d.position.x = s * (0.06 + 0.05 * (Math.sin(f * TAU * 2) > 0 ? 1 : 0)); }); };
+    const fechado = versaoDoCenario() >= 7 ? 0.055 : 0.06; // V7.2: fechado, o dedo ficava no plano da lateral do braço (piscava)
+    g.userData.update = (t) => { const f = (t / p.ciclo) % 1; base.rotation.y = Math.sin(f * TAU) * 1.2; o1.rotation.x = 0.4 + Math.sin(f * TAU * 2) * 0.25; o2.rotation.x = 1.2 + Math.cos(f * TAU * 2) * 0.3; dedos.forEach(({ d, s }) => { d.position.x = s * (fechado + 0.05 * (Math.sin(f * TAU * 2) > 0 ? 1 : 0)); }); };
   },
 });
 register('impressora_3d', {
@@ -673,7 +693,11 @@ register('torre_energia', {
     const H = p.altura;
     for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const m = mesh(cylinder(0.06, 0.08, H, 5), '#90a4ae', { pos: [x * 0.8, H / 2, z * 0.8], rot: [-z * 0.05, 0, x * 0.05], parent: g }); void m; }
     for (let y = 1.5; y < H; y += 2) bx(g, '#90a4ae', 2 - (y / H) * 1.1, 0.06, 0.06, 0, y, 0.8 - (y / H) * 0.45, 0.01);
-    for (const y of [H * 0.75, H * 0.9]) { bx(g, '#90a4ae', 5, 0.15, 0.15, 0, y, 0, 0.02); for (const s of [-2.3, 2.3]) cyl(g, '#4fc3f7', 0.08, 0.08, 0.5, s, y - 0.5, 0, 6); }
+    for (const y of [H * 0.75, H * 0.9]) {
+      bx(g, '#90a4ae', 5, 0.15, 0.15, 0, y, 0, 0.02); for (const s of [-2.3, 2.3]) cyl(g, '#4fc3f7', 0.08, 0.08, 0.5, s, y - 0.5, 0, 6);
+      // V7.2: travessas até as pernas (a cruzeta ficava solta no meio da torre)
+      if (versaoDoCenario() >= 7) { const off = 0.8 - (y + 0.075 - H / 2) * 0.05; for (const s of [-1, 1]) bx(g, '#90a4ae', 0.12, 0.15, 2 * off + 0.12, s * off, y, 0, 0.02); }
+    }
   },
 });
 register('transformador', {
@@ -706,3 +730,5 @@ register('posto_combustivel', {
     placaTexto(g, p.preco, 1.4, 0.6, { cor: '#ffffff', fundo: '#1b1b1b', pos: [6, 3.4, 1.11] });
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

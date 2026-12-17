@@ -1,0 +1,153 @@
+{
+ "id": "cooler_bebidas",
+ "nome": "Cooler de bebidas",
+ "categoria": "objetos",
+ "descricao": "Caixa térmica com tampa que abre, alças e duas latinhas ao lado",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "variantes": {
+  "vermelho": {
+   "principal": "#e53935"
+  },
+  "verde": {
+   "principal": "#43a047"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.34,
+    0.38
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.602,
+    0.04,
+    0.382
+   ],
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.08,
+    0.4
+   ],
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "cor": "#fafafa",
+   "nome": "tampa",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "toro",
+   "raio": 0.06,
+   "espessura": 0.012,
+   "arco": 180,
+   "lados": 10,
+   "pos": [
+    -0.315,
+    0.28,
+    0
+   ],
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.63,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    0.22,
+    0.04,
+    0.19
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#424242"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.033,
+   "altura": 0.12,
+   "lados": 10,
+   "pos": [
+    0.4,
+    0,
+    0.1
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.033,
+   "altura": 0.12,
+   "lados": 10,
+   "pos": [
+    0.43,
+    0,
+    -0.02
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.008,
+   "lados": 10,
+   "pos": [
+    0.4,
+    0.12,
+    0.1
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.008,
+   "lados": 10,
+   "pos": [
+    0.43,
+    0.12,
+    -0.02
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  }
+ ]
+}

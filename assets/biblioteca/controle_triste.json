@@ -1,0 +1,15 @@
+{
+ "id": "controle_triste",
+ "nome": "Controle triste",
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.58,
+    0.069
+   ],
+   "cor": "#1a2540"
+  }
+ ]
+}

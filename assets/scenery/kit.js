@@ -6,6 +6,7 @@
 //  - Visual: peças arredondadas/chanfradas com sombreamento facetado (low-poly), cores chapadas.
 
 import * as THREE from 'three';
+import { primeiroPlano } from './primeiro_plano74.js';
 import { mat, rbox, sphere, cylinder, ico, mesh, compartilhar } from '../characters/helpers.js';
 
 export { mat, rbox, sphere, cylinder, ico, mesh };
@@ -52,6 +53,12 @@ export const CATEGORIES = {
 export function register(id, def) {
   SCENERY[id] = def;
 }
+// V7.2: modelo novo de um id antigo (veículos por dentro, v72_veiculos.js). Só vale depois de definirVersaoCenario(7),
+// que a cena V7 chama (engine/cena.js); V1–V6 seguem com o make antigo.
+export const MODELOS_V7 = {};
+let versaoCenario = 0;
+export const definirVersaoCenario = (v) => { versaoCenario = Number(v) || 0; };
+export const versaoDoCenario = () => versaoCenario; // V7.2: objetos que abrem (v72_objetos.js) escolhem o modelo por aqui
 
 // makeScenery('casa_simples', { variant: 'verde', wall: '#ffffff' }) → THREE.Group pronto para scene.add()
 export function makeScenery(id, overrides = {}) {
@@ -65,7 +72,8 @@ export function makeScenery(id, overrides = {}) {
   const p = { ...base, ...(variant ? def.variants[variant] : {}), ...rest };
   const g = new THREE.Group();
   g.name = `cenario:${id}`;
-  def.make(g, p);
+  ((versaoCenario >= 7 && MODELOS_V7[id]) || def.make).call(def, g, p);
+  if (versaoCenario >= 7 && p.primeiroPlano && !p.leve) primeiroPlano(g,id,p);
   g.traverse((o) => { if (o.isMesh && !o.userData.semSombra) { o.castShadow = true; o.receiveShadow = true; } }); // V7: semSombra (água, vidro, brilho)
   g.userData.scenery = { id, params: p, category: def.category };
   return g;

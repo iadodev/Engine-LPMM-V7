@@ -1,0 +1,338 @@
+{
+ "id": "eixo_caminhao",
+ "nome": "Eixo de caminhão",
+ "categoria": "transporte",
+ "descricao": "Eixo de caminhão com rodas duplas; a origem é o centro (roda de 0,5 m de raio); anime \"eixo\": \"x\" para rodar",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "variantes": {
+  "destaque": {
+   "principal": "#fdd835"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 2.1,
+   "pos": [
+    1.05,
+    0,
+    0
+   ],
+   "cor": "#546e7a",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.28,
+   "pos": [
+    1.2,
+    0,
+    0
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.28,
+   "pos": [
+    0.88,
+    0,
+    0
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.28,
+   "pos": [
+    -0.6,
+    0,
+    0
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.28,
+   "pos": [
+    -0.92,
+    0,
+    0
+   ],
+   "cor": "#1c1c1e",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.27,
+   "altura": 0.06,
+   "pos": [
+    1.22,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "metal": 0.3
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.27,
+   "altura": 0.06,
+   "pos": [
+    -1.16,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "metal": 0.3
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    1.25,
+    0.17,
+    0
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    1.25,
+    0.085,
+    0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    1.25,
+    -0.085,
+    0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    1.25,
+    -0.17,
+    0
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    1.25,
+    -0.085,
+    -0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    1.25,
+    0.085,
+    -0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    -1.2,
+    0.17,
+    0
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    -1.2,
+    0.085,
+    0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    -1.2,
+    -0.085,
+    0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    -1.2,
+    -0.17,
+    0
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    -1.2,
+    -0.085,
+    -0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.05,
+   "pos": [
+    -1.2,
+    0.085,
+    -0.147
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 0.06,
+   "pos": [
+    1.28,
+    0,
+    0
+   ],
+   "cor": "#e53935",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  }
+ ]
+}

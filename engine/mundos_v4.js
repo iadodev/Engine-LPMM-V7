@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { makeScenery } from '../assets/index.js';
 import { plantar, vegetar, espalhar } from './vegetacao.js';
 import { semente } from './util.js';
-import { Lote, fita, suavizar, circulo, predio, poste, semaforo, obj, morrosLonge, mat, matsPredio, matLampada, MUNDOS } from './mundos.js';
+import { Lote, fita, suavizar, circulo, predio, poste, semaforo, obj, morrosLonge, mat, matsPredio, matLampada, MUNDOS, V7_URBANO } from './mundos.js';
 
 const TAU = Math.PI * 2;
 const sem = (ctx, base) => semente(base + Math.round((ctx.variacao || 0) * 97));
@@ -23,6 +23,7 @@ const lugar = (asset, params) => { try { return makeScenery(asset, params); } ca
 export const MUNDOS_V4 = {
   // ---------------- CENTRO URBANO (arranha-céus) ----------------
   centro(g, ctx) {
+    if (ctx.v7 && V7_URBANO.centro) return V7_URBANO.centro(g, ctx); // V7.2: cidade de verdade (engine/cidade_real.js)
     MUNDOS.cidade(g, ctx);
     const rnd = sem(ctx, 1101);
     for (let k = 0; k < 9; k++) obj(g, 'torre_vidro', { altura: 70 + rnd() * 90, cor: escolhe(rnd, ['#4f83b8', '#5c7d99', '#3f6f8f', '#6c8fb0']) }, -80 + k * 20 + (rnd() - 0.5) * 6, -70 - rnd() * 15, 0);
@@ -34,6 +35,7 @@ export const MUNDOS_V4 = {
 
   // ---------------- BAIRRO RESIDENCIAL ----------------
   bairro(g, ctx) {
+    if (ctx.v7 && V7_URBANO.bairro) return V7_URBANO.bairro(g, ctx); // V7.2: cidade de verdade (engine/cidade_real.js)
     const rnd = sem(ctx, 1201);
     const L = new Lote();
     const piso = new THREE.Mesh(new THREE.PlaneGeometry(240, 14), mat('#8fc06a', { roughness: 1 })); piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0.01, 5); g.add(piso);
@@ -114,6 +116,7 @@ export const MUNDOS_V4 = {
 
   // ---------------- CENTRO COMERCIAL (rua de lojas) ----------------
   rua_comercial(g, ctx) {
+    if (ctx.v7 && V7_URBANO.rua_comercial) return V7_URBANO.rua_comercial(g, ctx); // V7.2: cidade de verdade (engine/cidade_real.js)
     const rnd = sem(ctx, 1401);
     const L = new Lote();
     calcada(L, -3.6, 3.4); calcada(L, -13.4, 3.4);

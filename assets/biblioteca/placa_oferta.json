@@ -1,0 +1,173 @@
+{
+ "id": "placa_oferta",
+ "nome": "Placa de oferta",
+ "categoria": "urbano",
+ "descricao": "Cavalete de calçada amarelo com faixa de oferta e preço (mercado, loja, feira)",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5"
+  },
+  "verde": {
+   "principal": "#2e7d32"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.9338,
+    0.025
+   ],
+   "pos": [
+    0,
+    0.004,
+    0.18
+   ],
+   "giro": [
+    -9.8658,
+    0,
+    0
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.56,
+    0.2148,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.6691,
+    0.0806
+   ],
+   "giro": [
+    -9.8658,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.9338,
+    0.025
+   ],
+   "pos": [
+    0,
+    0.004,
+    -0.18
+   ],
+   "giro": [
+    9.8658,
+    0,
+    0
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.56,
+    0.2148,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.6691,
+    -0.0806
+   ],
+   "giro": [
+    9.8658,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.4482,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.1171,
+    0.1766
+   ],
+   "giro": [
+    -9.8658,
+    0,
+    0
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.1868,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.2385,
+    0.1656
+   ],
+   "giro": [
+    -9.8658,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.62,
+   "lados": 8,
+   "pos": [
+    0.31,
+    0.92,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#9e9e9e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.26,
+   "lados": 4,
+   "pos": [
+    -0.25,
+    0.3,
+    -0.13
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#9e9e9e"
+  }
+ ]
+}

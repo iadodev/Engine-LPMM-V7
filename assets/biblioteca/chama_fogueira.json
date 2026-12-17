@@ -1,0 +1,186 @@
+{
+ "id": "chama_fogueira",
+ "nome": "Chama de fogueira",
+ "categoria": "natureza",
+ "descricao": "Labaredas em camadas (vermelho, laranja, amarelo, miolo claro), 1 m de altura; anime com \"pulsa\" e \"balanca\"",
+ "cores": {
+  "principal": "#ff6d00"
+ },
+ "pecas": [
+  {
+   "forma": "cone",
+   "raio": 0.24,
+   "altura": 1.0012,
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    2.8624
+   ],
+   "brilho": 1.5,
+   "opacidade": 0.92,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.15,
+   "altura": 0.726,
+   "pos": [
+    0.17,
+    0.08,
+    0.06
+   ],
+   "cor": "#ff5722",
+   "giro": [
+    0.9471,
+    -0.0606,
+    -7.3198
+   ],
+   "brilho": 1.5,
+   "opacidade": 0.92,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.15,
+   "altura": 0.6663,
+   "pos": [
+    -0.16,
+    0.08,
+    0.08
+   ],
+   "cor": "$principal",
+   "giro": [
+    1.376,
+    0.0934,
+    7.7629
+   ],
+   "brilho": 1.5,
+   "opacidade": 0.92,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.15,
+   "altura": 0.7036,
+   "pos": [
+    0.05,
+    0.08,
+    -0.17
+   ],
+   "cor": "#ff5722",
+   "giro": [
+    -2.7698,
+    0.1233,
+    -5.0962
+   ],
+   "brilho": 1.5,
+   "opacidade": 0.92,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.14,
+   "altura": 0.5649,
+   "pos": [
+    -0.06,
+    0.08,
+    0.18
+   ],
+   "cor": "$principal",
+   "giro": [
+    3.6538,
+    0.211,
+    6.6073
+   ],
+   "brilho": 1.5,
+   "opacidade": 0.92,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.72,
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "#ffc107",
+   "brilho": 1.8,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.4801,
+   "pos": [
+    0.12,
+    0.1,
+    0.05
+   ],
+   "cor": "#ffc107",
+   "giro": [
+    0,
+    0,
+    -1.4321
+   ],
+   "brilho": 1.8,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.4401,
+   "pos": [
+    -0.11,
+    0.1,
+    0.06
+   ],
+   "cor": "#ffc107",
+   "giro": [
+    0,
+    0,
+    1.4321
+   ],
+   "brilho": 1.8,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.46,
+   "pos": [
+    0.03,
+    0.1,
+    -0.12
+   ],
+   "cor": "#ffc107",
+   "giro": [
+    0,
+    0,
+    -0.3737
+   ],
+   "brilho": 1.8,
+   "lados": 9
+  },
+  {
+   "forma": "cone",
+   "raio": 0.09,
+   "altura": 0.38,
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "cor": "#fff59d",
+   "brilho": 2,
+   "lados": 9
+  }
+ ]
+}

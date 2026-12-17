@@ -174,6 +174,8 @@ function carro(g, o) {
   } else {
     bx(g, o.cor, larg * 0.88, hc, cc, 0, y + base, zc, 0.1);
     bx(g, '#a7d3f2', larg * 0.9, hc * 0.62, cc * 0.92, 0, y + base + hc * 0.18, zc, 0.04);
+    // para-brisa e vidro de trás: a placa de cima só aparece nas laterais
+    for (const s of [-1, 1]) bx(g, '#a7d3f2', larg * 0.74, hc * 0.62, 0.04, 0, y + base + hc * 0.18, zc + s * cc / 2, 0.01);
   }
   if (o.cacamba) for (const [w, d, x, z] of [[larg, 0.08, 0, -comp / 2 + 0.05], [0.08, 1.7, -larg / 2 + 0.04, -comp / 2 + 0.9], [0.08, 1.7, larg / 2 - 0.04, -comp / 2 + 0.9]]) bx(g, o.cor, w, 0.45, d, x, y + base, z, 0.02);
   if (o.estepe) { const e = wheel(g, 0, y + base * 0.7, -comp / 2 - 0.15, r * 0.95, 0.22); e.rotation.y = Math.PI / 2; e.userData.wheelRadius = 0; }

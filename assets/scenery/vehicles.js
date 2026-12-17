@@ -2,6 +2,9 @@
 
 import * as THREE from 'three';
 import { register, PAL, bx, cyl, wheel, mesh, rbox, cylinder, sphere } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 function car(g, p, { length, cabinLen, cabinZ, taxi }) {
   const L = length;
@@ -195,3 +198,5 @@ register('espargidor', {
     g.userData.setProgress = set;
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

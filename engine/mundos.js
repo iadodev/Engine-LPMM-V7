@@ -165,6 +165,8 @@ function semaforo(g, lote, x, z, giro, ctx, eixoCarro = true, sem) {
 }
 
 export const OPCOES_MUNDO = { lotes: false };
+// V7.2: cenários urbanos que, na V7, usam a cidade de verdade (engine/cidade_real.js preenche: cidade, centro, bairro…)
+export const V7_URBANO = {};
 function obj(g, asset, params, x, z, giro = 0, y = 0, esc = 1, animado = null) {
   let o;
   try { o = makeScenery(asset, params || {}); } catch { return null; }
@@ -194,6 +196,7 @@ function morrosLonge(g, rnd, cores = ['#8cc47a', '#7db86b', '#9ccc87'], raio = 2
 export const MUNDOS = {
   // ---------------- CIDADE ----------------
   cidade(g, ctx) {
+    if (ctx.v7 && V7_URBANO.cidade) return V7_URBANO.cidade(g, ctx); // V7.2: malha de ruas até a névoa
     const rnd = semente(301);
     const L = new Lote();
     const XMAX = 120;

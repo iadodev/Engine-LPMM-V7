@@ -33,6 +33,11 @@ import './v6_plateia.js';
 // V7
 import './v7_explicativos.js';
 import './v7_biblioteca.js'; // V7: objetos que vídeos criaram (assets/biblioteca)
+import './v72_casas.js'; // V7.2: casas e prédios com vãos reais, vidro e interior (só versao 7)
+import './v72_veiculos.js'; // V7.2: veículos com interior, vidro e assentos (só versao 7)
+import './v72_objetos.js'; // V7.2: eletrodomésticos e móveis ocos (geladeira com comida, guarda-roupa...) que abrem com etapa (só versao 7)
+import './v74.js';
+import './v72_animais.js'; // V7.2: animais com esqueleto rígido (1 desenho cada), pelagens e poses (só versao 7)
 
 export {
   SCENERY, CATEGORIES, PAL, SKIES, makeScenery, setProgress, updateScenery, rollWheels, sceneryBox, setupEnvironment,

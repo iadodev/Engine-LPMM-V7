@@ -1,3 +1,5 @@
+import { versaoDoCenario } from '../assets/scenery/kit.js';
+import { acabamento } from './composicao74.js';
 // Céu, chão, decoração e cenários de fundo (sempre existe um: nunca cor sólida).
 // Os fundos são montados só quando usados pela primeira vez (carrega rápido).
 
@@ -9,7 +11,10 @@ import { MUNDOS_V4 } from './mundos_v4.js';
 import { registrarInterioresV4 } from './interiores_v4.js';
 import { registrarInterioresV5, FUNDOS_V5_NOMES, CHAO_V5 } from './interiores_v5.js';
 import { registrarInterioresV7, FUNDOS_V7_NOMES, CHAO_V7 } from './interiores_v7.js';
-import { fundirEstatico, instanciar, assetParado, descartar } from './lotes.js';
+import './cidade_real.js'; // V7.2: fundo "cidade_real" e cidade/centro/bairro/rua_comercial de verdade na V7
+import './favela.js'; // V7.2: fundo "favela" (morro com casas por dentro e moradores); na V7 a "comunidade" também
+import { registrarShoppingV7 } from './shopping.js'; // V7.2: shopping completo ("shopping" com "versao": 7)
+import { fundirEstatico, instanciar, assetParado, descartar, fundivelComMoveis, fundirComPartesMoveis } from './lotes.js';
 import { normalizarCorte, normalizarBuraco, chaveCorte, geometriaChaoCortado, montarCorte, podarCorte, filtrarRotas, ladoCaixa, tipoPovoado, criarPovoado, densidadePovoado, pintarPovoado } from './terreno.js';
 
 export const CEUS = {
@@ -28,7 +33,9 @@ export const FUNDOS_NOMES = ['campo', 'cidade', 'floresta', 'deserto', 'litoral'
   // V5 (só em "versao": 5)
   ...FUNDOS_V5_NOMES,
   // V7 (só em "versao": 7)
-  ...FUNDOS_V7_NOMES];
+  ...FUNDOS_V7_NOMES,
+  // V7.2 (só em "versao": 7; antes vira "cidade")
+  'cidade_real', 'favela'];
 export { FUNDOS_V5_NOMES, FUNDOS_V7_NOMES };
 export const FUNDOS_V4_NOMES = ['centro', 'bairro', 'comunidade', 'rua_comercial', 'escola', 'universidade', 'aeroporto', 'estacao_trem', 'porto', 'plantacao', 'floresta_temperada', 'savana', 'fundo_rio', 'shopping', 'biblioteca', 'estacao_espacial', 'auditorio'];
 export const CHAO_PADRAO = {
@@ -40,6 +47,8 @@ export const CHAO_PADRAO = {
   plantacao: 'grama', floresta_temperada: 'grama', savana: 'areia', fundo_rio: 'terra', shopping: 'piso', biblioteca: 'madeira', estacao_espacial: 'piso', auditorio: 'piso',
   ...CHAO_V5,
   ...CHAO_V7,
+  cidade_real: 'concreto',
+  favela: 'concreto',
 };
 export const HORARIOS = ['dia', 'tarde', 'nublado', 'amanhecer', 'noite'];
 export const CLIMAS = ['limpo', 'chuva', 'neve', 'neblina', 'tempestade', 'vento'];
@@ -186,6 +195,7 @@ function comodo(g, ctx, { L = 11, P = 10, H = 3.4, parede = '#f1e6d0', rodape = 
     const rd = new THREE.Mesh(new THREE.BoxGeometry(d.comp, 0.14, 0.05), std(rodape));
     rd.position.set(0, 0.07, 0.02);
     w.add(rd);
+    if(ctx.v7 && versaoDoCenario()>=7) acabamento(w,d.comp,H,azulejo,janelas.includes(nome),ctx.noite);
     if (azulejo) { const az = new THREE.Mesh(new THREE.BoxGeometry(d.comp, H * 0.42, 0.03), new THREE.MeshStandardMaterial({ color: azulejo, roughness: 0.4 })); az.position.set(0, H * 0.21, 0.015); w.add(az); }
     if (janelas.includes(nome)) {
       for (const dx of [-d.comp * 0.22, d.comp * 0.22]) {
@@ -209,6 +219,7 @@ function comodo(g, ctx, { L = 11, P = 10, H = 3.4, parede = '#f1e6d0', rodape = 
     o.traverse((x) => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; } });
     o.userData.mantemSombra = true;
     if (ctx.lotes && assetParado(o, { usaEtapa: false, anda: false })) fundirEstatico(o, { chave: `${asset}|${JSON.stringify(params)}` });
+    else if (ctx.lotes && ctx.v7 && fundivelComMoveis(o, { anda: false })) fundirComPartesMoveis(o, { chave: `${asset}|${JSON.stringify(params)}` }); // V7.1: móvel animado
     g.add(o);
     // V7: pegada de cada móvel (o detalhamento automático não põe nada em cima)
     if (presa !== 'teto') { o.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(o); (ctx.pegadas ||= []).push({ x0: bx.min.x, x1: bx.max.x, z0: bx.min.z, z1: bx.max.z }); }
@@ -764,6 +775,7 @@ const CONSTRUTORES = {
 registrarInterioresV4(CONSTRUTORES, { comodo, caixa, naParede });
 registrarInterioresV5(CONSTRUTORES, { comodo, caixa, naParede });
 registrarInterioresV7(CONSTRUTORES, { comodo, caixa, naParede });
+registrarShoppingV7(CONSTRUTORES);
 
 // ---------- V5: nuvens em 2 camadas, céu em 3 tons com halo do sol e horizonte distante ----------
 // giro FIXO do anel de nuvens: o ângulo é t·giro (função pura de t); velocidade por clima viraria salto na troca de cena
@@ -1160,15 +1172,15 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
   let climaAtual = 'limpo';
 
   // V6: v6 liga os bosques da vegetação (ctx.v6); com corte, o cenário é montado à parte, parado na origem e podado no plano
-  function grupo(nome, noite, v3, vegetacao = 1, v4 = false, variacao = 0, v6 = false, corte = null) {
+  function grupo(nome, noite, v3, vegetacao = 1, v4 = false, variacao = 0, v6 = false, corte = null, v7 = false) {
     const m4 = v4 && MUNDOS_V4[nome];
     const usaMundo = m4 || (v3 && MUNDOS[nome]);
     const chave = (m4 ? `${nome}@4#${variacao}` : usaMundo ? `${nome}@3` : nome === 'cidade' && noite ? 'cidade_noite' : nome)
-      + `${v6 ? '@6' : ''}${corte ? `|corte${corte.buraco ? `buraco${corte.x0},${corte.z0},${corte.x1},${corte.z1}` : `${corte.eixo}${corte.em}`}` : ''}`;
+      + `${v6 ? '@6' : ''}${v7 && INTERNOS.has(nome) ? '@7' : ''}${corte ? `|corte${corte.buraco ? `buraco${corte.x0},${corte.z0},${corte.x1},${corte.z1}` : `${corte.eixo}${corte.em}`}` : ''}`;
     if (!grupos[chave]) {
       const g = new THREE.Group();
       g.name = `fundo:${chave}`;
-      const ctx = { animar: [], noite, vegetacao, fixo: !!usaMundo, lotes, variacao, v4, v6 };
+      const ctx = { animar: [], noite, vegetacao, fixo: !!usaMundo, lotes, variacao, v4, v6, v7 };
       OPCOES_MUNDO.lotes = lotes;
       if (m4) MUNDOS_V4[nome](g, ctx);
       else if (usaMundo) MUNDOS[nome](g, ctx);
@@ -1218,13 +1230,15 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       if (fundo === 'praia' && !a.v3) fundo = 'litoral';
       if (fundo === 'parque' && !a.v3) fundo = 'campo';
       if (fundo === 'obra' && !a.v3) fundo = 'campo';
+      if (fundo === 'cidade_real' && !a.v7) fundo = 'cidade';
+      if (fundo === 'favela' && !a.v7) fundo = 'comunidade';
       if (fundo === 'colinas' || (!CONSTRUTORES[fundo] && !(a.v3 && MUNDOS[fundo]) && !(a.v4 && MUNDOS_V4[fundo]))) fundo = 'campo';
       const interno = INTERNOS.has(fundo);
       const noite = horario === 'noite';
       // V6.1: corte ou buraco (o buraco ganha), só em exterior com chão
       const querCorte = !!a.v6 && !!(a.corte || a.buraco) && !interno && fundo !== 'espaco';
       const normCorte = (...x) => (a.buraco ? normalizarBuraco(a.buraco, ...x) : normalizarCorte(a.corte, ...x));
-      const g = grupo(fundo, noite, !!a.v3, a.vegetacao ?? 1, !!a.v4, a.variacao || 0, !!a.v6, querCorte ? normCorte() : null);
+      const g = grupo(fundo, noite, !!a.v3, a.vegetacao ?? 1, !!a.v4, a.variacao || 0, !!a.v6, querCorte ? normCorte() : null, !!a.v7);
       if (!CHAO[chao]) chao = g.userData.ctx.chao || CHAO_PADRAO[fundo] || 'grama';
       for (const x of Object.values(grupos)) x.visible = x === g;
       // V4: guarda só os últimos cenários usados (os outros são remontados iguais se voltarem)
@@ -1268,12 +1282,16 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       sol.material.color.set(horario === 'dia' ? '#fff6cf' : '#ffc48a');
       // horizonte distante: V5, exterior, sem relevo próprio; perfil econômico (texturaLeve) só o anel distante
       horizonte.grupo.visible = !!a.v5 && a.horizonte !== false && !interno && !espaco && !fundoAgua && !SEM_HORIZONTE.has(fundo);
-      horizonte.colinas.visible = !texturaLeve && !URBANOS.has(fundo);
-      horizonte.predios.visible = !texturaLeve && URBANOS.has(fundo);
+      // V7.2: cidade de verdade (ctx.soMontanhas): as ruas vão até a névoa, então o anel fica só com as montanhas
+      const soMontanhas = !!g.userData.ctx.soMontanhas;
+      horizonte.colinas.visible = !texturaLeve && !URBANOS.has(fundo) && !soMontanhas;
+      horizonte.predios.visible = !texturaLeve && URBANOS.has(fundo) && !soMontanhas;
+      horizonte.montanhas.scale.y = soMontanhas ? 2.2 : 1; // a cidade tapa o pé da serra: montanhas mais altas atrás dela
+      { const mu = horizonte.montanhas.userData; mu.nevoa0 ||= mu.nevoa; mu.nevoa = soMontanhas ? (mu.nevoaCidade ||= mu.nevoa0.map((k) => k * 0.6)) : mu.nevoa0; } // e menos apagadas pela névoa
       horizonte.colinas.userData.tinta.set(TINTA_COLINA[chao] || '#5f9a6a');
       pintarHorizonte(horizonte, domo.material.uniforms.horizonte.value);
       // V6.2 fundo povoado: exterior, tipo pelo cenário; "povoado": false | 0..1 (padrão 1); perfil econômico, metade
-      const tipoP = a.v6 && a.povoado !== false && !interno && !espaco && !fundoAgua ? tipoPovoado(fundo) : null;
+      const tipoP = a.v6 && a.povoado !== false && !soMontanhas && !interno && !espaco && !fundoAgua ? tipoPovoado(fundo) : null;
       const densP = tipoP ? THREE.MathUtils.clamp(typeof a.povoado === 'number' ? a.povoado : 1, 0, 1) * (texturaLeve ? 0.5 : 1) : 0;
       if (densP > 0 && !povoados[tipoP]) scene.add((povoados[tipoP] = criarPovoado(tipoP)));
       povoadoAtual = densP > 0 ? povoados[tipoP] : null;

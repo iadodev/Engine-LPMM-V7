@@ -1,0 +1,426 @@
+{
+ "id": "rede_descanso",
+ "nome": "Rede de descanso",
+ "categoria": "objetos",
+ "descricao": "Rede listrada pendurada num suporte de madeira, com almofada (quintal, varanda, praia)",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5"
+  },
+  "laranja": {
+   "principal": "#fb8c00"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.6,
+    0.08,
+    0.08
+   ],
+   "cor": "#6d4c41",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.06,
+    0.9
+   ],
+   "pos": [
+    -1.25,
+    0,
+    0
+   ],
+   "cor": "#6d4c41",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     2.5,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    1.2067,
+    0.08
+   ],
+   "pos": [
+    -1.25,
+    0.06,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    9.5404
+   ],
+   "cor": "#6d4c41",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    1.2067,
+    0.08
+   ],
+   "pos": [
+    1.25,
+    0.06,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -9.5404
+   ],
+   "cor": "#6d4c41",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "toro",
+   "raio": 0.035,
+   "espessura": 0.008,
+   "lados": 8,
+   "pos": [
+    -1.43,
+    1.17,
+    0
+   ],
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "cor": "#9e9e9e"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.035,
+   "espessura": 0.008,
+   "lados": 8,
+   "pos": [
+    1.43,
+    1.17,
+    0
+   ],
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "cor": "#9e9e9e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.6354,
+   "lados": 4,
+   "pos": [
+    -1.41,
+    1.14,
+    0
+   ],
+   "giro": [
+    -145.2222,
+    0,
+    -46.3843
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.5841,
+   "lados": 4,
+   "pos": [
+    -1.41,
+    1.14,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -51.953
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.6354,
+   "lados": 4,
+   "pos": [
+    -1.41,
+    1.14,
+    0
+   ],
+   "giro": [
+    145.2222,
+    0,
+    -46.3843
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.6354,
+   "lados": 4,
+   "pos": [
+    1.41,
+    1.14,
+    0
+   ],
+   "giro": [
+    -145.2222,
+    0,
+    46.3843
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.5841,
+   "lados": 4,
+   "pos": [
+    1.41,
+    1.14,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    51.953
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.006,
+   "altura": 0.6354,
+   "lados": 4,
+   "pos": [
+    1.41,
+    1.14,
+    0
+   ],
+   "giro": [
+    145.2222,
+    0,
+    46.3843
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2989,
+    0.8
+   ],
+   "pos": [
+    -0.96,
+    0.7868,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -59.4818
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2794,
+    0.8
+   ],
+   "pos": [
+    -0.7225,
+    0.6451,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -67.1663
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2656,
+    0.8
+   ],
+   "pos": [
+    -0.485,
+    0.5434,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -75.8219
+   ],
+   "cor": "#43a047",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2584,
+    0.8
+   ],
+   "pos": [
+    -0.2475,
+    0.4817,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    -85.1864
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2584,
+    0.8
+   ],
+   "pos": [
+    -0.01,
+    0.46,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -85.1864
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2656,
+    0.8
+   ],
+   "pos": [
+    0.2275,
+    0.4784,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -75.8219
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2794,
+    0.8
+   ],
+   "pos": [
+    0.465,
+    0.5367,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -67.1663
+   ],
+   "cor": "#43a047",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2989,
+    0.8
+   ],
+   "pos": [
+    0.7025,
+    0.635,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -59.4818
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.012,
+    0.82
+   ],
+   "pos": [
+    -0.95,
+    0.77,
+    0
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.9,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.08,
+    0.38
+   ],
+   "pos": [
+    -0.55,
+    0.5773,
+    0
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.03
+  }
+ ]
+}

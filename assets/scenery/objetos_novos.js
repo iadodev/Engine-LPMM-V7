@@ -14,12 +14,14 @@
 // Definição: {"id", "nome", "categoria", "descricao", "pecas": [...], "cores": {"principal": "#hex"}, "variantes": {"azul": {"principal": "#hex"}}}
 // Uma cor "$principal" numa peça usa a cor do parâmetro (troca por variante ou "params": {"principal": ...}).
 import * as THREE from 'three';
-import { register, SCENERY, mat, rbox, cylinder, sphere } from './kit.js';
+import { register, SCENERY, mat, rbox, cylinder, sphere, versaoDoCenario } from './kit.js';
 import { montarCano } from './cano_geo.js';
 import { compartilhar } from '../characters/helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { display,TELAS } from './telas74.js';
+import { desempatar } from './desempate72.js';
 
-export const FORMAS = ['caixa', 'cilindro', 'cone', 'esfera', 'toro', 'tubo', 'placa'];
+export const FORMAS = ['caixa', 'cilindro', 'cone', 'esfera', 'toro', 'tubo', 'placa', 'perfil', 'extrusao', 'chanfro', 'tela'];
 const DEG = Math.PI / 180;
 const ID_OK = /^[a-z][a-z0-9_]{1,40}$/;
 
@@ -32,10 +34,21 @@ export function conferirObjetoNovo(d) {
   if (!d || typeof d !== 'object') return ['definição vazia'];
   if (!ID_OK.test(d.id || '')) e.push(`"id" deve ser minúsculo com _ (ex.: "desentupidor"), veio "${d.id}"`);
   if (!Array.isArray(d.pecas) || !d.pecas.length) e.push(`${d.id}: precisa de "pecas" (lista)`);
-  else if (d.pecas.length > 80) e.push(`${d.id}: no máximo 80 peças`);
+  if(!Array.isArray(d.pecas))return e;
+  let custo=0;
   (d.pecas || []).forEach((p, i) => {
     const P = `${d.id}: peça ${i + 1}`;
     if (!FORMAS.includes(p?.forma)) { e.push(`${P}: "forma" deve ser ${FORMAS.join(', ')}`); return; }
+    const pontos=p.pontos?.length||0;
+    const lados=p.lados??12;
+    if(p.lados!==undefined&&(!Number.isInteger(lados)||lados<3||lados>96))e.push(P+': lados entre 3 e 96');
+    if(['perfil','extrusao'].includes(p.forma)&&(!Array.isArray(p.pontos)||pontos<(p.forma==='perfil'?2:3)||!p.pontos.every(a=>vec(a,2))))e.push(P+': informe os pontos [x,y] do contorno');
+    if(p.forma==='extrusao'&&!(num(p.profundidade)&&p.profundidade>0))e.push(P+': profundidade positiva');
+    if(p.forma==='chanfro'&&!(vec(p.tam,3)&&p.tam.every(v=>v>0)))e.push(P+': informe tam [x,y,z]');
+    if(p.forma==='tela'&&!(vec(p.tam,2)&&p.tam.every(v=>v>0)&&TELAS.includes(p.tela)))e.push(P+': use tam [largura,altura] e tela '+TELAS.join(', '));
+    if(p.espelhar&&!['x','y','z'].includes(p.espelhar))e.push(P+': espelhar pede x, y ou z');
+    const faces=({tela:10000,esfera:lados*lados*2,perfil:pontos*lados*2,tubo:pontos*120,extrusao:pontos*18,caixa:300,chanfro:300})[p.forma]??lados*12;
+    custo+=(64+faces)*(p.espelhar?2:1)*(p.repetir?.n??1);
     if (p.pos !== undefined && !vec(p.pos, 3)) e.push(`${P}: "pos" deve ser [x, y, z]`);
     if (p.giro !== undefined && !vec(p.giro, 3)) e.push(`${P}: "giro" deve ser [gx, gy, gz] em graus`);
     if ((p.forma === 'caixa' && !vec(p.tam, 3)) || (p.forma === 'placa' && !vec(p.tam, 2))) e.push(`${P}: "tam" deve ser ${p.forma === 'caixa' ? '[largura, altura, profundidade]' : '[largura, altura]'}`);
@@ -45,6 +58,7 @@ export function conferirObjetoNovo(d) {
     if (p.cor !== undefined && !(typeof p.cor === 'string' && (/^#[0-9a-f]{3,8}$/i.test(p.cor) || /^\$\w+$/.test(p.cor)))) e.push(`${P}: "cor" deve ser "#rrggbb" ou "$principal"`);
     if (p.repetir !== undefined && !(Number.isInteger(p.repetir?.n) && p.repetir.n >= 1 && p.repetir.n <= 40)) e.push(`${P}: "repetir.n" deve ser um inteiro de 1 a 40`);
   });
+  if(custo>350000)e.push(d.id+': custo de malha acima do orçamento. Reduza repetições, lados ou subdivida o objeto.');
   return e;
 }
 
@@ -60,7 +74,13 @@ function guardada(chave, fazer) {
 
 function geometria(p) {
   switch (p.forma) {
-    case 'caixa': {
+    case 'perfil': case 'extrusao': return guardada(JSON.stringify([p.forma,p.pontos,p.lados,p.profundidade,p.chanfro]),()=>{
+      const pts=p.pontos.map(a=>new THREE.Vector2(...a));
+      if(p.forma==='perfil')return new THREE.LatheGeometry(pts,p.lados??12);
+      const b=Math.min(p.profundidade*.25,Math.max(0,p.chanfro||0));
+      return new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:p.profundidade,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:1}).translate(0,0,-p.profundidade/2);
+    });
+    case 'chanfro': case 'caixa': {
       const [w, h, dd] = p.tam;
       const menor = Math.min(w, h, dd);
       const r = Math.min(Math.max(0.001, p.arredondar ?? menor * 0.08), menor / 2 - 1e-4);
@@ -140,12 +160,12 @@ const _ry = new THREE.Matrix4();
 export function montarObjetoNovo(g, d, params) {
   const partes = {};
   const porMaterial = new Map(); // material → [{ geo, chave, matriz }]
-  for (const p of d.pecas) {
+  for(const p of d.pecas.flatMap(a=>a.espelhar?[a,{...a,refletida:true}]:[a])) {
     const corBruta = p.cor ?? '$principal';
     const cor = corBruta.startsWith('$') ? (params[corBruta.slice(1)] ?? d.cores?.[corBruta.slice(1)] ?? '#b0bec5') : corBruta;
     const rep = p.repetir || { n: 1 };
     const transparente = num(p.opacidade) && p.opacidade < 1;
-    const solta = p.forma !== 'tubo' && !p.nome && !transparente && params.pecasSeparadas !== true;
+    const solta = !p.refletida && !['tubo','tela'].includes(p.forma) && !p.nome && !transparente && params.pecasSeparadas !== true;
     for (let k = 0; k < rep.n; k++) {
       const passo = rep.passo || [0, 0, 0];
       const pos = (p.pos || [0, 0, 0]).map((v, i) => v + passo[i] * k);
@@ -162,8 +182,19 @@ export function montarObjetoNovo(g, d, params) {
         continue;
       }
       const alvo = new THREE.Group();
+      if(p.refletida)alvo.scale[p.espelhar]=-1;
       alvo.rotation.y = (rep.giro || 0) * DEG * k;
       g.add(alvo);
+      if(p.forma==='tela'){
+        const a=new THREE.Group();a.position.set(...pos);alvo.add(a);
+        if(p.giro)a.rotation.set(...p.giro.map(v=>v*DEG));
+        const {animar,m}=display(a,p,p.tam[0],p.tam[1],0,p.tela);
+        const antes=g.userData.update;
+        g.userData.update=t=>{antes?.(t);animar(t);};
+        (g.userData.mexem??=[]).push(m);
+        if(p.nome)(partes[p.nome]||=[]).push(a);
+        continue;
+      }
       if (p.forma === 'tubo') {
         const sub = new THREE.Group(); sub.position.set(...pos); alvo.add(sub);
         montarCano(sub, { pontos: p.pontos, raio: p.raio, cor, conexoes: p.conexoes ?? false }, (c) => material(p, c));
@@ -208,7 +239,7 @@ export function registrarObjetoNovo(d, origem = 'video') {
     params: Object.fromEntries(Object.entries(cores).map(([k, v]) => [k, [v, `cor ${k}`]])),
     variants: d.variantes || {},
     objetoNovo: { origem, definicao: d },
-    make(g, p) { montarObjetoNovo(g, d, p); },
+    make(g, p) { montarObjetoNovo(g, d, p); if (versaoDoCenario() >= 7) desempatar(g); }, // V7.2: sem faces coplanares piscando
   });
   return true;
 }

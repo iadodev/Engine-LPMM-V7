@@ -3,7 +3,7 @@
 // Tudo posicionado em função de t (e da câmera, quando ancorado num objeto).
 
 import * as THREE from 'three';
-import { clamp, lerp, smooth, popBack, norm3, CURVAS, chaves } from './util.js';
+import { clamp, lerp, smooth, popBack, norm3, CURVAS, chaves, naTela } from './util.js';
 import { trajeto, resolverPonto } from './cena.js';
 
 const PRETO = '#111';
@@ -428,6 +428,7 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
         });
       }
       if (e.tipo === 'balao' && px) { x = px[0] + (e.dx ?? 0.12) * W; y = px[1] + (e.dy ?? -0.06) * H; }
+      if (sb.versao >= 7 && px && ['etiqueta', 'balao'].includes(e.tipo)) x = naTela(x, o.el.offsetWidth, px[0], W);
       if (o.linha && e.tipo === 'etiqueta' && px) {
         const [l0, l1, pt] = o.linha.children;
         for (const l of [l0, l1]) { l.setAttribute('x1', x); l.setAttribute('y1', y); l.setAttribute('x2', px[0]); l.setAttribute('y2', px[1]); }

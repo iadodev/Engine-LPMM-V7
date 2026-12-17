@@ -1,0 +1,120 @@
+{
+ "id": "aduela_ponte",
+ "nome": "Pedaço de ponte (aduela)",
+ "categoria": "obra",
+ "descricao": "Segmento de 3 m de ponte em caixão de concreto, com abas e miolo oco (balanços sucessivos)",
+ "cores": {
+  "principal": "#cfd3d6"
+ },
+ "variantes": {
+  "antiga": {
+   "principal": "#b4b8b5"
+  },
+  "nova": {
+   "principal": "#e3e6e8"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.94,
+    0.35,
+    8
+   ],
+   "pos": [
+    0,
+    1.85,
+    0
+   ],
+   "cor": "$principal",
+   "nome": "laje"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.94,
+    1.85,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    1.9
+   ],
+   "cor": "$principal",
+   "nome": "alma"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.94,
+    1.85,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    -1.9
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.94,
+    0.3,
+    4
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "nome": "fundo"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.94,
+    0.18,
+    1.9
+   ],
+   "pos": [
+    0,
+    1.65,
+    2.9
+   ],
+   "cor": "#b4babe"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.94,
+    0.18,
+    1.9
+   ],
+   "pos": [
+    0,
+    1.65,
+    -2.9
+   ],
+   "cor": "#b4babe"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    1.9,
+    0.06
+   ],
+   "pos": [
+    1.46,
+    0,
+    2.14
+   ],
+   "cor": "#8d9499"
+  }
+ ]
+}

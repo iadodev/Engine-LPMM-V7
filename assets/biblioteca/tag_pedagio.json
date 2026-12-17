@@ -1,0 +1,75 @@
+{
+ "id": "tag_pedagio",
+ "nome": "Tag de pedágio",
+ "categoria": "tecnologia",
+ "descricao": "Adesivo de pedágio (tag) de 1 × 0,62 m, de pé, frente +Z; escreva nele com \"escritas\"",
+ "cores": {
+  "principal": "#7b1fa2"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1565c0"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.06,
+    0.68,
+    0.02
+   ],
+   "pos": [
+    0,
+    -0.03,
+    -0.015
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.62,
+    0.03
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.015,
+   "nome": "capa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.94,
+    0.12,
+    0.034
+   ],
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.94,
+    0.03,
+    0.034
+   ],
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "cor": "#ffca28"
+  }
+ ]
+}

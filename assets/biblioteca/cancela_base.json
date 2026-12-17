@@ -1,0 +1,83 @@
+{
+ "id": "cancela_base",
+ "nome": "Caixa da cancela",
+ "categoria": "urbano",
+ "descricao": "Caixa do motor de uma cancela automática, com luz de aviso (use com \"cancela_braco\" em y = 1.0)",
+ "cores": {
+  "principal": "#ffb300"
+ },
+ "variantes": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.1,
+    0.5
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#546e7a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    1.05,
+    0.4
+   ],
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05,
+   "nome": "caixa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.08,
+    0.46
+   ],
+   "pos": [
+    0,
+    1.15,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.4,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.45,
+    0.21
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 0.14,
+   "pos": [
+    0,
+    1.23,
+    0
+   ],
+   "cor": "#ff1744",
+   "brilho": 1.4,
+   "nome": "luz"
+  }
+ ]
+}

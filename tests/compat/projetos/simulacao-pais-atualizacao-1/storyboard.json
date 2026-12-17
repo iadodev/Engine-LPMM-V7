@@ -1,0 +1,5445 @@
+{
+ "versao": 4,
+ "titulo": "Atualização #1 — a cidade de vocês",
+ "narrador": "guia",
+ "ritmo": "continuo",
+ "diretor": false,
+ "vida": false,
+ "musica": {
+  "estilo": "alegre",
+  "volume": 0.12
+ },
+ "ambiente": {
+  "fundo": "campo"
+ },
+ "horario": [
+  [
+   "inicio",
+   "tarde"
+  ]
+ ],
+ "mundo": {
+  "personagens": [
+   {
+    "id": "guia",
+    "preset": "mundinho",
+    "pos": [
+     -6,
+     1.5
+    ]
+   },
+   {
+    "id": "misterioso",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 66,
+    "pos": [
+     72,
+     4.5
+    ],
+    "giro": -90
+   },
+   {
+    "id": "m1",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 100,
+    "pos": [
+     8,
+     -4.5
+    ]
+   },
+   {
+    "id": "m2",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 107,
+    "pos": [
+     12.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m3",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 114,
+    "pos": [
+     17,
+     -4.5
+    ]
+   },
+   {
+    "id": "m4",
+    "preset": "pessoa",
+    "idade": "crianca",
+    "genero": "m",
+    "semente": 121,
+    "pos": [
+     21.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m5",
+    "preset": "pessoa",
+    "idade": "idoso",
+    "genero": "f",
+    "semente": 128,
+    "pos": [
+     26,
+     -4.5
+    ]
+   },
+   {
+    "id": "m6",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 135,
+    "pos": [
+     30.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m7",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 142,
+    "pos": [
+     35,
+     -4.5
+    ]
+   },
+   {
+    "id": "m8",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 149,
+    "pos": [
+     39.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m9",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 156,
+    "pos": [
+     44,
+     -4.5
+    ]
+   },
+   {
+    "id": "m10",
+    "preset": "pessoa",
+    "idade": "idoso",
+    "genero": "m",
+    "semente": 163,
+    "pos": [
+     48.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m11",
+    "preset": "pessoa",
+    "idade": "crianca",
+    "genero": "f",
+    "semente": 170,
+    "pos": [
+     53,
+     -4.5
+    ]
+   },
+   {
+    "id": "m12",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 177,
+    "pos": [
+     57.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m13",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 184,
+    "pos": [
+     62,
+     -4.5
+    ]
+   },
+   {
+    "id": "m14",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 191,
+    "pos": [
+     66.5,
+     4.5
+    ]
+   },
+   {
+    "id": "m15",
+    "preset": "pessoa",
+    "idade": "idoso",
+    "genero": "f",
+    "semente": 198,
+    "pos": [
+     71,
+     -4.5
+    ]
+   },
+   {
+    "id": "m16",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 205,
+    "pos": [
+     75.5,
+     4.5
+    ]
+   }
+  ],
+  "objetos": [
+   {
+    "id": "tt_1",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     0,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_2",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     0,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_3",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     5,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_4",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     5,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_5",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     10,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_6",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     10,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_7",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     15,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_8",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     15,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_9",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     20,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_10",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     20,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_11",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     25,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_12",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     25,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_13",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     30,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_14",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     30,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_15",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     35,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_16",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     35,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_17",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     40,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_18",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     40,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_19",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     45,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_20",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     45,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_21",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     50,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_22",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     50,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_23",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     55,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_24",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     55,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_25",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     60,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_26",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     60,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_27",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     65,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_28",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     65,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_29",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     70,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_30",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     70,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_31",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     75,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_32",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     75,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_33",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     80,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_34",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     80,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_35",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     85,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_36",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     85,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_37",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     90,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_38",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     90,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_39",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     95,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_40",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     95,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_41",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     100,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_42",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     100,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_43",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     105,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_44",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     105,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_45",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     110,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_46",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     110,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_47",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     115,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_48",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     115,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_49",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     120,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_50",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     120,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_51",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     125,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_52",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     125,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_53",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     130,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_54",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     130,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_55",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     135,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_56",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     135,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_57",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     140,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_58",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     140,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_59",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     145,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_60",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     145,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_61",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     150,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_62",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     150,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_63",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     155,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_64",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     155,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_65",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     160,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_66",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     160,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "tt_67",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     165,
+     -9
+    ],
+    "giro": 0
+   },
+   {
+    "id": "tt_68",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     165,
+     9
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_1",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     165,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_2",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     165,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_3",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     160,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_4",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     160,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_5",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     155,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_6",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     155,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_7",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     150,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_8",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     150,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_9",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     145,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_10",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     145,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_11",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     140,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_12",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     140,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_13",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     135,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_14",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     135,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_15",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     130,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_16",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     130,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_17",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     125,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_18",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     125,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_19",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     120,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_20",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     120,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_21",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     115,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_22",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     115,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_23",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     110,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_24",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     110,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_25",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     105,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_26",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     105,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_27",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     100,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_28",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     100,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_29",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     95,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_30",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     95,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_31",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     90,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_32",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     90,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_33",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     85,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_34",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     85,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_35",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     80,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_36",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     80,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_37",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     75,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_38",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     75,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_39",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     70,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_40",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     70,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_41",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     65,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_42",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     65,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_43",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     60,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_44",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     60,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_45",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     55,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_46",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     55,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_47",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     50,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_48",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     50,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_49",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     45,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_50",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     45,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_51",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     40,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_52",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     40,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_53",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     35,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_54",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     35,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_55",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     30,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_56",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     30,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_57",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     25,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_58",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     25,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_59",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     20,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_60",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     20,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_61",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     15,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_62",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     15,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_63",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     10,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_64",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     10,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_65",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     5,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_66",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     5,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_67",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     0,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_68",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     0,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_69",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     -5,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_70",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -5,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_71",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     -10,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_72",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -10,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_73",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     -15,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_74",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -15,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_75",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     -20,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_76",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -20,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_77",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     -25,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_78",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -25,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_79",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     -30,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_80",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -30,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_81",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     -35,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_82",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -35,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_83",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     -40,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_84",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -40,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_85",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     -45,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_86",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -45,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "ig_87",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     -50,
+     -28
+    ],
+    "giro": 180
+   },
+   {
+    "id": "ig_88",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -50,
+     -52
+    ],
+    "giro": 0
+   },
+   {
+    "id": "yt_1",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -76,
+     -37
+    ],
+    "giro": 90
+   },
+   {
+    "id": "yt_2",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     -76,
+     -43
+    ],
+    "giro": 90
+   },
+   {
+    "id": "rua_tiktok",
+    "asset": "rua_reta",
+    "params": {
+     "length": 200
+    },
+    "pos": [
+     87.5,
+     0
+    ],
+    "giro": 90
+   },
+   {
+    "id": "rua_esquina",
+    "asset": "rua_reta",
+    "params": {
+     "length": 52
+    },
+    "pos": [
+     181,
+     -20
+    ]
+   },
+   {
+    "id": "avenida_insta",
+    "asset": "rua_reta",
+    "params": {
+     "length": 250,
+     "lanes": 4
+    },
+    "pos": [
+     62,
+     -40
+    ],
+    "giro": 90
+   },
+   {
+    "id": "trilha_yt",
+    "asset": "chao",
+    "params": {
+     "type": "terra",
+     "size": 10
+    },
+    "pos": [
+     -70,
+     -40
+    ]
+   },
+   {
+    "id": "placa_tiktok",
+    "asset": "placa_rua",
+    "pos": [
+     -3,
+     -6
+    ],
+    "giro": 0
+   },
+   {
+    "id": "placa_insta",
+    "asset": "placa_rua",
+    "pos": [
+     176,
+     -32
+    ],
+    "giro": -90
+   },
+   {
+    "id": "placa_yt",
+    "asset": "placa_rua",
+    "pos": [
+     -67,
+     -34
+    ],
+    "giro": 90
+   },
+   {
+    "id": "arvore_1",
+    "asset": "arvore_redonda",
+    "pos": [
+     -61,
+     -31
+    ]
+   },
+   {
+    "id": "arvore_2",
+    "asset": "arvore_pinheiro",
+    "pos": [
+     -63,
+     -35
+    ]
+   },
+   {
+    "id": "arvore_3",
+    "asset": "arvore_redonda",
+    "pos": [
+     -60,
+     -45
+    ]
+   },
+   {
+    "id": "arvore_4",
+    "asset": "arvore_pinheiro",
+    "pos": [
+     -62,
+     -49
+    ]
+   },
+   {
+    "id": "arvore_5",
+    "asset": "arvore_redonda",
+    "pos": [
+     -65,
+     -30
+    ]
+   },
+   {
+    "id": "arvore_6",
+    "asset": "arvore_pinheiro",
+    "pos": [
+     -66,
+     -50
+    ]
+   },
+   {
+    "id": "arvore_7",
+    "asset": "arvore_redonda",
+    "pos": [
+     -58,
+     -52
+    ]
+   },
+   {
+    "id": "arvore_8",
+    "asset": "arvore_pinheiro",
+    "pos": [
+     -59,
+     -28
+    ]
+   },
+   {
+    "id": "terreno_1",
+    "asset": "chao",
+    "params": {
+     "type": "terra",
+     "size": 9
+    },
+    "pos": [
+     -32,
+     -12
+    ],
+    "aparece": 103.5,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "placa_obra_1",
+    "asset": "placa_rua",
+    "pos": [
+     -26.5,
+     -12
+    ],
+    "giro": 90,
+    "aparece": 103.7,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "terreno_2",
+    "asset": "chao",
+    "params": {
+     "type": "terra",
+     "size": 9
+    },
+    "pos": [
+     -32,
+     0
+    ],
+    "aparece": 103.9,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "placa_obra_2",
+    "asset": "placa_rua",
+    "pos": [
+     -26.5,
+     0
+    ],
+    "giro": 90,
+    "aparece": 104.10000000000001,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "terreno_3",
+    "asset": "chao",
+    "params": {
+     "type": "terra",
+     "size": 9
+    },
+    "pos": [
+     -32,
+     12
+    ],
+    "aparece": 104.3,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "placa_obra_3",
+    "asset": "placa_rua",
+    "pos": [
+     -26.5,
+     12
+    ],
+    "giro": 90,
+    "aparece": 104.5,
+    "entrada": "sobe_do_chao"
+   }
+  ],
+  "escritas": [
+   {
+    "id": "tag_tt_1",
+    "texto": "Dudu 237",
+    "ancora": "tt_1",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_2",
+    "texto": "Lucaslukita",
+    "ancora": "tt_2",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_3",
+    "texto": "Flavin do pneu",
+    "ancora": "tt_3",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_4",
+    "texto": "Jose Henrique",
+    "ancora": "tt_4",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_5",
+    "texto": "@RF.RXP",
+    "ancora": "tt_5",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_6",
+    "texto": "Biblia&fe",
+    "ancora": "tt_6",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_7",
+    "texto": "lolosez",
+    "ancora": "tt_7",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_8",
+    "texto": "Samuel Pereira Nunis",
+    "ancora": "tt_8",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_9",
+    "texto": "sou linda",
+    "ancora": "tt_9",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_10",
+    "texto": "Joãozinho",
+    "ancora": "tt_10",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_11",
+    "texto": "lzmmn",
+    "ancora": "tt_11",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_12",
+    "texto": "ᴀʀᴛᴜʀ",
+    "ancora": "tt_12",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_13",
+    "texto": "HAMBÚRGUER",
+    "ancora": "tt_13",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_14",
+    "texto": "simon",
+    "ancora": "tt_14",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_15",
+    "texto": "Sophya Mauta",
+    "ancora": "tt_15",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_16",
+    "texto": "Nicollas",
+    "ancora": "tt_16",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_17",
+    "texto": "DJ zr",
+    "ancora": "tt_17",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_18",
+    "texto": "2 fã do hz",
+    "ancora": "tt_18",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_19",
+    "texto": "Kauan Silva",
+    "ancora": "tt_19",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_20",
+    "texto": "en12",
+    "ancora": "tt_20",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_21",
+    "texto": "brenin",
+    "ancora": "tt_21",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_22",
+    "texto": "Henrique Ghisolf",
+    "ancora": "tt_22",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_23",
+    "texto": "ronaldyss0",
+    "ancora": "tt_23",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_24",
+    "texto": "luzinho",
+    "ancora": "tt_24",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_25",
+    "texto": "Arthur Gava warmling",
+    "ancora": "tt_25",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_26",
+    "texto": "ThursxzMCPE",
+    "ancora": "tt_26",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_27",
+    "texto": "miguelalmeida",
+    "ancora": "tt_27",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_28",
+    "texto": "Ramon Teles ewald",
+    "ancora": "tt_28",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_29",
+    "texto": "*. Francisco'",
+    "ancora": "tt_29",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_30",
+    "texto": "Davi.zzx",
+    "ancora": "tt_30",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_31",
+    "texto": "Raphael Rubio",
+    "ancora": "tt_31",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_32",
+    "texto": "UK",
+    "ancora": "tt_32",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_33",
+    "texto": "Geovane",
+    "ancora": "tt_33",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_34",
+    "texto": "mayke kickhofel",
+    "ancora": "tt_34",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_35",
+    "texto": "bistecão assado",
+    "ancora": "tt_35",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_36",
+    "texto": "Luiz Felipe",
+    "ancora": "tt_36",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_37",
+    "texto": "Gabriel",
+    "ancora": "tt_37",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_38",
+    "texto": "o quê o eros esta fazendo",
+    "ancora": "tt_38",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_39",
+    "texto": "danielafonso020",
+    "ancora": "tt_39",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_40",
+    "texto": "JH 2026",
+    "ancora": "tt_40",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_41",
+    "texto": "Marcondes 244",
+    "ancora": "tt_41",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_42",
+    "texto": "Jopuf661games",
+    "ancora": "tt_42",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_43",
+    "texto": "beni98arr_gk__narrador",
+    "ancora": "tt_43",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_44",
+    "texto": "Raniely Silva",
+    "ancora": "tt_44",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_45",
+    "texto": "Bernardo Guerreiro",
+    "ancora": "tt_45",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_46",
+    "texto": "Dudu. TX365",
+    "ancora": "tt_46",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_47",
+    "texto": "kennelyzinha",
+    "ancora": "tt_47",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_48",
+    "texto": "-Jacket-",
+    "ancora": "tt_48",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_49",
+    "texto": "mar",
+    "ancora": "tt_49",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_50",
+    "texto": "Rossi ttk",
+    "ancora": "tt_50",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_51",
+    "texto": "sla,meu nome eh heitor ok?",
+    "ancora": "tt_51",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_52",
+    "texto": ". shydo .",
+    "ancora": "tt_52",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_53",
+    "texto": "Manu",
+    "ancora": "tt_53",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_54",
+    "texto": "NysaXD",
+    "ancora": "tt_54",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_55",
+    "texto": "Miguel Elesbão",
+    "ancora": "tt_55",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_56",
+    "texto": "fullmaskmark",
+    "ancora": "tt_56",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_57",
+    "texto": "Fan_do MJ",
+    "ancora": "tt_57",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_58",
+    "texto": "7/8!:!#",
+    "ancora": "tt_58",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_59",
+    "texto": "Miguel",
+    "ancora": "tt_59",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_60",
+    "texto": "Siara rlk",
+    "ancora": "tt_60",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_61",
+    "texto": "bolzani",
+    "ancora": "tt_61",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_62",
+    "texto": "KADXZ",
+    "ancora": "tt_62",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_63",
+    "texto": "Cearense do grau",
+    "ancora": "tt_63",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_64",
+    "texto": "Toshiro.store.mm2",
+    "ancora": "tt_64",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_65",
+    "texto": "Gustavo",
+    "ancora": "tt_65",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_66",
+    "texto": "Zé miguel",
+    "ancora": "tt_66",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_67",
+    "texto": "Guixz",
+    "ancora": "tt_67",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_tt_68",
+    "texto": "Nicolasdaglock",
+    "ancora": "tt_68",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_1",
+    "texto": "gabriel_oficial937",
+    "ancora": "ig_1",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_2",
+    "texto": "euhelenalee",
+    "ancora": "ig_2",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_3",
+    "texto": "loryrodrigues30",
+    "ancora": "ig_3",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_4",
+    "texto": "aana.biaa.233",
+    "ancora": "ig_4",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_5",
+    "texto": "heitor_ticianelli1",
+    "ancora": "ig_5",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_6",
+    "texto": "juhh_113",
+    "ancora": "ig_6",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_7",
+    "texto": "math3us_18379",
+    "ancora": "ig_7",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_8",
+    "texto": "d4niel190212",
+    "ancora": "ig_8",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_9",
+    "texto": "analizcorr",
+    "ancora": "ig_9",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_10",
+    "texto": "chloezinha_chloe",
+    "ancora": "ig_10",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_11",
+    "texto": "kauebruno770",
+    "ancora": "ig_11",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_12",
+    "texto": "sulamita.oficial",
+    "ancora": "ig_12",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_13",
+    "texto": "dieljogador10",
+    "ancora": "ig_13",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_14",
+    "texto": "marcosrochadeo",
+    "ancora": "ig_14",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_15",
+    "texto": "jhonatantorresdos",
+    "ancora": "ig_15",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_16",
+    "texto": "erixx_24",
+    "ancora": "ig_16",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_17",
+    "texto": "alicealves5914",
+    "ancora": "ig_17",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_18",
+    "texto": "kaykynapoleaoof",
+    "ancora": "ig_18",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_19",
+    "texto": "gabriel__m__777",
+    "ancora": "ig_19",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_20",
+    "texto": "la.uane58",
+    "ancora": "ig_20",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_21",
+    "texto": "_davig4briel",
+    "ancora": "ig_21",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_22",
+    "texto": "miguel_morenoo18",
+    "ancora": "ig_22",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_23",
+    "texto": "maduzinhax61",
+    "ancora": "ig_23",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_24",
+    "texto": "chalubjuliana243",
+    "ancora": "ig_24",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_25",
+    "texto": "flaviiah__dias",
+    "ancora": "ig_25",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_26",
+    "texto": "joaomiguelmoreirajr",
+    "ancora": "ig_26",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_27",
+    "texto": "clara_ma4ques69",
+    "ancora": "ig_27",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_28",
+    "texto": "isaacbento__",
+    "ancora": "ig_28",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_29",
+    "texto": "adecastrodeoliveira",
+    "ancora": "ig_29",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_30",
+    "texto": "rosanapostigo",
+    "ancora": "ig_30",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_31",
+    "texto": "julia_kemily01",
+    "ancora": "ig_31",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_32",
+    "texto": "soar3zs",
+    "ancora": "ig_32",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_33",
+    "texto": "dixx_biaogava",
+    "ancora": "ig_33",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_34",
+    "texto": "gb_reis_031",
+    "ancora": "ig_34",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_35",
+    "texto": "natanael_ldf",
+    "ancora": "ig_35",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_36",
+    "texto": "maitefigueiredodesouza",
+    "ancora": "ig_36",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_37",
+    "texto": "heytorf062",
+    "ancora": "ig_37",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_38",
+    "texto": "may.sa2501",
+    "ancora": "ig_38",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_39",
+    "texto": "r.lemos_bjj",
+    "ancora": "ig_39",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_40",
+    "texto": "limatts_",
+    "ancora": "ig_40",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_41",
+    "texto": "wtf.hagath4",
+    "ancora": "ig_41",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_42",
+    "texto": "todin_06",
+    "ancora": "ig_42",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_43",
+    "texto": "bryanluccasena",
+    "ancora": "ig_43",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_44",
+    "texto": "ferreira.x16",
+    "ancora": "ig_44",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_45",
+    "texto": "dailysnts24",
+    "ancora": "ig_45",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_46",
+    "texto": "marih.4936822",
+    "ancora": "ig_46",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_47",
+    "texto": "allanelias___",
+    "ancora": "ig_47",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_48",
+    "texto": "gustavo_henrick_jc",
+    "ancora": "ig_48",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_49",
+    "texto": "watylla_shoks",
+    "ancora": "ig_49",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_50",
+    "texto": "ligiaveira",
+    "ancora": "ig_50",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_51",
+    "texto": "stefany._.vitoria.r",
+    "ancora": "ig_51",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_52",
+    "texto": "matheus_dapaz_valerio",
+    "ancora": "ig_52",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_53",
+    "texto": "anderson_alv3s_",
+    "ancora": "ig_53",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_54",
+    "texto": "love6_sarah",
+    "ancora": "ig_54",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_55",
+    "texto": "christian.eduard.barbosa",
+    "ancora": "ig_55",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_56",
+    "texto": "davynn20",
+    "ancora": "ig_56",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_57",
+    "texto": "joana.beckah",
+    "ancora": "ig_57",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_58",
+    "texto": "offs.sahh",
+    "ancora": "ig_58",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_59",
+    "texto": "alexiaars",
+    "ancora": "ig_59",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_60",
+    "texto": "tm_ryanzinxs",
+    "ancora": "ig_60",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_61",
+    "texto": "anny17825",
+    "ancora": "ig_61",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_62",
+    "texto": "dwz_x7",
+    "ancora": "ig_62",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_63",
+    "texto": "franciscorogerio02",
+    "ancora": "ig_63",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_64",
+    "texto": "cfdabiaa.09",
+    "ancora": "ig_64",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_65",
+    "texto": "diaxsz_",
+    "ancora": "ig_65",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_66",
+    "texto": "miguel_a_silvaa",
+    "ancora": "ig_66",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_67",
+    "texto": "mairah_nunees",
+    "ancora": "ig_67",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_68",
+    "texto": "leik4n",
+    "ancora": "ig_68",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_69",
+    "texto": "henzo33333",
+    "ancora": "ig_69",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_70",
+    "texto": "luizaethor",
+    "ancora": "ig_70",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_71",
+    "texto": "pvdliviana_aa",
+    "ancora": "ig_71",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_72",
+    "texto": "gb.rlk70mil",
+    "ancora": "ig_72",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_73",
+    "texto": "feliipex_bala",
+    "ancora": "ig_73",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_74",
+    "texto": "a.keteli",
+    "ancora": "ig_74",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_75",
+    "texto": "tony.scopel",
+    "ancora": "ig_75",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_76",
+    "texto": "lilalicya22",
+    "ancora": "ig_76",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_77",
+    "texto": "kauahen_11",
+    "ancora": "ig_77",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_78",
+    "texto": "o_ruiivo",
+    "ancora": "ig_78",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_79",
+    "texto": "heitorlorenzzo2025",
+    "ancora": "ig_79",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_80",
+    "texto": "susana_grangeiro",
+    "ancora": "ig_80",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_81",
+    "texto": "gw__big_g7",
+    "ancora": "ig_81",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_82",
+    "texto": "luana_senna4",
+    "ancora": "ig_82",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_83",
+    "texto": "emanuelboy77",
+    "ancora": "ig_83",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_84",
+    "texto": "bena_dah",
+    "ancora": "ig_84",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_85",
+    "texto": "xlzrapha",
+    "ancora": "ig_85",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_86",
+    "texto": "pedro.157zw",
+    "ancora": "ig_86",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_87",
+    "texto": "lh_trem75",
+    "ancora": "ig_87",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_ig_88",
+    "texto": "daviemanuell2904",
+    "ancora": "ig_88",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_yt_1",
+    "texto": "Marcia Jorge",
+    "ancora": "yt_1",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "tag_yt_2",
+    "texto": "Cláudia Scachetti",
+    "ancora": "yt_2",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4
+   },
+   {
+    "id": "nome_tiktok",
+    "texto": "RUA DO TIKTOK",
+    "ancora": "placa_tiktok",
+    "face": "frente",
+    "estilo": "placa",
+    "largura": 3
+   },
+   {
+    "id": "nome_insta",
+    "texto": "AVENIDA DO INSTAGRAM",
+    "ancora": "placa_insta",
+    "face": "frente",
+    "estilo": "placa",
+    "largura": 3
+   },
+   {
+    "id": "nome_yt",
+    "texto": "BAIRRO DO YOUTUBE",
+    "ancora": "placa_yt",
+    "face": "frente",
+    "estilo": "placa",
+    "largura": 3
+   },
+   {
+    "id": "obra_1",
+    "texto": "TIKTOK ESCOLHE",
+    "ancora": "placa_obra_1",
+    "face": "frente",
+    "estilo": "placa",
+    "largura": 3,
+    "de": 106,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "obra_2",
+    "texto": "INSTAGRAM ESCOLHE",
+    "ancora": "placa_obra_2",
+    "face": "frente",
+    "estilo": "placa",
+    "largura": 3,
+    "de": 106.8,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "obra_3",
+    "texto": "YOUTUBE ESCOLHE",
+    "ancora": "placa_obra_3",
+    "face": "frente",
+    "estilo": "placa",
+    "largura": 3,
+    "de": 107.6,
+    "animacao": "escrevendo"
+   }
+  ]
+ },
+ "cenas": [
+  {
+   "frases": [
+    1
+   ],
+   "nota": "A cidade de vocês explodiu, na última parte ela tinha zero casas.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": 10,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "cheer"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "ATUALIZAÇÃO #1",
+     "estilo": "titulo",
+     "de": 0
+    }
+   ]
+  },
+  {
+   "frases": [
+    2
+   ],
+   "nota": "E agora vem comigo dar uma volta.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "geral",
+    "angulo": 30,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "viraPara": [
+      {
+       "em": "+0",
+       "alvo": "camera"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "point"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    3
+   ],
+   "nota": "Porque são cento e cinquenta e oito casas, uma pra cada seguidor.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      40,
+      70,
+      60
+     ],
+     "olha": [
+      60,
+      0,
+      -25
+     ]
+    },
+    "para": {
+     "pos": [
+      80,
+      85,
+      55
+     ],
+     "olha": [
+      70,
+      0,
+      -25
+     ]
+    }
+   },
+   "textos": [
+    {
+     "texto": "158 CASAS",
+     "estilo": "dado",
+     "de": "+0.5"
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "confete",
+     "de": "+0.5",
+     "ate": "+3",
+     "area": [
+      0,
+      -50,
+      160,
+      10
+     ],
+     "altura": 20
+    }
+   ]
+  },
+  {
+   "frases": [
+    4
+   ],
+   "nota": "Cada uma com o nome de quem seguiu na placa, então presta atenção que a sua pode aparecer.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -1,
+      3.4,
+      5
+     ],
+     "olha": [
+      0,
+      2.3,
+      -9
+     ]
+    },
+    "para": {
+     "pos": [
+      6,
+      3.4,
+      5
+     ],
+     "olha": [
+      5,
+      2.3,
+      -9
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    5
+   ],
+   "nota": "Começando pela rua do TikTok, sessenta e oito casas.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -12,
+     5,
+     3
+    ],
+    "olha": [
+     40,
+     1,
+     0
+    ]
+   },
+   "textos": [
+    {
+     "texto": "68 CASAS",
+     "estilo": "dado",
+     "de": "+1"
+    }
+   ]
+  },
+  {
+   "frases": [
+    6
+   ],
+   "nota": "Olha a do Dudu duzentos e trinta e sete, a primeira casa da cidade inteira.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     2,
+     3.5,
+     5
+    ],
+    "olha": [
+     0,
+     2.2,
+     -9
+    ]
+   },
+   "fluxos": [
+    {
+     "material": "confete",
+     "origem": {
+      "ancora": "tt_1",
+      "desloca": [
+       0,
+       3,
+       0
+      ]
+     },
+     "de": "+0.5",
+     "ate": "+2.5"
+    }
+   ]
+  },
+  {
+   "frases": [
+    7
+   ],
+   "nota": "Do lado a do Lucas Lukita, depois a do José Henrique.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -1,
+      3.4,
+      -5
+     ],
+     "olha": [
+      0,
+      2.3,
+      9
+     ]
+    },
+    "para": {
+     "pos": [
+      6,
+      3.4,
+      -5
+     ],
+     "olha": [
+      5,
+      2.3,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    8
+   ],
+   "nota": "E ali a do Flavin do Pneu, que além de seguir ainda comentou.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     7,
+     3.5,
+     5
+    ],
+    "olha": [
+     5,
+     2.2,
+     -9
+    ]
+   },
+   "fluxos": [
+    {
+     "material": "coracoes",
+     "origem": {
+      "ancora": "tt_3",
+      "desloca": [
+       0,
+       3,
+       0
+      ]
+     },
+     "de": "+1.5",
+     "ate": "+3.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    9
+   ],
+   "nota": "Mais pra frente a do Samuel, a do Joãozinho, a do Kauan Silva, a do Zé Miguel.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      12,
+      4,
+      -4
+     ],
+     "olha": [
+      17,
+      2,
+      9
+     ]
+    },
+    "para": {
+     "pos": [
+      50,
+      4,
+      -4
+     ],
+     "olha": [
+      55,
+      2,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    10
+   ],
+   "nota": "E lá no finalzinho a do Gustavo.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     162,
+     3.5,
+     5
+    ],
+    "olha": [
+     160,
+     2.2,
+     -9
+    ]
+   }
+  },
+  {
+   "frases": [
+    11
+   ],
+   "nota": "Virando a esquina chega a avenida do Instagram, a maior da cidade, oitenta e oito casas.",
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": 0,
+      "pos": [
+       160,
+       5,
+       0
+      ],
+      "olha": [
+       185,
+       2,
+       -5
+      ]
+     },
+     {
+      "t": 2.5,
+      "pos": [
+       181,
+       6,
+       -14
+      ],
+      "olha": [
+       181,
+       2,
+       -40
+      ]
+     },
+     {
+      "t": 5.5,
+      "pos": [
+       178,
+       7,
+       -40
+      ],
+      "olha": [
+       120,
+       2,
+       -40
+      ]
+     }
+    ]
+   },
+   "textos": [
+    {
+     "texto": "88 CASAS",
+     "estilo": "dado",
+     "de": "+3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    12
+   ],
+   "nota": "A primeira é do Gabriel Oficial, depois a da Helena Lee.",
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": 0,
+      "pos": [
+       167,
+       3.5,
+       -42
+      ],
+      "olha": [
+       165,
+       2.3,
+       -28
+      ]
+     },
+     {
+      "t": 1.5,
+      "pos": [
+       167,
+       3.5,
+       -41
+      ],
+      "olha": [
+       165,
+       2.3,
+       -28
+      ]
+     },
+     {
+      "t": 2.2,
+      "pos": [
+       167,
+       3.5,
+       -38
+      ],
+      "olha": [
+       165,
+       2.3,
+       -52
+      ]
+     },
+     {
+      "t": 3.4,
+      "pos": [
+       167,
+       3.5,
+       -37
+      ],
+      "olha": [
+       165,
+       2.3,
+       -52
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "frases": [
+    13
+   ],
+   "nota": "A da Lory Rodrigues, a da Ana Bia, a do Heitor.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      163,
+      3.5,
+      -40
+     ],
+     "olha": [
+      160,
+      2.3,
+      -28
+     ]
+    },
+    "para": {
+     "pos": [
+      153,
+      3.5,
+      -40
+     ],
+     "olha": [
+      155,
+      2.3,
+      -28
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    14
+   ],
+   "nota": "E olha que rua comprida, tem casa até onde a câmera alcança.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      172,
+      3,
+      -40
+     ],
+     "olha": [
+      0,
+      2,
+      -40
+     ]
+    },
+    "para": {
+     "pos": [
+      145,
+      3,
+      -40
+     ],
+     "olha": [
+      0,
+      2,
+      -40
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    15
+   ],
+   "nota": "Instagram, vocês construíram meia cidade sozinhos.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      60,
+      55,
+      15
+     ],
+     "olha": [
+      60,
+      0,
+      -40
+     ]
+    },
+    "para": {
+     "pos": [
+      50,
+      65,
+      20
+     ],
+     "olha": [
+      55,
+      0,
+      -40
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    16
+   ],
+   "nota": "E lá no fim, quase escondido atrás das árvores, fica o bairro do YouTube.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -35,
+      5,
+      -40
+     ],
+     "olha": [
+      -76,
+      2,
+      -40
+     ]
+    },
+    "para": {
+     "pos": [
+      -50,
+      4,
+      -40
+     ],
+     "olha": [
+      -76,
+      2,
+      -40
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    17
+   ],
+   "nota": "Só duas casas, da Márcia Jorge e da Cláudia Scachetti.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -60,
+      3.5,
+      -38
+     ],
+     "olha": [
+      -76,
+      2.3,
+      -37
+     ]
+    },
+    "para": {
+     "pos": [
+      -60,
+      3.5,
+      -42
+     ],
+     "olha": [
+      -76,
+      2.3,
+      -43
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    18
+   ],
+   "nota": "YouTube, vocês tão perdendo feio.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -50,
+     8,
+     -40
+    ],
+    "olha": [
+     -76,
+     1.5,
+     -40
+    ]
+   },
+   "textos": [
+    {
+     "texto": "SÓ 2 CASAS",
+     "estilo": "erro",
+     "de": "+0.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    19
+   ],
+   "nota": "E repara numa coisa, as ruas não tão mais vazias.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     20,
+     5,
+     2
+    ],
+    "olha": [
+     45,
+     1,
+     0
+    ]
+   },
+   "personagens": [
+    {
+     "id": "m1",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        14,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        6.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        23,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        15.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m5",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        32,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m6",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        24.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m7",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        41,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m8",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        33.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m9",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        50,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m10",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        42.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m11",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        59,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m12",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        51.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m13",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        68,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m14",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        60.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m15",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        77,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m16",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        69.5,
+        4.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    20
+   ],
+   "nota": "Porque as regras mudaram, o vulto misterioso foi embora.",
+   "camera": {
+    "alvo": "misterioso",
+    "plano": "geral",
+    "angulo": 0,
+    "elevacao": 15,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "misterioso",
+     "movimentos": [
+      {
+       "de": "+0.3",
+       "ate": "+3",
+       "para": [
+        80,
+        30
+       ]
+      }
+     ]
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": {
+      "ancora": "misterioso",
+      "desloca": [
+       0,
+       1,
+       0
+      ]
+     },
+     "de": "+2.4",
+     "ate": "+3.4"
+    }
+   ]
+  },
+  {
+   "frases": [
+    21
+   ],
+   "nota": "E agora cada curtida traz um morador novo.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     10,
+     2.6,
+     1.5
+    ],
+    "olha": [
+     40,
+     1,
+     4.5
+    ]
+   },
+   "personagens": [
+    {
+     "id": "m1",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        3,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        17.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        12,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        26.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m5",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        21,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m6",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        35.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m7",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        30,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m8",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        44.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m9",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        39,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m10",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        53.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m11",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        48,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m12",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        62.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m13",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        57,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m14",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        71.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m15",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        66,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m16",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        80.5,
+        4.5
+       ]
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "1 CURTIDA = 1 MORADOR",
+     "estilo": "acerto",
+     "de": "+0.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    22
+   ],
+   "nota": "E vocês mandaram duzentas e trinta e duas curtidas.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      40,
+      30,
+      25
+     ],
+     "olha": [
+      40,
+      0,
+      0
+     ]
+    },
+    "para": {
+     "pos": [
+      45,
+      35,
+      22
+     ],
+     "olha": [
+      42,
+      0,
+      0
+     ]
+    }
+   },
+   "personagens": [
+    {
+     "id": "m1",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        13,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        7.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        22,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        16.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m5",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        31,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m6",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        25.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m7",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        40,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m8",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        34.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m9",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        49,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m10",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        43.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m11",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        58,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m12",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        52.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m13",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        67,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m14",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        61.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m15",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        76,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m16",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+2.9",
+       "para": [
+        70.5,
+        4.5
+       ]
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "232 MORADORES",
+     "estilo": "dado",
+     "de": "+0.5"
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "confete",
+     "de": "+0.5",
+     "ate": "+2.5",
+     "area": [
+      10,
+      -6,
+      80,
+      6
+     ],
+     "altura": 12
+    }
+   ]
+  },
+  {
+   "frases": [
+    23
+   ],
+   "nota": "São duzentos e trinta e dois moradores andando pela cidade, gente indo pra lá, gente vindo pra cá.",
+   "camera": {
+    "tipo": "segue",
+    "alvo": "m6",
+    "angulo": 160,
+    "distancia": 7,
+    "altura": 3,
+    "atraso": 0.3,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "m1",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        0,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        20.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        9,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        29.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m5",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        18,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m6",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        38.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m7",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        27,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m8",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        47.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m9",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        36,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m10",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        56.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m11",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        45,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m12",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        65.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m13",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        54,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m14",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        74.5,
+        4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m15",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        63,
+        -4.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m16",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+5.6",
+       "para": [
+        83.5,
+        4.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    24
+   ],
+   "nota": "Só que tem um problema.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": 0,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "viraPara": [
+      {
+       "em": "+0",
+       "alvo": "camera"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "scared"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    25
+   ],
+   "nota": "Essa gente toda precisa comer, precisa se cuidar quando fica doente, precisa comprar pão de manhã.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": 15,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "think"
+      }
+     ],
+     "expressao": "preocupado"
+    }
+   ]
+  },
+  {
+   "frases": [
+    26
+   ],
+   "nota": "E a cidade não tem nada disso, nem um mercadinho.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "geral",
+    "angulo": 25,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "facepalm"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "NEM UM MERCADINHO",
+     "estilo": "erro",
+     "de": "+0.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    27
+   ],
+   "nota": "Então agora quem manda são os comentários.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -12,
+     9,
+     6
+    ],
+    "olha": [
+     -30,
+     0,
+     0
+    ]
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "point"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    28
+   ],
+   "nota": "Cada rede social vai escolher a próxima construção da cidade.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -14,
+      8,
+      14
+     ],
+     "olha": [
+      -30,
+      1,
+      0
+     ]
+    },
+    "para": {
+     "pos": [
+      -14,
+      8,
+      -10
+     ],
+     "olha": [
+      -30,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "frases": [
+    29
+   ],
+   "nota": "Hospital, mercado, padaria, escola, praça, campo de futebol, o que vocês quiserem.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -10,
+     11,
+     0
+    ],
+    "olha": [
+     -32,
+     0,
+     0
+    ]
+   },
+   "textos": [
+    {
+     "texto": "HOSPITAL? MERCADO? PADARIA?",
+     "estilo": "dado",
+     "de": "+0.5"
+    }
+   ]
+  },
+  {
+   "frases": [
+    30
+   ],
+   "nota": "A mais pedida em cada rede vai ser construída na próxima parte, com uma placa dizendo qual rede escolheu.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "geral",
+    "angulo": -30,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "present"
+      }
+     ]
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "confete",
+     "de": "+3",
+     "ate": "+5",
+     "area": [
+      -36,
+      -16,
+      -28,
+      16
+     ],
+     "altura": 8
+    }
+   ]
+  },
+  {
+   "frases": [
+    31
+   ],
+   "nota": "TikTok contra Instagram contra YouTube, quem vai construir primeiro.",
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      60,
+      70,
+      50
+     ],
+     "olha": [
+      60,
+      0,
+      -25
+     ]
+    },
+    "para": {
+     "pos": [
+      90,
+      80,
+      45
+     ],
+     "olha": [
+      70,
+      0,
+      -25
+     ]
+    }
+   },
+   "textos": [
+    {
+     "texto": "TIKTOK x INSTAGRAM x YOUTUBE",
+     "estilo": "dado",
+     "de": "+0.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    32
+   ],
+   "nota": "Segue pra ganhar sua casa, curte pra mandar um morador.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": 10,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "present"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "SEGUE = CASA · CURTE = MORADOR",
+     "estilo": "acerto",
+     "de": "+0.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    33
+   ],
+   "nota": "E comenta agora, qual construção a sua rede vai escolher.",
+   "camera": {
+    "alvo": "guia",
+    "plano": "medio",
+    "angulo": 0,
+    "elevacao": 12,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "viraPara": [
+      {
+       "em": "+0",
+       "alvo": "camera"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "talk",
+       "emocao": "maroto"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "QUAL OBRA SUA REDE ESCOLHE?",
+     "estilo": "pergunta",
+     "de": "+1"
+    }
+   ]
+  }
+ ]
+}

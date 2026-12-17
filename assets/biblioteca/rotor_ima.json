@@ -1,0 +1,13 @@
+{
+ "id": "rotor_ima",
+ "nome": "Rotor de ímã (polo norte e sul)",
+ "categoria": "tecnologia",
+ "descricao": "Rotor de motor elétrico: ímã com polo norte vermelho (frente, +Z) e polo sul azul, preso num eixo de aço vertical",
+ "pecas": [
+  {"forma": "cilindro", "raio": 0.05, "altura": 0.95, "cor": "#cfd8dc", "metal": 0.9, "nome": "eixo"},
+  {"forma": "cilindro", "raio": 0.1, "altura": 0.05, "pos": [0, 0.5, 0], "cor": "#90a4ae", "metal": 0.9},
+  {"forma": "caixa", "tam": [0.56, 0.36, 0.28], "pos": [0, 0.12, 0.14], "cor": "#e53935", "arredondar": 0.03, "nome": "norte"},
+  {"forma": "caixa", "tam": [0.56, 0.36, 0.28], "pos": [0, 0.12, -0.14], "cor": "#1e88e5", "arredondar": 0.03, "nome": "sul"},
+  {"forma": "caixa", "tam": [0.18, 0.02, 0.06], "pos": [0, 0.48, 0.18], "cor": "#ffffff"}
+ ]
+}

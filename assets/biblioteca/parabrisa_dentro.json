@@ -1,0 +1,210 @@
+{
+ "id": "parabrisa_dentro",
+ "nome": "Para-brisa visto de dentro do carro",
+ "categoria": "transporte",
+ "descricao": "Painel, volante (do lado +X), colunas, teto e retrovisor de um carro visto do banco, para filmar de dentro olhando para +Z; o vidro fica em z = 0.5, de y = 1.05 a 2.0",
+ "cores": {
+  "principal": "#37474f"
+ },
+ "variantes": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.5,
+    0.42,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.62,
+    0.35
+   ],
+   "cor": "$principal",
+   "arredondar": 0.12,
+   "nome": "painel"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.2,
+    0.3
+   ],
+   "pos": [
+    0.55,
+    1,
+    0.2
+   ],
+   "cor": "#263238",
+   "arredondar": 0.08
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0.55,
+    1.03,
+    0.04
+   ],
+   "cor": "#4fc3f7",
+   "brilho": 1
+  },
+  {
+   "forma": "toro",
+   "raio": 0.27,
+   "espessura": 0.032,
+   "pos": [
+    0.55,
+    0.92,
+    -0.18
+   ],
+   "giro": [
+    -18,
+    0,
+    0
+   ],
+   "cor": "#111111",
+   "nome": "volante"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.07,
+    0.04
+   ],
+   "pos": [
+    0.55,
+    0.88,
+    -0.18
+   ],
+   "cor": "#1b1b1b",
+   "giro": [
+    -18,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.22,
+    0.03
+   ],
+   "pos": [
+    -0.25,
+    0.76,
+    -0.01
+   ],
+   "cor": "#0d47a1",
+   "brilho": 0.7
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.2,
+    0.14
+   ],
+   "pos": [
+    -1.16,
+    0.95,
+    0.42
+   ],
+   "cor": "#455a64",
+   "giro": [
+    -12,
+    0,
+    4
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.2,
+    0.14
+   ],
+   "pos": [
+    1.16,
+    0.95,
+    0.42
+   ],
+   "cor": "#455a64",
+   "giro": [
+    -12,
+    0,
+    -4
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.6,
+    0.16,
+    0.9
+   ],
+   "pos": [
+    0,
+    2.04,
+    -0.05
+   ],
+   "cor": "#cfd8dc",
+   "arredondar": 0.05,
+   "nome": "teto"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.13,
+    0.05
+   ],
+   "pos": [
+    -0.02,
+    1.84,
+    0.18
+   ],
+   "cor": "#111111",
+   "arredondar": 0.03,
+   "nome": "retrovisor"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.1,
+    0.01
+   ],
+   "pos": [
+    -0.02,
+    1.855,
+    0.15
+   ],
+   "cor": "#b3e5fc",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.1,
+    0.1,
+    1.3
+   ],
+   "pos": [
+    0,
+    0.9,
+    1.5
+   ],
+   "cor": "#c62828",
+   "arredondar": 0.05,
+   "nome": "capo"
+  }
+ ]
+}

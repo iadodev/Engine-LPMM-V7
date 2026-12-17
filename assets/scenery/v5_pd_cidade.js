@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import { bx, cyl, ball, rbox, matDouble, rng } from './kit.js';
 import { PD, M, oca, tubo, piv, tuboAberto, sm, fase, vidro, luz, TAU } from './v5_por_dentro.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const RX = [0, 0, Math.PI / 2]; // cilindro deitado ao longo de X
 const RZ = [Math.PI / 2, 0, 0]; // cilindro deitado ao longo de Z
@@ -397,3 +400,5 @@ PD('eolica_por_dentro', 'Torre eólica (cata-vento de energia) por dentro', 'Aer
       energia: ['eletricidade', [[0.24, 1.9, 0], [0.05, 1.86, 0], [0, 1.6, 0], [0, 0.14, 0], [0.45, 0.12, 0.15]], { tam: 0.02, taxa: 30 }],
     },
   });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

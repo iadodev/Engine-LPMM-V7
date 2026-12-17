@@ -2,7 +2,10 @@
 // Feitos por FAMÍLIAS: uma função monta várias frutas, outra vários pacotes etc. Frente para +Z, base em y = 0.
 
 import * as THREE from 'three';
-import { register, bx, cyl, ball, mesh, rbox, cylinder, sphere, escalaAuto } from './kit.js';
+import { register, bx, cyl, ball, mesh, rbox, cylinder, sphere, escalaAuto, versaoDoCenario } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 // apoia no chão: a parte mais baixa fica em y = 0
@@ -64,7 +67,7 @@ especial('banana', 'Banana (sozinha; use "cacho" para um cacho).', (r, p) => {
   for (let k = 0; k < n; k++) for (let i = 0; i < 5; i++) { const a = -0.6 + i * 0.3; mesh(cylinder(0.018 - Math.abs(i - 2) * 0.002, 0.018 - Math.abs(i - 2) * 0.002, 0.04, 7), '#fdd835', { pos: [(k - (n - 1) / 2) * 0.04, 0.022 + Math.cos(a) * 0.03 - 0.02 + k * 0.004, Math.sin(a) * 0.08], rot: [a + Math.PI / 2, 0, 0], parent: r }); }
   for (let k = 0; k < n; k++) cyl(r, '#5d4037', 0.006, 0.006, 0.02, (k - (n - 1) / 2) * 0.04, 0.035, 0.1, 4);
 }, { params: { cacho: [false, 'cacho com 5 bananas'] }, variants: { cacho: { cacho: true } } });
-especial('uva', 'Cacho de uvas.', (r, p) => { let k = 0; for (let y = 0; y < 5; y++) for (let i = 0; i < 5 - y; i++) { const a = (i / (5 - y)) * TAU + y; ball(r, p.cor, 0.011, Math.cos(a) * 0.012 * (5 - y), 0.012 + y * 0.018, Math.sin(a) * 0.012 * (5 - y), [1, 1, 1], 1); k++; } cyl(r, '#5d4037', 0.003, 0.003, 0.03, 0, 0.09, 0, 4); }, { params: { cor: ['#6a1b9a', 'cor (roxa ou verde)'] }, variants: { verde: { cor: '#c5e1a5' } } });
+especial('uva', 'Cacho de uvas.', (r, p) => { let k = 0; for (let y = 0; y < 5; y++) for (let i = 0; i < 5 - y; i++) { const a = (i / (5 - y)) * TAU + y; ball(r, p.cor, 0.011, Math.cos(a) * 0.012 * (5 - y), 0.012 + y * 0.018, Math.sin(a) * 0.012 * (5 - y), [1, 1, 1], 1); k++; } cyl(r, '#5d4037', 0.003, 0.003, 0.03, 0, 0.09, 0, 4); if (versaoDoCenario() >= 7) cyl(r, p.cor, 0.012, 0.056, 0.085, 0, 0.006, 0, 8); /* V7.2: miolo do cacho liga as uvas */ }, { params: { cor: ['#6a1b9a', 'cor (roxa ou verde)'] }, variants: { verde: { cor: '#c5e1a5' } } });
 especial('morango', 'Morango.', (r) => { mesh(new THREE.ConeGeometry(0.016, 0.03, 8), '#e53935', { pos: [0, 0.015, 0], rot: [Math.PI, 0, 0], parent: r }); for (let i = 0; i < 5; i++) mesh(new THREE.ConeGeometry(0.006, 0.012, 3), '#2e7d32', { pos: [Math.cos(i) * 0.006, 0.032, Math.sin(i) * 0.006], rot: [0, 0, Math.cos(i)], parent: r }); });
 especial('abacaxi', 'Abacaxi com coroa.', (r) => { ball(r, '#f9a825', 0.06, 0, 0.08, 0, [1, 1.35, 1], 1); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; mesh(new THREE.ConeGeometry(0.012, 0.1, 3), '#2e7d32', { pos: [Math.cos(a) * 0.015, 0.2, Math.sin(a) * 0.015], rot: [Math.sin(a) * 0.4, 0, -Math.cos(a) * 0.4], parent: r }); } });
 especial('cenoura', 'Cenoura com rama.', (r) => { mesh(new THREE.ConeGeometry(0.018, 0.16, 8), '#fb8c00', { pos: [0, 0.018, 0], rot: [Math.PI / 2, 0, 0], parent: r }); for (let i = 0; i < 3; i++) mesh(cylinder(0.003, 0.003, 0.08, 3), '#43a047', { pos: [0, 0.03, -0.11], rot: [Math.PI / 2 + (i - 1) * 0.3, 0, (i - 1) * 0.3], parent: r }); });
@@ -130,7 +133,9 @@ const UT = {
   batedeira: ['Batedeira', (r) => { bx(r, '#fafafa', 0.18, 0.04, 0.26, 0, 0, 0, 0.02); bx(r, '#fafafa', 0.08, 0.3, 0.08, 0, 0.04, -0.09, 0.02); bx(r, '#fafafa', 0.1, 0.1, 0.24, 0, 0.3, 0, 0.04); cyl(r, '#b0bec5', 0.09, 0.07, 0.12, 0, 0.04, 0.04, 14); }],
   rolo_massa: ['Rolo de massa', (r) => { mesh(cylinder(0.03, 0.03, 0.3, 10), '#d7b98e', { pos: [0, 0.03, 0], rot: [0, 0, Math.PI / 2], parent: r }); for (const s of [-1, 1]) mesh(cylinder(0.012, 0.012, 0.08, 6), '#a1887f', { pos: [s * 0.19, 0.03, 0], rot: [0, 0, Math.PI / 2], parent: r }); }],
   escorredor: ['Escorredor de louça', (r) => { bx(r, '#b0bec5', 0.4, 0.02, 0.25, 0, 0, 0, 0.01); for (let i = 0; i < 4; i++) cyl(r, '#fafafa', 0.11, 0.11, 0.015, -0.12 + i * 0.08, 0.13, 0, 14).rotation.set(0, 0, Math.PI / 2); }],
-  jarra: ['Jarra de suco', (r) => { cyl(r, '#e3f2fd', 0.06, 0.07, 0.2, 0, 0, 0, 14); cyl(r, '#ffb300', 0.058, 0.068, 0.15, 0, 0.005, 0, 14); mesh(new THREE.TorusGeometry(0.04, 0.008, 4, 8, Math.PI), '#e3f2fd', { pos: [0.075, 0.1, 0], rot: [0, 0, -Math.PI / 2], parent: r }); }],
+  jarra: ['Jarra de suco', (r) => { cyl(r, '#e3f2fd', 0.06, 0.07, 0.2, 0, 0, 0, 14); cyl(r, '#ffb300', 0.058, 0.068, 0.15, 0, 0.005, 0, 14); mesh(new THREE.TorusGeometry(0.04, 0.008, 4, 8, Math.PI), '#e3f2fd', { pos: [versaoDoCenario() >= 7 ? 0.062 : 0.075, 0.1, 0], rot: [0, 0, -Math.PI / 2], parent: r }); }], // V7.2: alça encosta na jarra
   lixeira_cozinha: ['Lixeira de pedal', (r) => { cyl(r, '#b0bec5', 0.13, 0.12, 0.4, 0, 0, 0, 14); cyl(r, '#90a4ae', 0.135, 0.135, 0.03, 0, 0.4, 0, 14); bx(r, '#424242', 0.08, 0.02, 0.06, 0, 0, 0.14, 0.008); }],
 };
 for (const [id, [desc, f]] of Object.entries(UT)) { const fz = (g, p) => f(raiz(g, p), p); register(id, { category: 'interior', label: id, description: `${desc} (utensílio de cozinha).`, params: { ...PE(escalaAuto(fz, 0.45)) }, variants: { real: { escala: 1 } }, make: fz }); }
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

@@ -1,0 +1,18 @@
+{
+ "id": "prego_eletroima",
+ "nome": "Eletroímã de prego",
+ "categoria": "ciencia",
+ "descricao": "Prego deitado com fio de cobre enrolado (eletroímã caseiro), apoiado em dois tacos, com fio vermelho e preto saindo para a pilha",
+ "cores": {"principal": "#d4793a"},
+ "pecas": [
+  {"forma": "caixa", "tam": [0.06, 0.032, 0.09], "pos": [-0.13, 0, 0], "cor": "#a1887f", "nome": "taco"},
+  {"forma": "caixa", "tam": [0.06, 0.032, 0.09], "pos": [0.13, 0, 0], "cor": "#a1887f"},
+  {"forma": "cilindro", "raio": 0.018, "altura": 0.5, "pos": [0.25, 0.05, 0], "giro": [0, 0, 90], "cor": "#9e9e9e", "metal": 0.9, "nome": "prego"},
+  {"forma": "cilindro", "raio": 0.045, "altura": 0.015, "pos": [0.265, 0.05, 0], "giro": [0, 0, 90], "cor": "#9e9e9e", "metal": 0.9},
+  {"forma": "cone", "raio": 0.018, "altura": 0.05, "pos": [-0.25, 0.05, 0], "giro": [0, 0, 90], "cor": "#9e9e9e", "metal": 0.9},
+  {"forma": "toro", "raio": 0.026, "espessura": 0.008, "pos": [-0.19, 0.05, 0], "giro": [0, 90, 0], "repetir": {"n": 27, "passo": [0.014, 0, 0]}, "cor": "$principal", "metal": 0.6},
+  {"forma": "toro", "raio": 0.035, "espessura": 0.008, "pos": [-0.155, 0.05, 0], "giro": [0, 90, 0], "repetir": {"n": 22, "passo": [0.014, 0, 0]}, "cor": "$principal", "metal": 0.6},
+  {"forma": "tubo", "pontos": [[-0.19, 0.05, 0.02], [-0.22, 0.02, 0.15], [-0.12, 0.008, 0.32]], "raio": 0.006, "cor": "#e53935", "nome": "fio"},
+  {"forma": "tubo", "pontos": [[0.19, 0.05, 0.02], [0.21, 0.02, 0.15], [0.12, 0.008, 0.32]], "raio": 0.006, "cor": "#212121"}
+ ]
+}

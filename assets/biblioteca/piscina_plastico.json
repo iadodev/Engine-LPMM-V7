@@ -1,0 +1,181 @@
+{
+ "id": "piscina_plastico",
+ "nome": "Piscina de plástico",
+ "categoria": "objetos",
+ "descricao": "Piscina inflável de três anéis com água, bola de praia e patinho de borracha",
+ "cores": {
+  "principal": "#29b6f6"
+ },
+ "variantes": {
+  "rosa": {
+   "principal": "#f06292"
+  },
+  "verde": {
+   "principal": "#66bb6a"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 1,
+   "altura": 0.02,
+   "lados": 24,
+   "cor": "#0288d1"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.95,
+   "espessura": 0.12,
+   "lados": 24,
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.95,
+   "espessura": 0.12,
+   "lados": 24,
+   "pos": [
+    0,
+    0.36,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.95,
+   "espessura": 0.11,
+   "lados": 24,
+   "pos": [
+    0,
+    0.59,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.9,
+   "altura": 0.45,
+   "lados": 24,
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "cor": "#81d4fa",
+   "opacidade": 0.55,
+   "nome": "agua"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.12,
+   "lados": 12,
+   "pos": [
+    0.4,
+    0.5,
+    0.2
+   ],
+   "cor": "#ef5350",
+   "nome": "bola"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.121,
+   "espessura": 0.018,
+   "lados": 12,
+   "pos": [
+    0.4,
+    0.5,
+    0.2
+   ],
+   "cor": "#fdd835",
+   "nome": "bola"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.121,
+   "espessura": 0.018,
+   "lados": 12,
+   "pos": [
+    0.4,
+    0.5,
+    0.2
+   ],
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "cor": "#fafafa",
+   "nome": "bola"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "achatar": [
+    1.3,
+    0.8,
+    1
+   ],
+   "lados": 10,
+   "pos": [
+    -0.35,
+    0.5,
+    -0.3
+   ],
+   "cor": "#fdd835",
+   "nome": "patinho"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.045,
+   "lados": 8,
+   "pos": [
+    -0.43,
+    0.58,
+    -0.3
+   ],
+   "cor": "#fdd835",
+   "nome": "patinho"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.02,
+   "altura": 0.04,
+   "lados": 6,
+   "pos": [
+    -0.47,
+    0.58,
+    -0.3
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#fb8c00",
+   "nome": "patinho"
+  }
+ ]
+}

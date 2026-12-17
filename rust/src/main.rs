@@ -111,6 +111,13 @@ fn conferir(caminho: &str) -> ExitCode {
     );
     let (matrizes, soma) = pacote.soma_matrizes_mundo();
     println!("matrizesMundo={matrizes} somaMatrizesMundo={soma}");
+    // V7.1: sha256 do conteudo logico (ja inflado) de cada secao, para
+    // provar que codificacoes diferentes do mesmo pacote leem igual
+    let mut por_tipo: Vec<&pacote::Secao> = pacote.secoes.iter().collect();
+    por_tipo.sort_by_key(|s| s.tipo);
+    for s in por_tipo {
+        println!("conteudoSecao tipo={} sha256={}", s.tipo, sha256::hex(&sha256::sha256(&s.dados)));
+    }
     println!("cargaMs={carga_ms:.1}");
     ExitCode::SUCCESS
 }

@@ -6,25 +6,33 @@ import * as THREE from 'three';
 import { decodificarPNG, lerBlocosPNG, montarRGBA } from './png.js';
 
 const PASTA_ENGINE = new URL('../assets/texturas/rachaduras/', import.meta.url);
+const PASTA_MARCAS = new URL('../assets/texturas/marcas/', import.meta.url);
 export const RACHADURAS_DA_ENGINE = ['rachadura', 'rachadura_teia'];
+// V7.1: marcas coloridas (tools/gerar-marcas.mjs), coladas como as rachaduras: "marca": {"imagem": "queimado", ...}
+export const MARCAS_DA_ENGINE = ['queimado', 'ferrugem', 'mofo', 'mancha_agua', 'sujeira'];
+const FAMILIAS = [...RACHADURAS_DA_ENGINE, ...MARCAS_DA_ENGINE];
+const ehMarca = (nome) => MARCAS_DA_ENGINE.some((m) => nome === m || new RegExp(`^${m}_[1-4]$`).test(nome));
 const ESTAGIOS = 4;
 const imagens = new Map(); // nome → { largura, altura, rgba }
 const texturas = new Map(); // nome|cor → CanvasTexture
 let pastaProjeto = null;
 
 export function definirPastaProjeto(url) { pastaProjeto = url; }
-const urlDe = (nome) => (/\.png$/i.test(nome) ? (pastaProjeto ? new URL(nome, pastaProjeto) : null) : new URL(`${nome}.png`, PASTA_ENGINE));
+const urlDe = (nome) => (/\.png$/i.test(nome) ? (pastaProjeto ? new URL(nome, pastaProjeto) : null) : new URL(`${nome}.png`, ehMarca(nome) ? PASTA_MARCAS : PASTA_ENGINE));
 
 // uma família da engine ("rachadura") vira os 4 estágios; um arquivo do projeto é um estágio só
 export function estagiosDe(nome) {
   if (Array.isArray(nome)) return nome;
-  return RACHADURAS_DA_ENGINE.includes(nome) ? Array.from({ length: ESTAGIOS }, (_, i) => `${nome}_${i + 1}`) : [nome];
+  return FAMILIAS.includes(nome) ? Array.from({ length: ESTAGIOS }, (_, i) => `${nome}_${i + 1}`) : [nome];
 }
 
 // nomes de imagem citados num storyboard já preparado (rachaduras dos objetos + as da engine usadas por assets)
 export function imagensDoStoryboard(sb) {
   const nomes = new Set(RACHADURAS_DA_ENGINE.flatMap((n) => estagiosDe(n)));
-  for (const c of sb.cenas || []) for (const o of c.objetos || []) for (const r of [].concat(o.rachadura || [])) for (const n of estagiosDe(r.imagem ?? 'rachadura')) nomes.add(n);
+  for (const c of sb.cenas || []) for (const o of c.objetos || []) {
+    for (const r of [].concat(o.rachadura || [])) for (const n of estagiosDe(r.imagem ?? 'rachadura')) nomes.add(n);
+    for (const r of [].concat(o.marca || [])) for (const n of estagiosDe(r.imagem ?? 'sujeira')) nomes.add(n); // V7.1
+  }
   return [...nomes];
 }
 

@@ -1,0 +1,263 @@
+{
+ "id": "sondagem_spt",
+ "nome": "Tripé de sondagem SPT",
+ "categoria": "obra",
+ "descricao": "Tripé de sondagem do solo (SPT): pernas de aço, roldana, cabo, martelo de 65 kg batendo na haste e guincho",
+ "cores": {
+  "principal": "#e65100"
+ },
+ "pecas": [
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     1.4,
+     0,
+     0.8
+    ]
+   ],
+   "raio": 0.05,
+   "cor": "$principal"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     -1.4,
+     0,
+     0.8
+    ]
+   ],
+   "raio": 0.05,
+   "cor": "$principal"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     -1.6
+    ]
+   ],
+   "raio": 0.05,
+   "cor": "$principal"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.7,
+     2.5,
+     0.4
+    ],
+    [
+     -0.7,
+     2.5,
+     0.4
+    ],
+    [
+     0,
+     2.5,
+     -0.8
+    ],
+    [
+     0.7,
+     2.5,
+     0.4
+    ]
+   ],
+   "raio": 0.025,
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.05,
+    0.25
+   ],
+   "pos": [
+    1.4,
+    0,
+    0.8
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     -2.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.05,
+    0.25
+   ],
+   "pos": [
+    0,
+    0,
+    -1.6
+   ],
+   "cor": "#424242"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 0.2,
+   "pos": [
+    0,
+    4.9,
+    0
+   ],
+   "cor": "#424242"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.18,
+   "espessura": 0.04,
+   "pos": [
+    0,
+    4.72,
+    0.15
+   ],
+   "cor": "#9e9e9e",
+   "metal": 0.8
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     4.55,
+     0.15
+    ],
+    [
+     0,
+     2.02,
+     0.15
+    ]
+   ],
+   "raio": 0.008,
+   "cor": "#212121"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.18,
+     4.72,
+     0.15
+    ],
+    [
+     1.2,
+     0.65,
+     -0.9
+    ]
+   ],
+   "raio": 0.008,
+   "cor": "#212121"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.15,
+   "altura": 0.45,
+   "pos": [
+    0,
+    1.56,
+    0.15
+   ],
+   "cor": "#37474f",
+   "metal": 0.5,
+   "nome": "martelo"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.08,
+   "pos": [
+    0,
+    1.46,
+    0.15
+   ],
+   "cor": "#616161",
+   "metal": 0.6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 1.46,
+   "pos": [
+    0,
+    0,
+    0.15
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.7,
+   "nome": "haste"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.5,
+    0.5
+   ],
+   "pos": [
+    1.2,
+    0,
+    -0.9
+   ],
+   "cor": "#fbc02d",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.15,
+   "altura": 0.5,
+   "pos": [
+    1.45,
+    0.62,
+    -0.9
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.15,
+   "altura": 0.3,
+   "pos": [
+    -0.9,
+    0,
+    0.9
+   ],
+   "cor": "#1976d2",
+   "raioTopo": 0.17
+  }
+ ]
+}

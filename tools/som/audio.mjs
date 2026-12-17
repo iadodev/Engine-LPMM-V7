@@ -5,6 +5,7 @@
 //             "sons": { "auto": true, "volume": 1 } | false     cena: "sons": [{ "som": "ding", "em": 3.2, "volume": 0.6 }]
 // Padrão: ligados em storyboards novos (versao 2); os antigos (versao 1) só tocam a narração, como antes.
 
+import {sonorizar,inserir,espaco} from './espaco74.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -21,16 +22,18 @@ function hashStr(s) { let h = 7; for (const c of String(s)) h = (h * 31 + c.char
 // lista de sons {som, em, ate?, vol} a partir do storyboard expandido
 export function cuesAutomaticos(sb) {
   const c = [];
-  const add = (som, em, vol = 0.5, ate) => { if (EFEITOS[som] && Number.isFinite(em)) c.push({ som, em: Math.max(0, em), vol, ate }); };
+  const add = (som, em, vol = 0.5, ate, pos) => { if (EFEITOS[som] && Number.isFinite(em)) c.push({ som, em: Math.max(0, em), vol, ate,...pos }); };
   sb.cenas.forEach((cena, i) => {
     const ini = cena.inicio;
     const fim = cena.fim;
+    if(sb.versao>=7)sonorizar(sb,cena,add);
     if (i > 0 && TRANS.has(cena.transicao)) add('whoosh', ini - 0.12, 0.45);
     if (i > 0 && cena.transicao === 'continua') add('whoosh_curto', ini, 0.22);
     let motor = false;
     for (const o of cena.objetos || []) {
       if (o.aparece !== undefined && o.aparece >= ini - 0.01 && o.aparece < fim) {
-        if (o.entrada === 'cai_do_ceu') { add('whoosh_curto', o.aparece, 0.35); add('boing', o.aparece + 0.42, 0.35); }
+        if (o.entrada === 'icado') add('impacto', o.aparece + 0.75, 0.3);
+        else if (o.entrada === 'cai_do_ceu') { add('whoosh_curto', o.aparece, 0.35); add('boing', o.aparece + 0.42, 0.35); }
         else if (o.entrada === 'sobe_do_chao') add('whoosh_curto', o.aparece, 0.35);
         else add('aparece', o.aparece, 0.45);
       }
@@ -78,7 +81,7 @@ export function cuesAutomaticos(sb) {
         else if (a.clip === 'water') add('agua', de, 0.2, ate);
       }
       const alvoCam = cena.camera?.alvo === p.id;
-      if (alvoCam) for (const m of p.movimentos || []) { const passo = (m.clip || 'walk') === 'run' ? 0.3 : 0.52; for (let t = m.de + 0.1; t < m.ate; t += passo) add('passo', t, 0.22); }
+      if (!(sb.versao>=7) && alvoCam) for (const m of p.movimentos || []) { const passo = (m.clip || 'walk') === 'run' ? 0.3 : 0.52; for (let t = m.de + 0.1; t < m.ate; t += passo) add('passo', t, 0.22); }
     }
     for (const f of cena.fluxos || []) {
       const de = Math.max(ini, f.de ?? ini);
@@ -88,15 +91,15 @@ export function cuesAutomaticos(sb) {
     }
     const amb = { ...(sb.ambiente || {}), ...(cena.ambiente || {}) };
     // V5: som ambiente por cenário (só LOOPS, bem baixinho, sem brigar com a narração)
-    if ((sb.versao ?? 0) >= 5 && sb.vida !== false && cena.vida !== false) {
+    if ((sb.versao ?? 0) >= 5 && sb.versao<7 && sb.vida !== false && cena.vida !== false) {
       const fundoAmb = amb.fundo || '';
-      const loopAmb = { cidade: 'motor', bairro: 'motor', centro: 'motor', rua_comercial: 'motor', comunidade: 'motor', fabrica: 'motor', industrial: 'zumbido', oficina: 'zumbido', praia: 'agua', litoral: 'agua', fundo_rio: 'agua', fundo_do_mar: 'agua', floresta: 'vento', selva: 'vento', parque: 'vento', fazenda: 'vento', campo: 'vento', montanhas: 'vento', deserto: 'vento', polar: 'vento' }[fundoAmb];
+      const loopAmb = { cidade: 'motor', cidade_real: 'motor', bairro: 'motor', centro: 'motor', rua_comercial: 'motor', comunidade: 'motor', fabrica: 'motor', industrial: 'zumbido', oficina: 'zumbido', praia: 'agua', litoral: 'agua', fundo_rio: 'agua', fundo_do_mar: 'agua', floresta: 'vento', selva: 'vento', parque: 'vento', fazenda: 'vento', campo: 'vento', montanhas: 'vento', deserto: 'vento', polar: 'vento' }[fundoAmb];
       if (loopAmb && LOOPS.has(loopAmb)) add(loopAmb, ini, loopAmb === 'motor' ? 0.05 : 0.07, fim);
     }
     if (amb.clima === 'chuva' || amb.clima === 'tempestade') add('chuva', ini, 0.25, fim);
     if (amb.clima === 'vento' || amb.clima === 'neve') add('vento', ini, 0.2, fim);
     if (amb.clima === 'tempestade') add('boom', ini + 0.6, 0.3);
-    for (const s of cena.sons || []) add(s.som, s.em ?? s.de ?? ini, s.volume ?? 0.6, s.ate);
+    for (const s of cena.sons || []) add(s.som, s.em ?? s.de ?? ini, s.volume ?? 0.6, s.ate, sb.versao>=7 ? { ...espaco(cena,s,s.em??ini), ...(s.pan!==undefined?{pan:s.pan}:{}) } : undefined);
   });
   for (const s of Array.isArray(sb.sons) ? sb.sons : []) add(s.som, s.em ?? s.de ?? 0, s.volume ?? 0.6, s.ate);
   if (sb.creditos?.cartaoFinal) { const t0 = Math.max(0, sb.duracao - (sb.creditos.duracaoCartao ?? 2.6)); add('pop', t0, 0.35); add('clique', t0 + 1.05, 0.5); add('notificacao', t0 + 1.12, 0.35); }
@@ -120,7 +123,7 @@ function colocar(L, R, buf, em, vol, ate) {
 }
 
 export async function prepararAudio({ pasta, sb, palavras = [], de = 0, saidaDir }) {
-  const narr = sb.audio ? path.join(pasta, sb.audio) : (fs.existsSync(path.join(pasta, 'narracao.wav')) ? path.join(pasta, 'narracao.wav') : null);
+  const narr = sb.versao>=7 && sb.audio===false ? null : sb.audio ? path.join(pasta, sb.audio) : (fs.existsSync(path.join(pasta, 'narracao.wav')) ? path.join(pasta, 'narracao.wav') : null);
   const temNarr = narr && fs.existsSync(narr);
   const novoSb = (sb.versao ?? 2) >= 2;
   let cfgM = sb.musica === undefined ? (novoSb ? { estilo: 'alegre' } : null) : sb.musica;
@@ -133,6 +136,7 @@ export async function prepararAudio({ pasta, sb, palavras = [], de = 0, saidaDir
   const L = novo(dur + 0.5);
   const R = novo(dur + 0.5);
   const partes = [];
+  const v74=sb.versao>=7;
   if (cfgM) {
     const capitulos = sb.cenas.filter((c, i) => i > 0 && (c.capitulo || c.transicao === 'flash')).map((c) => c.inicio);
     const m = gerarMusica(dur, { estilo: cfgM.estilo, semente: cfgM.semente ?? hashStr(sb.titulo || 'video'), capitulos, bpm: cfgM.bpm });
@@ -157,6 +161,7 @@ export async function prepararAudio({ pasta, sb, palavras = [], de = 0, saidaDir
   let nSons = 0;
   if (cfgS) {
     const lista = [...(cfgS.auto !== false ? cuesAutomaticos(sb) : []), ...(Array.isArray(sb.sons) && cfgS.auto === false ? sb.sons.map((s) => ({ som: s.som, em: s.em ?? s.de, vol: s.volume ?? 0.6, ate: s.ate })) : [])];
+    if(v74)fs.writeFileSync(path.join(saidaDir,'sons.json'),JSON.stringify(lista,null,1));
     const cache = {};
     const vezes = {};
     const k = cfgS.volume ?? 1;
@@ -168,10 +173,26 @@ export async function prepararAudio({ pasta, sb, palavras = [], de = 0, saidaDir
       const chave = `${c.som}:${v}`;
       cache[chave] ||= EFEITOS[c.som](v);
       const duck = temNarr && falando(c.em) ? 0.55 : 1;
-      colocar(L, R, cache[chave], c.em, c.vol * k * (temNarr ? 0.8 : 1) * duck, LOOPS.has(c.som) ? (c.ate ?? c.em + cache[chave].length / SR) : undefined);
+      if(v74){
+        const b=cache[chave],inicio=Math.round(c.em*SR);
+        const fim=LOOPS.has(c.som)&&c.ate!==undefined?Math.round(c.ate*SR):inicio+b.length;
+        inserir(L,R,b,inicio,fim,c.vol*k*(temNarr ? .74 : 1)*duck,c);
+      }else colocar(L, R, cache[chave], c.em, c.vol * k * (temNarr ? 0.8 : 1) * duck, LOOPS.has(c.som) ? (c.ate ?? c.em + cache[chave].length / SR) : undefined);
       nSons++;
     }
     partes.push(`${nSons} efeitos`);
+  }
+  if(v74){
+    // A curva é contínua nas emendas e só afeta a trilha, nunca a voz.
+    for(const c of sb.cenas) {
+      const pausa=c.pausaSom ?? (c.batida==='erro' ? .34 : 0);
+      if(!(pausa>0))continue;
+      const a=c.inicio, b=Math.min(c.fim,a+pausa);
+      for(let i=Math.max(0,Math.floor((a-.045)*SR));i<Math.min(L.length,(b+.075)*SR);i++){
+        const t=i/SR,g=Math.min(1,Math.max(0,(a-t)/.045,(t-b)/.075));
+        L[i]*=g;R[i]*=g;
+      }
+    }
   }
   const dir = path.join(saidaDir, 'cache');
   fs.mkdirSync(dir, { recursive: true });
@@ -182,7 +203,20 @@ export async function prepararAudio({ pasta, sb, palavras = [], de = 0, saidaDir
   const filtro = temNarr
     ? '[0:a]aformat=channel_layouts=stereo,aresample=44100[v];[v][1:a]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11'
     : 'loudnorm=I=-14:TP=-1.5:LRA=11';
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...entradas, '-filter_complex', filtro, '-ar', '44100', '-ac', '2', saida], { encoding: 'utf8' });
+  let mix = filtro;
+  if (v74) {
+    // Reserva para picos da compressão AAC. Analisa a mistura real, incluindo as pausas.
+    mix = filtro.replace('TP=-1.5','TP=-2.2');
+    const analise = spawnSync('ffmpeg', ['-hide_banner','-nostats', ...entradas, '-filter_complex', mix+':print_format=json','-f','null','-'], {encoding:'utf8'});
+    const dados = analise.stderr?.match(/\{\s*"input_i"[^}]+\}/)?.[0];
+    if (dados) {
+      const m=JSON.parse(dados);
+      if ([m.input_i,m.input_tp,m.input_lra,m.input_thresh,m.target_offset].every(x=>Number.isFinite(+x))) {
+        mix += ':measured_I='+m.input_i+':measured_TP='+m.input_tp+':measured_LRA='+m.input_lra+':measured_thresh='+m.input_thresh+':offset='+m.target_offset+':linear=true';
+      }
+    }
+  }
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...entradas, '-filter_complex', mix, '-ar', '44100', '-ac', '2', saida], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`mixagem do áudio falhou: ${(r.stderr || '').split('\n').slice(-3).join(' ')}`);
   return { arquivo: saida, resumo: [temNarr ? 'narração' : null, ...partes, '-14 LUFS'].filter(Boolean).join(' + '), inicio: de };
 }

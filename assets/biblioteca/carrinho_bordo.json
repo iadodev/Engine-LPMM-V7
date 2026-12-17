@@ -1,0 +1,194 @@
+{
+ "id": "carrinho_bordo",
+ "nome": "Carrinho de serviço de bordo",
+ "categoria": "transporte",
+ "descricao": "Carrinho de comissário (0,3 × 1,0 × 0,8 m) de alumínio com gavetas, alças, rodinhas e bandeja com copos, garrafas e latas em cima",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.98,
+    0.8
+   ],
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "cor": "$principal",
+   "metal": 0.6,
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.004,
+    0.9,
+    0.72
+   ],
+   "pos": [
+    0.151,
+    0.07,
+    0
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.004,
+    0.01,
+    0.7
+   ],
+   "pos": [
+    0.155,
+    0.295,
+    0
+   ],
+   "cor": "#78909c",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.2,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.24,
+    0.05,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.475,
+    0.405
+   ],
+   "cor": "#ff6d00"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.06,
+   "pos": [
+    -0.1,
+    0,
+    0.33
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.06,
+   "pos": [
+    -0.1,
+    0,
+    -0.33
+   ],
+   "cor": "#212121",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.09,
+   "pos": [
+    -0.08,
+    1.01,
+    0.25
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.035,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0,
+     -0.12
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.19,
+   "pos": [
+    0.08,
+    1.01,
+    0.2
+   ],
+   "cor": "#43a047",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     -0.2
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.11,
+   "pos": [
+    0.08,
+    1.01,
+    -0.25
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.12,
+     0.95,
+     0.42
+    ],
+    [
+     -0.12,
+     1.02,
+     0.46
+    ],
+    [
+     0.12,
+     1.02,
+     0.46
+    ],
+    [
+     0.12,
+     0.95,
+     0.42
+    ]
+   ],
+   "raio": 0.012,
+   "cor": "#90a4ae",
+   "metal": 0.8
+  }
+ ]
+}

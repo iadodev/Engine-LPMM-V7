@@ -4,6 +4,8 @@
 // No storyboard V7, a forma curta { "reacao": "choque", "em": "+1" } junta o clip com rosto,
 // partículas e tremor (engine/reacoes.js). O clip sozinho também funciona: { "clip": "levar_choque" }.
 
+import { DIMS } from '../characters/skeleton.js';
+
 export function registrarClipsV7(CLIPS, U) {
   const { R, smooth, clamp01, scalePose, HIP_HEIGHT } = U;
   const TAU = Math.PI * 2;
@@ -262,7 +264,207 @@ export function registrarClipsV7(CLIPS, U) {
       };
     },
   });
+
+  // ---- V7.1: mais situações do dia a dia (animações do mascote): lavar louça, trocar lâmpada, apertar cano,
+  // assoprar velas, abrir presente, cochilar no sofá, procurar as chaves, passar roupa, pendurar roupa e
+  // esfregar as mãos de frio. Mesmo grupo "situacoes". Os clips em loop usam só a fase (fecham o ciclo
+  // sem salto) e nenhum mexe o quadril para os lados: os pés ficam cravados.
+  // Joelho que mantém o pé embaixo do quadril: para a coxa a graus à frente, a canela dobra o bastante
+  // para o tornozelo não sair do lugar em z (o chão é ajustado sozinho em y).
+  const joelho = (a) => { const r = (a * Math.PI) / 180; return a + (Math.asin(Math.min(1, (DIMS.thigh / DIMS.shin) * Math.sin(r))) * 180) / Math.PI; };
+  // pernas paradas e levemente dobradas (a = graus da coxa)
+  const dobrado = (a, abre = 5) => ({ legL: R(-a, 0, abre), legR: R(-a, 0, -abre), shinL: R(joelho(a)), shinR: R(joelho(a)) });
+  // quadros-chave: lista [[fase, pose], ...] em ordem; junta ausente num quadro vale repouso; transição suave
+  const quadros = (ph, lista) => {
+    let i = 1; while (i < lista.length - 1 && ph > lista[i][0]) i++;
+    const [p0, a] = lista[i - 1]; const [p1, b] = lista[i];
+    const k = smooth(clamp01((ph - p0) / (p1 - p0 || 1)));
+    const out = {};
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) { const va = a[key] || [0, 0, 0]; const vb = b[key] || [0, 0, 0]; out[key] = va.map((x, j) => x + (vb[j] - x) * k); }
+    return out;
+  };
+  const mistura = (a, b, k) => a.map((x, j) => x + (b[j] - x) * k);
+  // janela suave: 0 fora de [a, d], sobe de a até b, fica em 1 até c e desce até d
+  const janela = (ph, a, b, c, d) => smooth(clamp01((ph - a) / (b - a))) * (1 - smooth(clamp01((ph - c) / (d - c))));
+
+  sit('lavar_louca', {
+    description: 'Lavar louça na pia: a mão direita segura o prato e a esquerda esfrega em círculos, cabeça baixa olhando a pia. Repete (segure "prato"; combina com "pia").',
+    loop: true, duration: 1.1, affects: ['torso', 'head', 'arms', 'face'],
+    pose(ph) {
+      const s = Math.sin(ph * TAU); const c = Math.cos(ph * TAU);
+      return {
+        armR: R(-36, 0, 12), forearmR: R(-62, 12 * s, 0), handR: R(8 * c, 0, 0),
+        armL: R(-40 + 10 * s, -35, -25 + 8 * c), forearmL: R(-60 + 14 * c, 0, 0), handL: R(12 * s, 0, 0),
+        spine: R(14, 0, 0), chest: R(4, 4 * s, 0), head: R(20, 0, 0),
+        face: { smile: 0.15, eyeOpen: 0.85, look: [0, -0.6], mouthOpen: 0.05 },
+      };
+    },
+  });
+  sit('trocar_lampada', {
+    description: 'Trocar lâmpada no teto: os dois braços para cima, a mão direita gira a lâmpada (vai girando e volta para pegar de novo), a esquerda firma, cabeça olhando para cima. Repete (combina com "lampada" e "escada_dobravel").',
+    loop: true, duration: 1, affects: ['torso', 'head', 'arms', 'face'],
+    pose(ph) {
+      // gira devagar segurando (0..0.6) e volta rápido para pegar de novo (0.6..1)
+      const g = ph < 0.6 ? smooth(ph / 0.6) : 1 - smooth((ph - 0.6) / 0.4);
+      return {
+        armR: R(-150, 0, 8 - 6 * g), forearmR: R(-16, -35 + 70 * g, 0), handR: R(0, -40 + 80 * g, 10 * g),
+        armL: R(-138, 0, -10), forearmL: R(-34), handL: R(-10, 0, 0),
+        spine: R(-3, 0, 0), chest: R(-3, 0, 0), head: R(-36, 0, 0),
+        face: { look: [0, 0.9], browRaise: 0.5, eyeOpen: 1.05, mouthOpen: 0.1, smile: 0.1, browTilt: -0.2 },
+      };
+    },
+  });
+  sit('apertar_cano', {
+    description: 'Apertar um cano com a chave inglesa: as duas mãos no cabo, recua um pouco, puxa com força para baixo com o corpo junto e volta para pegar de novo. Repete (segure "chave_inglesa"; combina com canos e "pia").',
+    loop: true, duration: 1.2, affects: TUDO,
+    pose(ph) {
+      // antecipação (sobe um pouco), força para baixo, segura, volta
+      const f = ph < 0.12 ? -0.15 * smooth(ph / 0.12) : ph < 0.55 ? -0.15 + 1.15 * smooth((ph - 0.12) / 0.43) : ph < 0.68 ? 1 : 1 - smooth((ph - 0.68) / 0.32);
+      return {
+        armR: R(-58 + 26 * f, 10, 10), forearmR: R(-78 + 38 * f), handR: R(0, 0, -10 * f),
+        armL: R(-52 + 24 * f, -25, -28), forearmL: R(-72 + 32 * f),
+        spine: R(18 + 10 * f, 0, 0), chest: R(5 + 4 * f, 0, 0), head: R(12 + 4 * f, 0, 0),
+        ...dobrado(16 + 8 * f),
+        face: { browTilt: -0.6, smile: -0.4, mouthOpen: 0.15 + 0.35 * Math.max(0, f), eyeOpen: 0.95 - 0.4 * Math.max(0, f), sweat: 0.5 },
+      };
+    },
+  });
+  sit('assoprar_velas', {
+    description: 'Assoprar as velas do bolo: chega perto, enche o peito, assopra forte inclinado para a frente e volta sorrindo com as mãos juntas. Uma vez só (combina com "bolo" numa mesa).',
+    loop: false, duration: 2.4, affects: ['torso', 'head', 'arms', 'face'],
+    pose(ph) {
+      const chega = janela(ph, 0, 0.15, 0.3, 0.4) * 0.5; // aproxima e recua para puxar o ar
+      const enche = janela(ph, 0.15, 0.35, 0.42, 0.5); // puxa o ar: peito sobe, ombros sobem
+      const sopra = janela(ph, 0.42, 0.52, 0.72, 0.86); // assopra inclinado
+      const feliz = smooth(clamp01((ph - 0.74) / 0.18)); // assenta sorrindo
+      const inclina = chega + sopra;
+      const mao = (lado) => {
+        const z = lado === 'L' ? -1 : 1;
+        return mistura([-30 - 10 * enche, 0, z * (6 - 10 * enche)], [-40, z * 22, z * 25], feliz); // no fim: mãos juntas no peito
+      };
+      return {
+        spine: R(-8 * enche + 26 * inclina, 0, 0), chest: R(-8 * enche + 6 * inclina, 0, 0), head: R(-6 * enche - 4 * inclina - 4 * feliz, 0, 0),
+        armL: R(...mao('L')), armR: R(...mao('R')), forearmL: R(-22 - 58 * feliz), forearmR: R(-22 - 58 * feliz),
+        face: {
+          mouthOpen: 0.3 * enche + 0.45 * sopra + 0.35 * feliz, mouthWide: 1 - 0.7 * sopra - 0.2 * enche,
+          eyeOpen: 1 + 0.2 * enche - 0.45 * sopra, smile: 0.2 - 0.3 * sopra + 0.7 * feliz, browRaise: 0.4 * enche + 0.4 * feliz,
+        },
+      };
+    },
+  });
+  sit('abrir_presente', {
+    description: 'Abrir um presente: pega a caixa no peito, chacoalha perto da orelha, curioso, puxa a tampa/fita com a outra mão e levanta a caixa comemorando. Uma vez só (segure "pacote" ou "caixa").',
+    loop: false, duration: 2.8, affects: ['torso', 'head', 'arms', 'face'],
+    pose(ph) {
+      const pega = smooth(clamp01(ph / 0.15));
+      const orelha = janela(ph, 0.18, 0.28, 0.42, 0.5);
+      const chacoalha = orelha * Math.sin(ph * TAU * 16) * 6;
+      const abre = janela(ph, 0.5, 0.58, 0.64, 0.72);
+      const feliz = smooth(clamp01((ph - 0.68) / 0.14));
+      let armR = mistura([0, 0, -4], [-45, 15, 20], pega); let forearmR = mistura([-6, 0, 0], [-85, 0, 0], pega);
+      armR = mistura(armR, [-92 + chacoalha, 0, -12], orelha); forearmR = mistura(forearmR, [-118 + chacoalha, 0, 0], orelha);
+      armR = mistura(armR, [-150, 0, -16], feliz); forearmR = mistura(forearmR, [-22, 0, 0], feliz);
+      let armL = mistura([0, 0, 4], [-45, -15, -20], pega); let forearmL = mistura([-6, 0, 0], [-85, 0, 0], pega);
+      armL = mistura(armL, [-62, 0, -18], orelha); forearmL = mistura(forearmL, [-100, 0, 0], orelha);
+      armL = mistura(armL, [-112, 0, 22], abre); forearmL = mistura(forearmL, [-30, 0, 0], abre);
+      armL = mistura(armL, [-138, 0, 34], feliz); forearmL = mistura(forearmL, [-18, 0, 0], feliz);
+      return {
+        armR: R(...armR), forearmR: R(...forearmR), armL: R(...armL), forearmL: R(...forearmL),
+        spine: R(6 * pega * (1 - feliz) - 6 * feliz, 0, 4 * orelha), chest: R(0, -8 * orelha, 0), head: R(8 * pega * (1 - orelha) * (1 - feliz) - 8 * feliz, -10 * orelha, 14 * orelha),
+        face: {
+          smile: 0.35 + 0.65 * feliz, eyeOpen: 1 + 0.15 * orelha + 0.3 * abre, browRaise: 0.5 * orelha + 0.6 * abre + 0.5 * feliz,
+          mouthOpen: 0.1 + 0.45 * abre + 0.5 * feliz, look: [-0.6 * orelha, 0.2 * feliz],
+        },
+      };
+    },
+  });
+  sit('cochilar_sofa', {
+    description: 'Cochilar sentado (sofá, cadeira, ônibus): a cabeça vai caindo devagar com os olhos fechando, dá um tranco para cima, acorda assustado e começa de novo. Repete (combina com "sofa"; ajuste seatHeight).',
+    loop: true, duration: 4, affects: TUDO, grounded: false,
+    params: { seatHeight: { default: 0.34, description: 'Altura do assento (m)' } },
+    pose(ph, t, p) {
+      // d: 0 acordado → 1 cabeça caída; o tranco passa do ponto (-0.25) e volta
+      const d = ph < 0.7 ? smooth(ph / 0.7) : ph < 0.76 ? 1 - 1.25 * smooth((ph - 0.7) / 0.06) : -0.25 + 0.25 * smooth((ph - 0.76) / 0.24);
+      const susto = Math.max(0, -d) * 4; // 0..1 no tranco
+      return {
+        legL: R(-90, 0, 6), legR: R(-90, 0, -6), shinL: R(82), shinR: R(82),
+        hipsPos: R(0, p.seatHeight + 0.045 - HIP_HEIGHT, 0),
+        spine: R(-10 + 6 * d, 0, 0), chest: R(-4 + 8 * d, 0, 0), head: R(4 + 42 * d, 0, 10 * Math.max(0, d)),
+        armL: R(-24 - 8 * susto, 0, -6), armR: R(-24 - 8 * susto, 0, 6), forearmL: R(-66 - 14 * susto), forearmR: R(-66 - 14 * susto),
+        face: {
+          eyeOpen: d >= 0 ? Math.max(0.05, 0.45 - 0.45 * d) : 0.45 + 3 * -d, mouthOpen: 0.3 * Math.max(0, d) + 0.3 * susto,
+          browRaise: 1.2 * susto - 0.2 * Math.max(0, d), smile: 0.1 - 0.3 * susto,
+        },
+      };
+    },
+  });
+  sit('procurar_chaves', {
+    description: 'Procurar as chaves nos bolsos: bate nos bolsos da frente, no do peito, nos de trás e abre os braços "cadê?", olhando em volta, preocupado. Repete (no fim, troque por um clip segurando "chave").',
+    loop: true, duration: 2.6, affects: ['torso', 'head', 'arms', 'face'],
+    pose(ph) {
+      const repouso = { armL: R(0, 0, 4), armR: R(0, 0, -4), forearmL: R(-6), forearmR: R(-6), spine: R(2, 0, 0), head: R(4, 0, 0) };
+      // mãos: bolsos da frente (na frente da coxa), bolso do peito (mão direita no peito) e bolsos de trás
+      const frente = { armL: R(-8, 0, -4), armR: R(-8, 0, 4), forearmL: R(-30), forearmR: R(-30), spine: R(10, 0, 0), head: R(26, 0, 0) };
+      const peito = { armL: R(30, 0, -8), armR: R(-25, 45, 25), forearmL: R(-25), forearmR: R(-110), spine: R(4, -10, 0), head: R(22, -10, 0) };
+      const tras = { armL: R(30, 0, -8), armR: R(30, 0, 8), forearmL: R(-25), forearmR: R(-25), spine: R(4, 10, 0), head: R(14, 18, 0) };
+      const cade = { armL: R(-22, 0, 30), armR: R(-22, 0, -30), forearmL: R(-72), forearmR: R(-72), spine: R(-2, 0, 0), head: R(-4, 0, 0) };
+      const corpo = quadros(ph, [[0, repouso], [0.08, frente], [0.26, frente], [0.34, peito], [0.48, peito], [0.56, tras], [0.7, tras], [0.78, cade], [0.92, cade], [1, repouso]]);
+      // tapinhas nos bolsos (antebraços) e cabeça olhando em volta no "cadê?"
+      const bate = (janela(ph, 0.06, 0.1, 0.24, 0.28) + janela(ph, 0.32, 0.36, 0.46, 0.5) + janela(ph, 0.54, 0.58, 0.68, 0.72)) * Math.sin(ph * TAU * 12) * 10;
+      const olha = janela(ph, 0.76, 0.8, 0.9, 0.96) * Math.sin(((ph - 0.76) / 0.2) * TAU) * 28;
+      corpo.forearmL = R(corpo.forearmL[0] + bate, 0, 0); corpo.forearmR = R(corpo.forearmR[0] - bate, 0, 0);
+      corpo.head = R(corpo.head[0], corpo.head[1] + olha, corpo.head[2]);
+      const cadeK = janela(ph, 0.72, 0.78, 0.92, 1);
+      return { ...corpo, face: { smile: -0.4, browTilt: -0.7, browRaise: 0.3 + 0.5 * cadeK, mouthOpen: 0.08 + 0.3 * cadeK, eyeOpen: 1.05, look: [olha / 40, -0.5 * (1 - cadeK)] } };
+    },
+  });
+  sit('passar_roupa', {
+    description: 'Passar roupa: a mão direita empurra o ferro para a frente e volta, a esquerda alisa o pano na tábua, corpo acompanhando, cabeça baixa. Repete (combina com "ferro_passar").',
+    loop: true, duration: 1.2, affects: ['torso', 'head', 'arms', 'face'],
+    pose(ph) {
+      const s = Math.sin(ph * TAU); const c = Math.cos(ph * TAU);
+      return {
+        armR: R(-40 - 16 * s, 0, 8), forearmR: R(-48 + 22 * s), handR: R(10 - 10 * s, 0, 0),
+        armL: R(-38, 0, -8 + 4 * c), forearmL: R(-46), handL: R(18, 0, 0),
+        spine: R(12 + 6 * s, 0, 0), chest: R(2, -4 * s, 0), head: R(22, 0, 0),
+        face: { smile: 0.15, eyeOpen: 0.85, look: [0, -0.6] },
+      };
+    },
+  });
+  sit('pendurar_roupa', {
+    description: 'Pendurar roupa no varal: abaixa até o cesto, pega a peça, levanta, estica os braços até o varal, prende e abaixa de novo. Repete (combina com "varal" e "cesto_roupa").',
+    loop: true, duration: 3, affects: TUDO,
+    pose(ph) {
+      const baixo = { ...dobrado(32), spine: R(52, 0, 0), chest: R(8, 0, 0), head: R(14, 0, 0), armL: R(-62, 0, -10), armR: R(-62, 0, 10), forearmL: R(-12), forearmR: R(-12) };
+      const peito = { ...dobrado(4), spine: R(4, 0, 0), head: R(-6, 0, 0), armL: R(-46, 0, -12), armR: R(-46, 0, 12), forearmL: R(-80), forearmR: R(-80) };
+      const antes = { ...dobrado(8), spine: R(6, 0, 0), head: R(-12, 0, 0), armL: R(-60, 0, -12), armR: R(-60, 0, 12), forearmL: R(-90), forearmR: R(-90) };
+      const varal = { ...dobrado(0), spine: R(-3, 0, 0), chest: R(-3, 0, 0), head: R(-26, 0, 0), armL: R(-148, 0, -10), armR: R(-148, 0, 10), forearmL: R(-16), forearmR: R(-16) };
+      const corpo = quadros(ph, [[0, baixo], [0.12, baixo], [0.34, peito], [0.42, antes], [0.54, varal], [0.72, varal], [0.86, peito], [1, baixo]]);
+      const prende = janela(ph, 0.56, 0.6, 0.68, 0.72) * Math.sin(ph * TAU * 10) * 10;
+      corpo.forearmL = R(corpo.forearmL[0] + prende, 0, 0); corpo.forearmR = R(corpo.forearmR[0] - prende, 0, 0);
+      const alto = janela(ph, 0.42, 0.54, 0.72, 0.86);
+      return { ...corpo, face: { smile: 0.3, eyeOpen: 1, look: [0, 0.8 * alto - 0.5 * (1 - alto)] } };
+    },
+  });
+  sit('esfregar_maos_frio', {
+    description: 'Esfregar as mãos de frio: mãos juntas na frente do peito esfregando rápido, encolhido, e de vez em quando leva as mãos à boca e assopra. Repete (diferente de "tremer_frio", que abraça o corpo).',
+    loop: true, duration: 1.8, affects: TUDO,
+    pose(ph) {
+      const sopra = janela(ph, 0.6, 0.7, 0.88, 0.98);
+      const esfrega = Math.sin(ph * TAU * 5) * (1 - sopra) * 12;
+      const pula = Math.abs(Math.sin(ph * TAU * 5)) * (1 - sopra);
+      return {
+        armL: R(-34 - 31 * sopra, -30 - 10 * sopra, -25), armR: R(-34 - 31 * sopra, 30 + 10 * sopra, 25),
+        forearmL: R(-95 - 25 * sopra + esfrega), forearmR: R(-95 - 25 * sopra - esfrega), handL: R(0, 0, -8), handR: R(0, 0, 8),
+        spine: R(8, 0, 0), chest: R(6, 0, 0), head: R(8 + 10 * sopra, 0, 0),
+        ...dobrado(6 + 4 * pula, 4),
+        face: { browTilt: -0.6, smile: -0.2, eyeOpen: 0.7 - 0.3 * sopra, mouthOpen: 0.08 + 0.32 * sopra, mouthWide: 1 - 0.6 * sopra },
+      };
+    },
+  });
 }
 
 export const REACOES_CLIPS = ['levar_choque', 'afundar', 'cair_de_costas', 'ser_lancado', 'soterrado', 'escorregar', 'tonto'];
 export const SITUACOES_CLIPS = ['desentupir', 'tampar_nariz', 'espiar_dentro', 'carregar_balde', 'segurar_vazamento', 'tropecar', 'pular_susto', 'escovar_dentes', 'tacada_sinuca', 'jogar_fliperama'];
+// V7.1: mais 10 situações do dia a dia (mesmo grupo "situacoes")
+export const SITUACOES_V71_CLIPS = ['lavar_louca', 'trocar_lampada', 'apertar_cano', 'assoprar_velas', 'abrir_presente', 'cochilar_sofa', 'procurar_chaves', 'passar_roupa', 'pendurar_roupa', 'esfregar_maos_frio'];

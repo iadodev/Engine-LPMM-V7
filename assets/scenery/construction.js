@@ -6,7 +6,10 @@
 //   guindaste        guindaste de obra (torre); setProgress gira a lança
 
 import * as THREE from 'three';
-import { register, PAL, bx, cyl, tris, mesh, rbox } from './kit.js';
+import { register, PAL, bx, cyl, tris, mesh, rbox, versaoDoCenario } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const stage = (p, a, b) => clamp01((p - a) / (b - a));
@@ -224,9 +227,11 @@ register('guindaste', {
     bx(top, '#6d7783', 1.6, 1.2, 1.2, -5.5, 0.4, 0, 0.04);
     bx(top, c, 0.2, 2.6, 0.2, 0, 1.5, 0, 0.02);
     const hookX = p.jib - 2.5;
-    bx(top, '#2b2f34', 0.05, 7, 0.05, hookX, -6.3, 0, 0.01);
+    bx(top, '#2b2f34', 0.05, versaoDoCenario() >= 7 ? 7.35 : 7, 0.05, hookX, -6.3, 0, 0.01); // V7.2: o cabo sobe até a lança (o gancho ficava solto 30 cm abaixo)
     bx(top, '#d9473a', 0.4, 0.5, 0.3, hookX, -6.8, 0, 0.04);
     top.rotation.y = p.angle;
     g.userData.setProgress = (t) => { top.rotation.y = p.angle + t * Math.PI * 2; };
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

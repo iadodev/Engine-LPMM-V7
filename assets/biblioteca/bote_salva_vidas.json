@@ -1,0 +1,243 @@
+{
+ "id": "bote_salva_vidas",
+ "nome": "Bote salva-vidas inflável",
+ "categoria": "transporte",
+ "descricao": "Bote redondo de avião (4,6 m): duas câmaras infladas, piso, corda de apoio, arco com luz e remo",
+ "cores": {
+  "principal": "#ff6d00",
+  "segunda": "#fdd835"
+ },
+ "pecas": [
+  {
+   "forma": "toro",
+   "raio": 2,
+   "espessura": 0.3,
+   "pos": [
+    0,
+    0.14,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 40
+  },
+  {
+   "forma": "toro",
+   "raio": 2,
+   "espessura": 0.27,
+   "pos": [
+    0,
+    0.58,
+    0
+   ],
+   "cor": "$segunda",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 40
+  },
+  {
+   "forma": "cilindro",
+   "raio": 1.95,
+   "altura": 0.08,
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "cor": "#37474f",
+   "lados": 32
+  },
+  {
+   "forma": "toro",
+   "raio": 2.31,
+   "espessura": 0.02,
+   "pos": [
+    0,
+    0.36,
+    0
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 40
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "pos": [
+    2.3,
+    0.25,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "pos": [
+    1.15,
+    0.25,
+    1.9919
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    0,
+    -60,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "pos": [
+    -1.15,
+    0.25,
+    1.9919
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    180,
+    -60,
+    180
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "pos": [
+    -2.3,
+    0.25,
+    0
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    180,
+    0,
+    180
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "pos": [
+    -1.15,
+    0.25,
+    -1.9919
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    -180,
+    60,
+    -180
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "pos": [
+    1.15,
+    0.25,
+    -1.9919
+   ],
+   "cor": "#fafafa",
+   "giro": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 1.95,
+   "espessura": 0.08,
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "cor": "$principal",
+   "arco": 180,
+   "lados": 30
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    0,
+    2.68,
+    0
+   ],
+   "cor": "#ffffff",
+   "brilho": 2
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 1.5692,
+   "pos": [
+    1.2,
+    0.85,
+    1.6
+   ],
+   "cor": "#8d6e63",
+   "giro": [
+    45.358,
+    -26.4101,
+    -58.6289
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    0.03,
+    0.36
+   ],
+   "pos": [
+    2.5,
+    0.985,
+    2.7
+   ],
+   "cor": "#8d6e63",
+   "giro": [
+    0,
+    40,
+    0
+   ]
+  }
+ ]
+}

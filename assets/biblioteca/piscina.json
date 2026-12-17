@@ -1,0 +1,358 @@
+{
+ "id": "piscina",
+ "nome": "Piscina",
+ "categoria": "casas",
+ "descricao": "Piscina de 9 × 4,5 m com deck de pedra, borda, pastilha azul, raias, luzes, escada de inox e cascata",
+ "cores": {
+  "principal": "#2fb3e6"
+ },
+ "variantes": {
+  "verde": {
+   "principal": "#26c6b0"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    11,
+    0.3,
+    1
+   ],
+   "pos": [
+    0,
+    0,
+    2.75
+   ],
+   "cor": "#e9e3d8",
+   "nome": "deck",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     -5.5
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.3,
+    4.5
+   ],
+   "pos": [
+    -5,
+    0,
+    0
+   ],
+   "cor": "#e9e3d8",
+   "nome": "deck",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9.4,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    0,
+    0.3,
+    2.2
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     -4.4
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.05,
+    4.6
+   ],
+   "pos": [
+    -4.6,
+    0.3,
+    0
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     9.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9,
+    0.012,
+    4.5
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#7fd4f5"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7,
+    0.006,
+    0.14
+   ],
+   "pos": [
+    0,
+    0.012,
+    -1.2
+   ],
+   "cor": "#0d47a1",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0,
+     1.2
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9,
+    0.05,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.25,
+    2.24
+   ],
+   "cor": "#1565c0",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     -4.48
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.05,
+    4.5
+   ],
+   "pos": [
+    -4.49,
+    0.25,
+    0
+   ],
+   "cor": "#1565c0",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     8.98,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    0.16,
+    0.5
+   ],
+   "pos": [
+    -3.4,
+    0.012,
+    -1.98
+   ],
+   "cor": "#bfeefe"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    0.08,
+    0.5
+   ],
+   "pos": [
+    -3.4,
+    0.012,
+    -1.48
+   ],
+   "cor": "#bfeefe"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9,
+    0.24,
+    4.5
+   ],
+   "pos": [
+    0,
+    0.012,
+    0
+   ],
+   "cor": "$principal",
+   "opacidade": 0.72,
+   "brilho": 0.6,
+   "nome": "agua"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1,
+   "pos": [
+    -3,
+    0.14,
+    2.2
+   ],
+   "cor": "#e0f7ff",
+   "brilho": 2,
+   "repetir": {
+    "n": 3,
+    "passo": [
+     3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     3.5,
+     0.3,
+     -2.75
+    ],
+    [
+     3.5,
+     1.05,
+     -2.75
+    ],
+    [
+     3.5,
+     1.05,
+     -2.35
+    ],
+    [
+     3.5,
+     0.55,
+     -2.12
+    ],
+    [
+     3.5,
+     0.05,
+     -2.12
+    ]
+   ],
+   "raio": 0.025,
+   "cor": "#c7cfd4",
+   "metal": 1,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.55,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.03,
+    0.12
+   ],
+   "pos": [
+    3.775,
+    0.06,
+    -2.1
+   ],
+   "cor": "#c7cfd4",
+   "metal": 1,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.12,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3,
+    0.8,
+    0.35
+   ],
+   "pos": [
+    0,
+    0.3,
+    -3.05
+   ],
+   "cor": "#8d8478",
+   "nome": "cascata"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.04,
+    0.3
+   ],
+   "pos": [
+    0,
+    0.85,
+    -2.8
+   ],
+   "cor": "#c7cfd4",
+   "metal": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.1,
+    0.06,
+    0.4
+   ],
+   "pos": [
+    0,
+    1.1,
+    -3.05
+   ],
+   "cor": "#e9e3d8"
+  }
+ ]
+}

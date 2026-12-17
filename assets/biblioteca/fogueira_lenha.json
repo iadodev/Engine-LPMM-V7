@@ -1,0 +1,294 @@
+{
+ "id": "fogueira_lenha",
+ "nome": "Fogueira de lenha seca",
+ "categoria": "natureza",
+ "descricao": "Círculo de pedras com lenha seca armada em cone (1,4 m); ponha \"chama_fogueira\" por cima",
+ "cores": {
+  "principal": "#8d6748"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    0.62,
+    0.07,
+    0
+   ],
+   "cor": "#75726d",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0.4751,
+    0.07,
+    0.3984
+   ],
+   "cor": "#8d8a85",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.19,
+   "pos": [
+    0.1081,
+    0.07,
+    0.6105
+   ],
+   "cor": "#75726d",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    -0.3094,
+    0.07,
+    0.5373
+   ],
+   "cor": "#8d8a85",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    -0.5823,
+    0.07,
+    0.2129
+   ],
+   "cor": "#75726d",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.19,
+   "pos": [
+    -0.583,
+    0.07,
+    -0.211
+   ],
+   "cor": "#8d8a85",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    -0.3111,
+    0.07,
+    -0.5363
+   ],
+   "cor": "#75726d",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0.1061,
+    0.07,
+    -0.6108
+   ],
+   "cor": "#8d8a85",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.19,
+   "pos": [
+    0.4738,
+    0.07,
+    -0.3999
+   ],
+   "cor": "#75726d",
+   "achatar": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    0.48,
+    0.05,
+    0
+   ],
+   "cor": "#8d6748",
+   "raioTopo": 0.04,
+   "giro": [
+    0,
+    0,
+    53.2971
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    0.2984,
+    0.05,
+    0.376
+   ],
+   "cor": "#6d4c33",
+   "raioTopo": 0.04,
+   "giro": [
+    -39.8246,
+    -11.2977,
+    30.5454
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    -0.1091,
+    0.05,
+    0.4674
+   ],
+   "cor": "#8d6748",
+   "raioTopo": 0.04,
+   "giro": [
+    -51.6182,
+    5.1073,
+    -10.5378
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    -0.434,
+    0.05,
+    0.2051
+   ],
+   "cor": "#6d4c33",
+   "raioTopo": 0.04,
+   "giro": [
+    -20.2958,
+    8.9432,
+    -47.2022
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    -0.4304,
+    0.05,
+    -0.2124
+   ],
+   "cor": "#8d6748",
+   "raioTopo": 0.04,
+   "giro": [
+    21.0633,
+    -9.1872,
+    -46.7453
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    -0.1012,
+    0.05,
+    -0.4692
+   ],
+   "cor": "#6d4c33",
+   "raioTopo": 0.04,
+   "giro": [
+    51.8539,
+    -4.7556,
+    -9.7639
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.686,
+   "pos": [
+    0.3047,
+    0.05,
+    -0.3709
+   ],
+   "cor": "#8d6748",
+   "raioTopo": 0.04,
+   "giro": [
+    39.1969,
+    11.381,
+    31.2698
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.03,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#3e342d",
+   "raioTopo": 0.45,
+   "lados": 14
+  }
+ ]
+}

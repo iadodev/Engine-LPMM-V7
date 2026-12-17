@@ -16,6 +16,7 @@
 import { expandirReacoes } from './reacoes.js';
 import { aplicarEstiloV7 } from './estilo_v7.js';
 import { ajustarFluxosNoCano } from './fluxo_cano.js';
+import { expandirCameraJanela } from '../assets/scenery/v72_casas.js';
 import { registrarObjetoNovo } from '../assets/scenery/objetos_novos.js';
 import { aplicarContexto } from './contexto.js';
 import { aplicarDiretor, normalizarElenco } from './diretor.js';
@@ -303,6 +304,8 @@ export function prepararStoryboard(entrada, { frases = [], palavras = [], canal 
     if (sb.versao >= 7) avisos.push(...expandirReacoes(c));
     // V7: fluxo que corre num cano fica dentro do cano (gotas e dispersão no raio do cano; tubo opaco vira corte)
     if (sb.versao >= 7) avisos.push(...ajustarFluxosNoCano(c));
+    // V7.2: câmera "janela" (do jardim, pela janela aberta, para dentro da casa) vira câmera "chaves"
+    if (sb.versao >= 7) expandirCameraJanela(c, avisos);
     // padrões de entidades
     for (const p of c.personagens || []) for (const a of p.acoes || []) { a.de ??= c.inicio; a.ate ??= c.fim; }
     for (const e of [...(c.objetos || []), ...(c.personagens || [])]) {

@@ -1,0 +1,344 @@
+{
+ "id": "pilha_ofertas",
+ "nome": "Pilha de ofertas",
+ "categoria": "interior",
+ "descricao": "Pirâmide de latas em promoção sobre base listrada, com plaquinha de oferta",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "verde": {
+   "principal": "#43a047"
+  },
+  "azul": {
+   "principal": "#1e88e5"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.12,
+    0.5
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.802,
+    0.03,
+    0.502
+   ],
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "cor": "#e53935",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.25,
+    0.12,
+    -0.15
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.25,
+    0.12,
+    -0.05
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.25,
+    0.12,
+    0.05
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.25,
+    0.12,
+    0.15
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.2,
+    0.25,
+    -0.1
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.2,
+    0.25,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.2,
+    0.25,
+    0.1
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.15,
+    0.38,
+    -0.05
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.15,
+    0.38,
+    0.05
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.13,
+   "lados": 10,
+   "pos": [
+    -0.1,
+    0.51,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.043,
+   "altura": 0.006,
+   "lados": 10,
+   "pos": [
+    -0.1,
+    0.64,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.046,
+   "altura": 0.05,
+   "lados": 10,
+   "pos": [
+    -0.25,
+    0.16,
+    0.15
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.6,
+   "lados": 6,
+   "pos": [
+    0.33,
+    0.12,
+    -0.2
+   ],
+   "cor": "#757575"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    0.015
+   ],
+   "pos": [
+    0.33,
+    0.72,
+    -0.2
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.1,
+   "altura": 0.016,
+   "lados": 8,
+   "pos": [
+    0.33,
+    0.82,
+    -0.19
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.05,
+    0.012
+   ],
+   "pos": [
+    0.33,
+    0.795,
+    -0.176
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "perfuratriz_estaca",
+ "nome": "Perfuratriz de estacas",
+ "categoria": "obra",
+ "descricao": "Haste de perfuração com trado helicoidal, ponta de dentes e cabeçote hidráulico (estacas, poços, fundações)",
+ "cores": {
+  "principal": "#ff8f00"
+ },
+ "pecas": [
+  {
+   "forma": "cone",
+   "raio": 0.34,
+   "altura": 0.6,
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.8,
+   "nome": "ponta"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.12,
+   "altura": 20,
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.7,
+   "nome": "haste"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.4,
+   "altura": 0.07,
+   "pos": [
+    0,
+    0.7,
+    0
+   ],
+   "cor": "#eceff1",
+   "metal": 0.6,
+   "giro": [
+    12,
+    0,
+    0
+   ],
+   "repetir": {
+    "n": 12,
+    "passo": [
+     0,
+     0.42,
+     0
+    ],
+    "giro": 60
+   },
+   "nome": "trado"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    1.5,
+    1.2
+   ],
+   "pos": [
+    0,
+    19.6,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.1,
+   "nome": "cabecote"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.3,
+   "altura": 0.6,
+   "pos": [
+    0,
+    21.1,
+    0
+   ],
+   "cor": "#37474f"
+  }
+ ]
+}

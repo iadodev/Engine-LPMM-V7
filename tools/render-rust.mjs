@@ -63,6 +63,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { prepararStoryboard } from '../engine/padroes.js';
 import { prepararAudio } from './som/audio.mjs';
 import { etapa } from './etapas.mjs';
+import { tamanhoSaida } from './formato.mjs';
 import { gerarFolhaEInspecao } from './folha-rust.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,6 +83,12 @@ export function analisarArgs(args) {
     else if (a === '--detalhes') { /* do video.mjs; aqui só aceita */ }
     else if (a === '--folha' || a === '--conferir' || a === '--quadros') { /* folha/inspetor já rodam sempre no motor rust */ }
     else if (a === '--corrigir') throw erroUso('--corrigir (consertos do inspetor) ainda não existe no motor rust; rode a conferência pelo motor padrão (sem --motor rust) para corrigir.');
+    else if (['--perfil','--qualidade'].includes(a)) {
+      const v=args[++i];
+      const permitidos=a==='--perfil'?['auto','economico','equilibrado','alto','ultra']:['basica','media','alta','maxima'];
+      if (!permitidos.includes(v)) throw erroUso(a+' pede '+permitidos.join(', '));
+      op[a.slice(2)]=v;
+    }
     else if (a === '--encoder' || a.startsWith('--encoder=')) {
       const v = a === '--encoder' ? args[++i] : a.slice('--encoder='.length);
       if (!['auto', 'qsv', 'libx264'].includes(v)) throw erroUso('--encoder pede auto, qsv ou libx264 (auto: final testa h264_qsv e volta p/ libx264).');
@@ -93,6 +100,7 @@ export function analisarArgs(args) {
     } else if (!a.startsWith('--') && !op.projeto) op.projeto = a;
     else throw erroUso(`opção "${a}" ainda não existe no motor rust (aceitas: --previa, --sem-som, --trabalhadores 1|2, --encoder auto|qsv|libx264, --em-partes, --sem-partes, --sem-cache-pacote). Para ela, use o motor padrão (sem --motor rust).`);
   }
+  if(op.perfil && op.qualidade && op.perfil!==({basica:'economico',media:'equilibrado',alta:'alto',maxima:'ultra'})[op.qualidade])throw erroUso('Escolha um perfil ou a qualidade equivalente.');
   if (!op.projeto) throw erroUso('Uso: node tools/render-rust.mjs projects/<nome> [--previa] [--sem-som] [--trabalhadores 1|2]');
   return op;
 }
@@ -204,6 +212,7 @@ export function rodarExe(exe, args, { rotulo = null, cwd } = {}) {
 export const LIMITE_PARTES = { cenas: 6, quadros: 1800 };
 export function decidirEmPartes(sb, op) {
   if (op.emPartes !== null && op.emPartes !== undefined) return op.emPartes;
+  if(sb.versao>=7 && sb.cenas.length>1 && sb.cenas.some(c=>c.objetos?.some(o=>o.deformar)))return true;
   return sb.cenas.length > LIMITE_PARTES.cenas
     || sb.duracao * sb.formato.fps > LIMITE_PARTES.quadros;
 }
@@ -415,10 +424,8 @@ async function main() {
     lerArquivo: (n) => { try { return fs.readFileSync(path.join(pasta, n), 'utf8'); } catch { return null; } },
   });
 
-  // mesmos tamanhos/FPS do render.mjs: prévia é metade e no máximo 24 fps
-  const escala = op.previa ? 0.5 : 1;
-  const W = Math.round(sb.formato.largura * escala);
-  const H = Math.round(sb.formato.altura * escala);
+  // mesmos tamanhos/FPS do render.mjs: prévia é 480p e no máximo 24 fps
+  const { W, H } = tamanhoSaida(sb.formato, op.previa);
   const fps = op.previa ? Math.min(sb.formato.fps, 24) : sb.formato.fps;
   const saidaDir = path.join(pasta, 'render');
   const cacheRust = path.join(saidaDir, 'cache-rust');
@@ -471,13 +478,15 @@ async function main() {
   let partesInfo = null;
   await medir('exportar', async () => {
     const hashBase = hashBaseEntradasPacote({ raizKit: raiz, pastaProjeto: pasta, emPartes });
-    const hashCompleto = hashEntradasPacote({ previa: false, emPartes, hashBase });
+    const opcoesVisuais=['perfil','qualidade'].flatMap(k=>op[k]?['--'+k,op[k]]:[]);
+    const chaveVisual=opcoesVisuais.join('|');
+    const hashCompleto = hashEntradasPacote({ previa: false, emPartes, hashBase: hashBase+chaveVisual });
     let hashEntradas = hashCompleto;
     if (op.previa) {
       pacotePreviaSubamostrado = true;
       pacote = path.join(cacheRust, 'pacote-previa.mmcena');
       dirPartes = path.join(cacheRust, 'partes-previa');
-      hashEntradas = hashEntradasPacote({ previa: true, emPartes, hashBase });
+      hashEntradas = hashEntradasPacote({ previa: true, emPartes, hashBase: hashBase+chaveVisual });
     }
     const emCache = !op.semCachePacote && (emPartes
       ? cachePartesValido(dirPartes, hashEntradas, sb.cenas.length)
@@ -491,6 +500,7 @@ async function main() {
       const argsExp = emPartes
         ? ['--expose-gc', path.join(raiz, 'tools', 'exportar-cena.mjs'), op.projeto, '--binario', '--em-partes', ...(pacotePreviaSubamostrado ? ['--previa'] : []), '--saida', dirPartes]
         : [path.join(raiz, 'tools', 'exportar-cena.mjs'), op.projeto, '--binario', ...(pacotePreviaSubamostrado ? ['--previa'] : []), '--saida', pacote];
+      argsExp.push(...opcoesVisuais);
       const exp = spawnSync(process.execPath, argsExp, { cwd: raiz, stdio: 'inherit' });
       if (exp.status !== 0) { console.error('A exportação do pacote de cena falhou (acima). O vídeo anterior, se havia, ficou intacto.'); process.exit(1); }
       if (emPartes) gravarCachePartes(dirPartes, hashEntradas);
@@ -688,7 +698,7 @@ async function main() {
   gravarFases();
   const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   console.log(`fasesSegundos: exportar=${f1(fases.exportar)}(${pacoteCache}) desenhar=${f1(fases.desenhar)} audio=${f1(fases.audio)} ffmpeg=${f1(fases.ffmpeg)} capa=${f1(fases.capa)} folha=${f1(fases.folha)} total=${f1((Date.now() - inicio) / 1000)}`);
-  console.log('Declarado: inspetor sem Chrome (principal cortado/costas/flutuando seguem só no inspetor JS); camada 2D e legendas queimadas desenhadas pelo Rust.');
+  console.log('Declarado: inspetor sem Chrome (na V7, recorte, costas e apoio são estimados no quadro central); camada 2D e legendas queimadas desenhadas pelo Rust.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

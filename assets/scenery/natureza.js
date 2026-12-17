@@ -2,7 +2,10 @@
 // plantações e horta que crescem (etapa), flores que abrem, compostagem em camadas.
 
 import * as THREE from 'three';
-import { register, bx, cyl, ball, mesh, rng, tris } from './kit.js';
+import { register, bx, cyl, ball, mesh, rng, tris, versaoDoCenario } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -162,10 +165,11 @@ register('iceberg', {
   make(g, p) {
     const T = p.tamanho;
     const geo = new THREE.IcosahedronGeometry(1, 0);
-    const gelo = mesh(geo, '#cfefff', { pos: [0, T * 0.5, 0], scale: [T * 0.6, T * 0.5, T * 0.5], parent: g });
+    const y0 = versaoDoCenario() >= 7 ? T * 0.425 + 0.02 : T * 0.5; // V7.2: o gelo encosta na água (flutuava acima dela)
+    const gelo = mesh(geo, '#cfefff', { pos: [0, y0, 0], scale: [T * 0.6, T * 0.5, T * 0.5], parent: g });
     gelo.material = new THREE.MeshStandardMaterial({ color: '#cfefff', roughness: 0.3, flatShading: true });
     mesh(new THREE.CylinderGeometry(T * 1.2, T * 1.2, 0.05, 24), '#3f8fc9', { pos: [0, 0.02, 0], parent: g });
-    g.userData.update = (t) => { gelo.position.y = T * 0.5 + Math.sin(t * 0.8) * 0.06; };
+    g.userData.update = (t) => { gelo.position.y = y0 + Math.sin(t * 0.8) * 0.06; };
   },
 });
 
@@ -323,3 +327,5 @@ register('pilha_compostagem', {
     g.userData.setProgress = set;
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

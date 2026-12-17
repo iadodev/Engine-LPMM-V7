@@ -1,0 +1,15 @@
+{
+ "id": "vidro_azul",
+ "nome": "Vidro azul",
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.53,
+    0.012
+   ],
+   "cor": "#2585cd"
+  }
+ ]
+}

@@ -36,6 +36,7 @@
 import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { Canvas2D } from './canvas2d.mjs';
+import { NUMERO } from '../engine/legendas.js';
 
 const sha = (dados) => createHash('sha256').update(dados).digest('hex');
 const r2 = (x) => Math.round(x * 100) / 100 + 0;
@@ -91,7 +92,7 @@ export function anguloDeslize(def, t, util) {
 }
 
 export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, ponto3d, caixaTela, cameraPip, caixaEntidade }) {
-  const { clamp, lerp, smooth, popBack, CURVAS, chaves, hash } = util;
+  const { clamp, lerp, smooth, popBack, CURVAS, chaves, hash, naTela } = util;
   const u = H / 1920;
   const sprites = new Map(); // hash -> { largura, altura, comprimido }
   const cacheSprite = new Map(); // chave -> { hash, largura, altura }
@@ -328,6 +329,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
   const attrsSvg = (s) => Object.fromEntries([...String(s).matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   function desenharSvg(ctx, svg, escala, semSombra = false) {
     const pilha = [[escala, 0, 0, escala, 0, 0]];
+    const herdado = [{}]; // fill/stroke do <g> valem para os filhos, como no navegador
     const multiplica = (m, n) => [
       m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1],
       m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
@@ -375,10 +377,14 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     };
     for (const m of String(svg).matchAll(/<(\/?)(path|circle|rect|polygon|polyline|ellipse|text|g)\b([^>]*?)(\/?)>(?:([^<]*)<\/text>)?/g)) {
       const [, fecha, tag, attrsTxt, autoFecha, textoSvg] = m;
-      const a = attrsSvg(attrsTxt);
+      const proprio = attrsSvg(attrsTxt);
+      const a = tag === 'g' ? proprio : { ...herdado[herdado.length - 1], ...proprio };
       if (tag === 'g') {
-        if (fecha) pilha.pop();
-        else if (!autoFecha) pilha.push(multiplica(pilha[pilha.length - 1], transformDe(a.transform)));
+        if (fecha) { pilha.pop(); herdado.pop(); } else if (!autoFecha) {
+          pilha.push(multiplica(pilha[pilha.length - 1], transformDe(a.transform)));
+          const { transform, ...estilo } = a;
+          herdado.push({ ...herdado[herdado.length - 1], ...estilo });
+        }
         continue;
       }
       if (fecha) continue;
@@ -820,11 +826,10 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     ate: Math.min(b[b.length - 1].fim + 0.35, blocosLeg[i + 1] ? blocosLeg[i + 1][0].inicio - 0.04 : Infinity),
   }));
   const chavesLeg = Object.fromEntries(Object.entries(cfgLeg.chaves || {}).map(([k, v]) => [k.toLowerCase(), v]));
-  const NUM_LEG = /^(\d[\d.,]*%?|zero|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil|milhão|milhões|bilhão|bilhões|metade|dobro|triplo)$/i;
   const corChaveLeg = (w) => {
     const limpa = w.toLowerCase().replace(/[^\p{L}\p{N}%.,]/gu, '').replace(/[.,]+$/, '');
     if (chavesLeg[limpa]) return chavesLeg[limpa];
-    if (cfgLeg.destaques && NUM_LEG.test(limpa)) return cfgLeg.corNumeros || '#ffd60a';
+    if (cfgLeg.destaques && NUMERO.test(limpa)) return cfgLeg.corNumeros || '#ffd60a';
     return null;
   };
   function elementoLegenda(t, tituloVisivel) {
@@ -1235,6 +1240,8 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         const s = spriteSvg(`icone:${e.icone}:${e.cor || ''}`, f(e.cor), 100, 100, larg);
         corpos.push(imagemDe(s, x, y, Math.max(0.001, escE), e.rotacao || 0, opacidade, 'icone', { texto: e.icone }));
       } else if (e.tipo === 'etiqueta') {
+        const s = spriteEtiqueta(e, o.fonte);
+        if (sb.versao >= 7 && px) x = naTela(x, s.largura, px[0], W);
         if (e.linha && px) {
           linhas.push({
             forma: 'linha', pontos: [[r2(x), r2(y)], [r2(px[0]), r2(px[1])]],
@@ -1255,7 +1262,6 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
             cor: [1, 0.84, 0.04, 1], opacidade: r2(clamp(Math.min(k * 3, sai), 0, 1)), papel: 'guia',
           });
         }
-        const s = spriteEtiqueta(e, o.fonte);
         corpos.push(imagemDe(s, x, y, Math.max(0.001, escE), 0, opacidade, 'etiqueta', { texto: String(e.texto ?? '') }));
       } else if (e.tipo === 'contador') {
         const dur = e.duracao ?? Math.min(2, (o.ate - o.de) * 0.7);
@@ -1267,6 +1273,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
       } else if (e.tipo === 'balao') {
         if (px) { x = px[0] + (e.dx ?? 0.12) * W; y = px[1] + (e.dy ?? -0.06) * H; }
         const s = spriteBalao(e, tamFonte);
+        if (sb.versao >= 7 && px) x = naTela(x, s.largura, px[0], W);
         corpos.push(imagemDe(s, x, y, Math.max(0.001, escE), 0, opacidade, 'balao', { texto: String(e.texto ?? '') }));
       } else if (e.tipo === 'lista') {
         const n = (e.itens || []).length;

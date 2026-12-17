@@ -1,0 +1,333 @@
+{
+ "id": "baloes_festa",
+ "nome": "Balões de festa",
+ "categoria": "objetos",
+ "descricao": "Cacho de seis balões de festa coloridos presos num peso",
+ "cores": {
+  "principal": "#ec407a"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#42a5f5"
+  },
+  "dourado": {
+   "principal": "#ffca28"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.07,
+   "lados": 10,
+   "cor": "$principal"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.03,
+   "espessura": 0.008,
+   "lados": 10,
+   "pos": [
+    0,
+    0.085,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "achatar": [
+    1,
+    1.22,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    0,
+    1.75,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    0,
+    1.575,
+    0
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.003,
+   "altura": 1.46,
+   "lados": 4,
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "achatar": [
+    1,
+    1.22,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    -0.28,
+    1.55,
+    0.08
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    -0.28,
+    1.375,
+    0.08
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.003,
+   "altura": 1.2932,
+   "lados": 4,
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "giro": [
+    3.633,
+    0,
+    12.5044
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "achatar": [
+    1,
+    1.22,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    0.27,
+    1.58,
+    -0.06
+   ],
+   "cor": "#42a5f5"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    0.27,
+    1.405,
+    -0.06
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "#42a5f5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.003,
+   "altura": 1.3193,
+   "lados": 4,
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "giro": [
+    -2.663,
+    0,
+    -11.8091
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "achatar": [
+    1,
+    1.22,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    -0.1,
+    1.42,
+    0.27
+   ],
+   "cor": "#66bb6a"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    -0.1,
+    1.245,
+    0.27
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "#66bb6a"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.003,
+   "altura": 1.1661,
+   "lados": 4,
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "giro": [
+    13.4382,
+    0,
+    4.9195
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "achatar": [
+    1,
+    1.22,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    0.12,
+    1.45,
+    -0.28
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    0.12,
+    1.275,
+    -0.28
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.003,
+   "altura": 1.1993,
+   "lados": 4,
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "giro": [
+    -13.5704,
+    0,
+    -5.7424
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.15,
+   "achatar": [
+    1,
+    1.22,
+    1
+   ],
+   "lados": 12,
+   "pos": [
+    -0.14,
+    1.93,
+    -0.14
+   ],
+   "cor": "#ab47bc"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.04,
+   "lados": 8,
+   "pos": [
+    -0.14,
+    1.755,
+    -0.14
+   ],
+   "giro": [
+    180,
+    0,
+    0
+   ],
+   "cor": "#ab47bc"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.003,
+   "altura": 1.6519,
+   "lados": 4,
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "giro": [
+    -4.8793,
+    0,
+    4.8617
+   ],
+   "cor": "#eceff1"
+  }
+ ]
+}

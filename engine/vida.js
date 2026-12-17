@@ -1,3 +1,4 @@
+import { quantidade74 } from './orcamento74.js';
 // Vida ambiente (V3): pessoas, veículos e animais de fundo, distribuídos sozinhos pelos caminhos do cenário.
 //
 // Regras:
@@ -13,6 +14,8 @@ import * as THREE from 'three';
 import { makeScenery, updateScenery, makeCharacter, animate, pessoaAleatoria, gerarPessoa, CLIPS } from '../assets/index.js';
 import { semente } from './util.js';
 import { fundirPersonagem, fundirAnimado } from './lotes.js';
+import { ligarLodAnimal } from '../assets/scenery/v72_animais.js';
+import { obstaculosEstaticos, distPegada } from './caminhos.js';
 
 export const VIDA_PADRAO = { populacao: 0.6, vegetacao: 0.7, detalhe: 'medio', animacao: 1, distancia: 1 };
 const TAU = Math.PI * 2;
@@ -72,15 +75,20 @@ export function posicaoFila(base, yaw, indice, t, fase = 0) {
 // cada par que vai se cruzar abre distância lateral (perpendicular ao movimento relativo) de forma suave antes do
 // encontro; quem está parado não sai do lugar. Depois, poucas passadas garantem a distância mínima.
 // pts: [{ x, z, vx, vz, movel }] → deslocamentos [[dx, dz], ...]
+// V7: ponto "fixo" (personagem da cena) não sai do lugar e quem é da vida, parado ou andando, abre para ele;
+// "raio" (V7) aumenta a distância mínima do par (mascote grande). Sem esses campos, igual à V6.
 export function desviarPedestres(pts, { folga = 0.75, longe = 2.6, minimo = 0.46, passadas = 8, maximo = 0.9 } = {}) {
   const n = pts.length;
   const off = pts.map(() => [0, 0]);
-  const m = pts.map((p) => (p.movel ? 1 : 0));
+  const m = pts.map((p) => (p.fixo ? 0 : p.movel ? 1 : 0));
+  const pesos = (i, j) => (m[i] + m[j] ? [m[i], m[j]] : pts[i].fixo !== pts[j].fixo && (pts[i].fixo || pts[j].fixo) ? [pts[i].fixo ? 0 : 1, pts[j].fixo ? 0 : 1] : null);
+  const minPar = (i, j) => (pts[i].raio === undefined && pts[j].raio === undefined ? minimo : Math.max(minimo, (pts[i].raio ?? minimo / 2) + (pts[j].raio ?? minimo / 2)));
   for (let i = 0; i < n; i++) {
     const a = pts[i];
     for (let j = i + 1; j < n; j++) {
       const b = pts[j];
-      if (!(m[i] + m[j])) continue;
+      const pw = pesos(i, j);
+      if (!pw) continue;
       const dx = b.x - a.x; const dz = b.z - a.z;
       if (Math.abs(dx) > longe + folga || Math.abs(dz) > longe + folga) continue;
       const ux = b.vx - a.vx; const uz = b.vz - a.vz; const u = Math.hypot(ux, uz);
@@ -93,11 +101,11 @@ export function desviarPedestres(pts, { folga = 0.75, longe = 2.6, minimo = 0.46
       }
       const x = (Math.abs(ao) - 0.8) / (longe - 0.8);
       const k = x <= 0 ? 1 : x >= 1 ? 0 : 1 - x * x * (3 - 2 * x);
-      const s = Math.max(0, folga - lat) * k;
+      const s = Math.max(0, folga + minPar(i, j) - minimo - lat) * k;
       if (!s) continue;
-      const w = m[i] + m[j];
-      off[i][0] -= (nx * s * m[i]) / w; off[i][1] -= (nz * s * m[i]) / w;
-      off[j][0] += (nx * s * m[j]) / w; off[j][1] += (nz * s * m[j]) / w;
+      const w = pw[0] + pw[1];
+      off[i][0] -= (nx * s * pw[0]) / w; off[i][1] -= (nz * s * pw[0]) / w;
+      off[j][0] += (nx * s * pw[1]) / w; off[j][1] += (nz * s * pw[1]) / w;
     }
   }
   for (const o of off) { const l = Math.hypot(o[0], o[1]); if (l > maximo) { o[0] *= maximo / l; o[1] *= maximo / l; } }
@@ -106,13 +114,16 @@ export function desviarPedestres(pts, { folga = 0.75, longe = 2.6, minimo = 0.46
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
         const dx = pts[j].x + off[j][0] - pts[i].x - off[i][0]; const dz = pts[j].z + off[j][1] - pts[i].z - off[i][1];
-        if (Math.abs(dx) >= minimo || Math.abs(dz) >= minimo) continue;
+        const mn = minPar(i, j);
+        if (Math.abs(dx) >= mn || Math.abs(dz) >= mn) continue;
         const d = Math.hypot(dx, dz);
-        if (d >= minimo) continue;
+        if (d >= mn) continue;
+        if (pts[i].fixo && pts[j].fixo) continue;
         const nx = d > 1e-6 ? dx / d : 1; const nz = d > 1e-6 ? dz / d : 0;
         // dois parados no mesmo lugar (esperando a faixa, fila encostada no vendedor): os dois se afastam
-        const mi = m[i] + m[j] ? m[i] : 1; const mj = m[i] + m[j] ? m[j] : 1;
-        const s = (minimo - d) + 1e-3; const w = mi + mj;
+        const pw = pesos(i, j) || [1, 1];
+        const mi = pw[0]; const mj = pw[1];
+        const s = (mn - d) + 1e-3; const w = mi + mj;
         off[i][0] -= (nx * s * mi) / w; off[i][1] -= (nz * s * mi) / w;
         off[j][0] += (nx * s * mj) / w; off[j][1] += (nz * s * mj) / w;
       }
@@ -289,7 +300,10 @@ function montar(cena, ctx, cfg, R) {
   const corredores = cams.map((c) => [c.pos.x, c.pos.z, c.look.x, c.look.z]);
   // corredor: faixa entre a câmera e o alvo. Quem anda precisa ficar fora (1,3 m); quem fica sentado só não pode estar bem na frente (0,45 m)
   const v5 = ctx.versao >= 5;
-  const livre = (x, z, folga = 0, corredor = 1.3) => pontoLivreVida(x, z, zonas, corredores, folga, corredor);
+  // V7 (engine/caminhos.js, colisão 7.2): ninguém da vida fica ou passa dentro de objeto da cena ou do detalhamento
+  const obstV7 = ctx.versao >= 7 ? obstaculosEstaticos(cena).filter((o) => o.tipo !== 'cenario') : [];
+  const foraV7 = (x, z, r) => !obstV7.some((o) => distPegada(o, x, z) < r);
+  const livre = (x, z, folga = 0, corredor = 1.3) => pontoLivreVida(x, z, zonas, corredores, folga, corredor) && (!obstV7.length || foraV7(x, z, 0.3 + folga));
   const distCam = (x, z) => Math.min(...cams.map((c) => Math.hypot(c.pos.x - x, c.pos.z - z)), 999);
   const caminhoLivre = (pl) => { for (let k = 0; k <= 40; k++) { const p = pontoEm(pl, (k / 40) * pl.L * (pl.fechada ? 1 : 0.999)); if (!livre(p.x, p.z)) return false; } return true; };
 
@@ -413,7 +427,8 @@ function montar(cena, ctx, cfg, R) {
   }
 
   // ----- LOD: os mais próximos da câmera viram personagens completos -----
-  const limite = LIMITE_DETALHADOS[cfg.detalhe] ?? 6;
+  const teto= LIMITE_DETALHADOS[cfg.detalhe] ?? 6;
+  const limite=ctx.versao>=7 && teto ? Math.max(1,Math.floor(Math.min(quantidade74(fim-ini,22000),teto*1.6))) : teto;
   const distPessoa = (p) => {
     if (p.pl) { let m = 999; for (let k = 0; k <= 20; k++) { const q = pontoEm(p.pl, (k / 20) * p.pl.L); m = Math.min(m, distCam(q.x, q.z)); } return m; }
     return distCam(p.x, p.z);
@@ -487,6 +502,7 @@ function montar(cena, ctx, cfg, R) {
 
   // V6: posições de todos no mesmo t com o desvio entre vizinhos (velocidade por diferença finita: puro em t)
   const v6 = ctx.versao >= 6;
+  const v7 = ctx.versao >= 7;
   const posicoesEm = (t) => {
     const qs = pessoas.map((p) => (p.lod === 'fora' ? null : posPessoa(p, t)));
     if (!v6) return qs;
@@ -496,9 +512,11 @@ function montar(cena, ctx, cfg, R) {
       const a = posPessoa(pessoas[i], t - 0.05); const b = posPessoa(pessoas[i], t + 0.05);
       let vx = (b.x - a.x) / 0.1; let vz = (b.z - a.z) / 0.1;
       if (Math.hypot(vx, vz) > 8) { vx = 0; vz = 0; } // volta do laço / fim do ciclo: teleporte, não velocidade
-      pts.push({ i, x: q.x, z: q.z, vx, vz, movel: pessoas[i].tipo !== 'sentado' && (q.andando || Math.hypot(vx, vz) > 0.05) });
+      pts.push({ i, x: q.x, z: q.z, vx, vz, movel: pessoas[i].tipo !== 'sentado' && (q.andando || Math.hypot(vx, vz) > 0.05), ...(v7 ? { raio: 0.23 } : {}) });
     });
-    desviarPedestres(pts).forEach(([dx, dz], k) => { const q = qs[pts[k].i]; qs[pts[k].i] = { ...q, x: q.x + dx, z: q.z + dz, dx, dz }; });
+    // V7: os personagens da cena entram fixos (a vida abre caminho para eles; eles não saem do lugar)
+    if (v7 && pts.length) for (const q of cena.personagensEmV7?.(t) || []) pts.push({ i: -1, x: q.x, z: q.z, vx: q.vx, vz: q.vz, movel: true, fixo: true, raio: q.raio });
+    desviarPedestres(pts).forEach(([dx, dz], k) => { if (pts[k].i < 0) return; const q = qs[pts[k].i]; qs[pts[k].i] = { ...q, x: q.x + dx, z: q.z + dz, dx, dz }; });
     return qs;
   };
   atualizadores.push((t) => {
@@ -643,7 +661,8 @@ function montar(cena, ctx, cfg, R) {
       let obj;
       try { obj = makeScenery(especie, { fase: rnd() * 5, ...(ctx.versao >= 4 && PASTAM.has(especie) && rnd() < 0.6 ? { comportamento: 'pastar' } : {}) }); } catch { continue; }
       obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      if (ctx.lotes && ctx.versao >= 6) fundirAnimado(obj); // V6.16
+      if (ctx.lotes && ctx.versao >= 6 && !obj.userData.animal72) fundirAnimado(obj); // V6.16 (o animal da V7.2 já é 1 desenho)
+      if (ctx.versao >= 7 && obj.userData.lodAnimal) ligarLodAnimal(cena, obj); // V7.2: longe da câmera, malha leve
       grp.add(obj);
       // agenda: anda até um ponto, pasta alguns segundos, repete (pré-calculada → função pura)
       const agenda = [];
@@ -662,6 +681,13 @@ function montar(cena, ctx, cfg, R) {
         yaw = d > 0.05 ? Math.atan2(nx - x, nz - z) : yaw;
         agenda.push({ t0: tt, t1: tt + dur, a: [x, z], b: [nx, nz], yaw, anda: true });
         tt += dur; x = nx; z = nz;
+      }
+      // Não cruzar a silhueta nem disputar o fundo de um letreiro.
+      if(ctx.versao>=7){
+        const titulo=cena.def.objetos?.some(o=>o.asset==='titulo_arco');
+        if(agenda.some(seg=>seg.t1>=ini&&seg.t0<=fim&&[seg.a,seg.b].some(([x,z])=>
+          cams.some(c=>distSeg(x,z,c.pos.x,c.pos.z,c.look.x,c.look.z)<2 ||
+          (titulo && Math.hypot(x-c.look.x,z-c.look.z)<24)))))obj.visible=false;
       }
       let distAcum = 0;
       const distAte = agenda.map((s) => { const d0 = distAcum; if (s.anda) distAcum += Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]); return d0; });

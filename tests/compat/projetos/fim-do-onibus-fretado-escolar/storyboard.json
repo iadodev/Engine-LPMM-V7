@@ -1,0 +1,2106 @@
+{
+ "versao": 4,
+ "titulo": "fim-do-onibus-fretado-escolar",
+ "estrutura": "tentativa_e_erro",
+ "narrador": "guia",
+ "ritmo": "continuo",
+ "musica": {
+  "estilo": "curiosidade",
+  "volume": 0.1
+ },
+ "ambiente": {
+  "fundo": "bairro"
+ },
+ "mundo": {
+  "objetos": [],
+  "personagens": [
+   {
+    "id": "guia",
+    "preset": "mundinho",
+    "pos": [
+     2.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ "cenas": [
+  {
+   "inicio": 0,
+   "fim": 2.7,
+   "nota": "Seu filho perdeu o ônibus escolar fretado?",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "aluno",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1.5,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -3,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+0.2",
+       "ate": "fim",
+       "para": [
+        12,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      -0.5,
+      0.3
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": "bus"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "run",
+       "de": "inicio",
+       "ate": "+1.2"
+      },
+      {
+       "clip": "shrug",
+       "de": "+1.2",
+       "ate": "fim",
+       "expressao": "triste"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "O FIM DO FRETADO?",
+     "estilo": "titulo",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 2.7,
+   "fim": 7.9,
+   "nota": "O primeiro erro é mandar ele a pé, são quilômetros de acostamento, sem calçada,",
+   "ambiente": {
+    "fundo": "campo",
+    "chao": "terra"
+   },
+   "foco": "aluno",
+   "objetos": [
+    {
+     "id": "estrada",
+     "asset": "rua_reta",
+     "pos": [
+      0,
+      -3.5
+     ],
+     "giro": 90,
+     "escala": 1.5
+    },
+    {
+     "id": "placa",
+     "asset": "placa_transito",
+     "pos": [
+      3,
+      -1.2
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      -4,
+      -1.3
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "fim",
+       "para": [
+        1.5,
+        -1.3
+       ],
+       "clip": "walk"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "walk",
+       "de": "inicio",
+       "ate": "fim",
+       "expressao": "cansado"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "ERRO 1: IR A PÉ",
+     "estilo": "erro",
+     "de": "+0.2",
+     "ate": "+2.6"
+    }
+   ]
+  },
+  {
+   "inicio": 7.9,
+   "fim": 13.1,
+   "nota": "com caminhão passando do lado, e isso já aconteceu com milhares de alunos em São Paulo,",
+   "ambiente": {
+    "fundo": "campo",
+    "chao": "terra"
+   },
+   "foco": "aluno",
+   "objetos": [
+    {
+     "id": "estrada",
+     "asset": "rua_reta",
+     "pos": [
+      0,
+      -3.5
+     ],
+     "giro": 90,
+     "escala": 1.5
+    },
+    {
+     "id": "caminhao",
+     "asset": "caminhao_bau",
+     "pos": [
+      -14,
+      -3
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "+2.2",
+       "para": [
+        14,
+        -3
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      0,
+      -1.4
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": "caminhao",
+       "ate": "+2"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "scared",
+       "de": "+0.6",
+       "ate": "+2.2",
+       "expressao": "assustado"
+      }
+     ]
+    }
+   ],
+   "multidoes": [
+    {
+     "n": 8,
+     "area": [
+      -6,
+      0.5,
+      6,
+      3
+     ],
+     "acao": "walk",
+     "presets": [
+      "aluno",
+      "aluna",
+      "crianca",
+      "menina"
+     ],
+     "semente": 3,
+     "de": "+1.8"
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "erro",
+     "texto": "PERIGO NA ESTRADA",
+     "alvo": "caminhao"
+    }
+   ]
+  },
+  {
+   "inicio": 13.1,
+   "fim": 17.8,
+   "capitulo": true,
+   "nota": "mas quem inventou o fretado escolar? E quem inventou o fim dele?",
+   "ambiente": {
+    "fundo": "escola"
+   },
+   "foco": "guia",
+   "objetos": [
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -2.5,
+      -2.5
+     ],
+     "giro": 90
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "pensando",
+     "quem": "guia",
+     "texto": "QUEM INVENTOU?"
+    }
+   ]
+  },
+  {
+   "inicio": 17.8,
+   "fim": 23.4,
+   "nota": "Em dois mil e três, uma lei mandou estado e prefeitura levarem seus alunos, no ano seguinte,",
+   "ambiente": {
+    "fundo": "sala_de_aula"
+   },
+   "receitas": [
+    {
+     "receita": "escrever_lousa",
+     "texto": "LEI DE 2003"
+    }
+   ]
+  },
+  {
+   "inicio": 23.4,
+   "fim": 28.4,
+   "nota": "São Paulo fez convênios com as prefeituras, o estado manda o dinheiro, a prefeitura contrata,",
+   "ambiente": {
+    "fundo": "centro"
+   },
+   "foco": "estado",
+   "objetos": [
+    {
+     "id": "estado",
+     "asset": "predio_apartamentos",
+     "pos": [
+      -3.3,
+      -4.5
+     ],
+     "escala": 0.4
+    },
+    {
+     "id": "prefeitura",
+     "asset": "casa_colonial",
+     "pos": [
+      3,
+      -4
+     ],
+     "escala": 0.5
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "etiqueta",
+     "texto": "ESTADO",
+     "ancora": "estado",
+     "linha": true,
+     "de": "+0.3"
+    },
+    {
+     "tipo": "etiqueta",
+     "texto": "PREFEITURA",
+     "ancora": "prefeitura",
+     "linha": true,
+     "de": "+0.8"
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "dinheiro",
+     "origem": {
+      "ancora": "estado"
+     },
+     "destino": {
+      "ancora": "prefeitura"
+     },
+     "de": "+2.3",
+     "ate": "fim"
+    }
+   ],
+   "camera": {
+    "tipo": "travelling",
+    "fov": 55,
+    "de": {
+     "pos": [
+      0,
+      4.5,
+      13
+     ],
+     "olha": [
+      0,
+      2.5,
+      -4
+     ]
+    },
+    "para": {
+     "pos": [
+      0,
+      4,
+      11
+     ],
+     "olha": [
+      0,
+      2.5,
+      -4
+     ]
+    }
+   }
+  },
+  {
+   "inicio": 28.4,
+   "fim": 30.7,
+   "nota": "e o ônibus busca a criançada,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "bus",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -12,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "+1.6",
+       "para": [
+        -1,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "multidoes": [
+    {
+     "n": 6,
+     "area": [
+      -3,
+      0.3,
+      1,
+      2.2
+     ],
+     "acao": "cheer",
+     "presets": [
+      "aluno",
+      "aluna",
+      "crianca",
+      "menina"
+     ],
+     "semente": 5
+    }
+   ]
+  },
+  {
+   "inicio": 30.7,
+   "fim": 35.5,
+   "capitulo": true,
+   "nota": "aí veio o corte, em dois mil e dezenove, o governo estadual revisou tudo,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "bus",
+   "objetos": [
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -1,
+      -3
+     ],
+     "giro": 90
+    }
+   ],
+   "personagens": [
+    {
+     "id": "fiscal",
+     "preset": "empresario",
+     "pos": [
+      1.2,
+      -1
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": "bus"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "read_clipboard",
+       "de": "+2.6",
+       "ate": "fim",
+       "expressao": "desconfiado"
+      }
+     ]
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "erro",
+     "texto": "CORTE EM 2019",
+     "alvo": "bus"
+    }
+   ]
+  },
+  {
+   "inicio": 35.5,
+   "fim": 40.7,
+   "nota": "a regra ficou dura: menos de doze anos e mais de dois quilômetros de casa,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "casa",
+   "objetos": [
+    {
+     "id": "casa",
+     "asset": "casa_simples",
+     "pos": [
+      -3,
+      -3.5
+     ]
+    },
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      1.5,
+      -2
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "crianca",
+     "pos": [
+      -0.6,
+      0.6
+     ],
+     "acoes": [
+      {
+       "clip": "wave",
+       "de": "+1.6",
+       "ate": "+3"
+      }
+     ]
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "cota",
+     "a": {
+      "ancora": "casa"
+     },
+     "b": {
+      "ancora": "ponto"
+     },
+     "texto": "2 KM",
+     "de": "+3.1"
+    }
+   ],
+   "textos": [
+    {
+     "texto": "MENOS DE 12 ANOS",
+     "estilo": "dado",
+     "de": "+1.6",
+     "ate": "+3.1"
+    }
+   ],
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -0.7,
+      3.5,
+      15
+     ],
+     "olha": [
+      -0.7,
+      1.2,
+      -2.5
+     ]
+    },
+    "para": {
+     "pos": [
+      -0.7,
+      3,
+      13
+     ],
+     "olha": [
+      -0.7,
+      1.2,
+      -2.5
+     ]
+    }
+   }
+  },
+  {
+   "inicio": 40.7,
+   "fim": 46.4,
+   "nota": "quem ficou fora da regra perdeu o ônibus, o governo disse que corrigia irregularidades,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "teen",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -1,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+0.3",
+       "ate": "+2.6",
+       "para": [
+        14,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "teen",
+     "preset": "adolescente",
+     "pos": [
+      0,
+      0.3
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": "bus",
+       "ate": "+2.6"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "cry",
+       "de": "+1.2",
+       "ate": "fim",
+       "expressao": "chorando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 46.4,
+   "fim": 51.1,
+   "nota": "em dois mil e vinte e cinco, uma nova resolução mudou os critérios outra vez,",
+   "ambiente": {
+    "fundo": "auditorio"
+   },
+   "receitas": [
+    {
+     "receita": "tempo_passa",
+     "texto": "2025"
+    }
+   ],
+   "foco": "secretaria",
+   "personagens": [
+    {
+     "id": "secretaria",
+     "preset": "empresaria",
+     "pos": [
+      -2.5,
+      -1
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "+1.6",
+       "para": [
+        0,
+        -1
+       ],
+       "clip": "walk"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "present",
+       "de": "+1.8",
+       "ate": "fim",
+       "expressao": "determinado"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 51.1,
+   "fim": 55.4,
+   "capitulo": true,
+   "nota": "segunda tentativa: trocar o fretado pelo passe escolar no ônibus comum,",
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "foco": "aluno",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus",
+     "pos": [
+      -14,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+1.4",
+       "ate": "fim",
+       "para": [
+        -1,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      0.6000000000000001,
+      0.3
+     ],
+     "acoes": [
+      {
+       "clip": "andar_celular",
+       "de": "inicio",
+       "ate": "+1.4"
+      },
+      {
+       "clip": "wave",
+       "de": "+2.4",
+       "ate": "fim",
+       "expressao": "feliz"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "TENTATIVA 2: PASSE",
+     "estilo": "destaque",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 55.4,
+   "fim": 60.5,
+   "nota": "só que o aluno anda até o ponto, espera, e entra num ônibus lotado,",
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "foco": "ponto",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "relogio",
+     "asset": "relogio_rua",
+     "pos": [
+      1.5,
+      -1.6
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus",
+     "pos": [
+      -14,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+2.6",
+       "ate": "+4.2",
+       "para": [
+        -1,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      -6,
+      0.3
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "+2.2",
+       "para": [
+        0.8,
+        0.2
+       ],
+       "clip": "walk"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "look_around",
+       "de": "+2.3",
+       "ate": "fim",
+       "expressao": "entediado"
+      }
+     ]
+    }
+   ],
+   "multidoes": [
+    {
+     "n": 10,
+     "area": [
+      -3.5,
+      0.3,
+      1.5,
+      2.2
+     ],
+     "acao": "idle",
+     "presets": [
+      "homem",
+      "mulher",
+      "velhinho",
+      "adolescente"
+     ],
+     "semente": 7,
+     "de": "+2.8"
+    }
+   ],
+   "textos": [
+    {
+     "texto": "LOTADO!",
+     "estilo": "erro",
+     "de": "+3.2",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 60.5,
+   "fim": 65.4,
+   "nota": "e na zona rural, às vezes nem passa linha, o passe não leva a lugar nenhum,",
+   "ambiente": {
+    "fundo": "fazenda"
+   },
+   "foco": "aluno",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluna",
+     "pos": [
+      0.3,
+      0.2
+     ],
+     "acoes": [
+      {
+       "clip": "look_around",
+       "de": "inicio",
+       "ate": "+2.6"
+      },
+      {
+       "clip": "shrug",
+       "de": "+2.8",
+       "ate": "fim",
+       "expressao": "triste"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "ZONA RURAL: SEM LINHA",
+     "estilo": "erro",
+     "de": "+0.8",
+     "ate": "+2.8"
+    }
+   ]
+  },
+  {
+   "inicio": 65.4,
+   "fim": 69.5,
+   "nota": "então, fretado ou passe? Os dois têm lado bom,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "guia",
+   "objetos": [
+    {
+     "id": "fretado",
+     "asset": "onibus_escolar",
+     "pos": [
+      -1.6,
+      -3
+     ],
+     "giro": 0
+    },
+    {
+     "id": "passe",
+     "asset": "onibus",
+     "pos": [
+      1.6,
+      -3
+     ],
+     "giro": 0
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "etiqueta",
+     "texto": "FRETADO",
+     "ancora": "fretado",
+     "linha": true,
+     "de": "+0.9"
+    },
+    {
+     "tipo": "etiqueta",
+     "texto": "PASSE",
+     "ancora": "passe",
+     "linha": true,
+     "de": "+1.4"
+    }
+   ],
+   "personagens": [
+    {
+     "id": "guia",
+     "pos": [
+      0,
+      0.5
+     ],
+     "acoes": [
+      {
+       "clip": "shrug",
+       "de": "+0.3",
+       "ate": "+2.2"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      0,
+      3,
+      15
+     ],
+     "olha": [
+      0,
+      1.6,
+      -3
+     ]
+    },
+    "para": {
+     "pos": [
+      0,
+      2.8,
+      13
+     ],
+     "olha": [
+      0,
+      1.6,
+      -3
+     ]
+    }
+   }
+  },
+  {
+   "inicio": 69.5,
+   "fim": 73.7,
+   "nota": "o fretado é seguro, só leva aluno, e o horário bate com a escola,",
+   "ambiente": {
+    "fundo": "escola"
+   },
+   "foco": "bus",
+   "objetos": [
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -1,
+      -3
+     ],
+     "giro": 90
+    }
+   ],
+   "multidoes": [
+    {
+     "n": 6,
+     "area": [
+      -3,
+      -1.6,
+      1,
+      0
+     ],
+     "acao": "walk",
+     "presets": [
+      "aluno",
+      "aluna",
+      "crianca",
+      "menina"
+     ],
+     "semente": 11
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "lista",
+     "titulo": "FRETADO",
+     "itens": [
+      "SEGURO",
+      "SÓ LEVA ALUNO",
+      "HORÁRIO DA ESCOLA"
+     ],
+     "marca": "check",
+     "revela": [
+      "+0",
+      "+1.3",
+      "+2.4"
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 73.7,
+   "fim": 78.4,
+   "nota": "mas é caro, e depende de contrato que pode atrasar ou ser cancelado,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "bus",
+   "objetos": [
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -1,
+      -3
+     ],
+     "giro": 90
+    }
+   ],
+   "personagens": [
+    {
+     "id": "motorista",
+     "preset": "motorista",
+     "pos": [
+      1.5,
+      -1.3
+     ],
+     "acoes": [
+      {
+       "clip": "facepalm",
+       "de": "+1.5",
+       "ate": "fim",
+       "expressao": "preocupado"
+      }
+     ]
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "dinheiro",
+     "origem": {
+      "ancora": "bus"
+     },
+     "destino": [
+      8,
+      4,
+      -6
+     ],
+     "de": "inicio",
+     "ate": "+1.6"
+    }
+   ],
+   "textos": [
+    {
+     "texto": "CARO",
+     "estilo": "erro",
+     "de": "inicio",
+     "ate": "+1.3"
+    }
+   ]
+  },
+  {
+   "inicio": 78.4,
+   "fim": 83.2,
+   "nota": "o passe é mais simples: sem contrato de frota, o aluno usa a linha comum,",
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "foco": "aluno",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus",
+     "pos": [
+      -14,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+0.5",
+       "ate": "+2.6",
+       "para": [
+        -1,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      0.6000000000000001,
+      0.3
+     ],
+     "acoes": [
+      {
+       "clip": "nod",
+       "de": "+2.8",
+       "ate": "fim",
+       "expressao": "feliz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 83.2,
+   "fim": 89.5,
+   "capitulo": true,
+   "nota": "agora, o dado que assusta, em Guarulhos, três mil e quatrocentos alunos usavam o fretado,",
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "multidoes": [
+    {
+     "n": 16,
+     "area": [
+      -5,
+      -3,
+      5,
+      0.5
+     ],
+     "acao": "idle",
+     "presets": [
+      "aluno",
+      "aluna",
+      "crianca",
+      "menina",
+      "adolescente"
+     ],
+     "semente": 13
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "contador_dado",
+     "valor": 3400,
+     "unidade": "alunos",
+     "rotulo": "GUARULHOS",
+     "abreviar": false
+    }
+   ]
+  },
+  {
+   "inicio": 89.5,
+   "fim": 96.7,
+   "nota": "depois do corte, só quatrocentos e vinte e quatro continuaram nele, mil duzentos e trinta e quatro ganharam passe, quase metade ficou sem nada,",
+   "ambiente": {
+    "fundo": "cidade"
+   },
+   "elementos": [
+    {
+     "tipo": "grafico",
+     "forma": "barras",
+     "titulo": "GUARULHOS",
+     "dados": [
+      {
+       "rotulo": "ANTES",
+       "valor": 3400
+      },
+      {
+       "rotulo": "FRET.",
+       "valor": 424
+      },
+      {
+       "rotulo": "PASSE",
+       "valor": 1234
+      }
+     ],
+     "pos": [
+      0.5,
+      0.32
+     ],
+     "largura": 0.92,
+     "de": "+0.3"
+    }
+   ]
+  },
+  {
+   "inicio": 96.7,
+   "fim": 98.6,
+   "nota": "quase metade ficou sem nada,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "ponto",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    }
+   ],
+   "multidoes": [
+    {
+     "n": 7,
+     "area": [
+      -3.5,
+      0.3,
+      1.5,
+      2.2
+     ],
+     "acao": "idle",
+     "presets": [
+      "aluno",
+      "aluna",
+      "crianca",
+      "menina"
+     ],
+     "semente": 19
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "erro",
+     "texto": "METADE SEM NADA",
+     "alvo": "ponto"
+    }
+   ],
+   "camera": {
+    "tipo": "travelling",
+    "de": {
+     "pos": [
+      -1,
+      2.6,
+      9.5
+     ],
+     "olha": [
+      -1,
+      1.3,
+      -0.5
+     ]
+    },
+    "para": {
+     "pos": [
+      -1,
+      2.4,
+      8
+     ],
+     "olha": [
+      -1,
+      1.3,
+      -0.5
+     ]
+    }
+   }
+  },
+  {
+   "inicio": 98.6,
+   "fim": 105.6,
+   "nota": "Suzano, Ferraz de Vasconcelos, Ribeirão Pires e Rio Grande da Serra também tiveram alunos afetados,",
+   "ambiente": {
+    "fundo": "centro"
+   },
+   "foco": "mapa",
+   "objetos": [
+    {
+     "id": "mapa",
+     "asset": "totem_informativo",
+     "pos": [
+      -1,
+      -1.5
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "point",
+       "de": "inicio",
+       "ate": "+3"
+      }
+     ],
+     "olhaPara": [
+      {
+       "em": "inicio",
+       "alvo": "mapa"
+      }
+     ]
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "lista",
+     "titulo": "TAMBÉM AFETADAS",
+     "itens": [
+      "SUZANO",
+      "FERRAZ DE VASCONCELOS",
+      "RIBEIRÃO PIRES",
+      "RIO GRANDE DA SERRA"
+     ],
+     "marca": "numero",
+     "revela": [
+      "+0",
+      "+0.7",
+      "+2.7",
+      "+3.9"
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 105.6,
+   "fim": 110.9,
+   "nota": "em julho de dois mil e vinte e seis, foi Piracicaba: quatrocentos alunos pro passe,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "ponto",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus",
+     "pos": [
+      -14,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+2.6",
+       "ate": "fim",
+       "para": [
+        -1,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "multidoes": [
+    {
+     "n": 8,
+     "area": [
+      -3.5,
+      0.3,
+      1.5,
+      2.2
+     ],
+     "acao": "idle",
+     "presets": [
+      "aluno",
+      "aluna",
+      "adolescente",
+      "adolescente_menina"
+     ],
+     "semente": 17
+    }
+   ],
+   "textos": [
+    {
+     "texto": "PIRACICABA: 400 ALUNOS",
+     "estilo": "dado",
+     "de": "+2.8",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 110.9,
+   "fim": 117.1,
+   "nota": "e o estado mantinha convênio com quinhentas e noventa e oito cidades, qualquer uma pode ser a próxima,",
+   "ambiente": {
+    "fundo": "centro"
+   },
+   "objetos": [
+    {
+     "id": "bus1",
+     "asset": "onibus_escolar",
+     "pos": [
+      -20,
+      -4
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+0.0",
+       "ate": "+2.2",
+       "para": [
+        -4,
+        -4
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bus2",
+     "asset": "onibus_escolar",
+     "pos": [
+      -16,
+      -5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+0.3",
+       "ate": "+2.5",
+       "para": [
+        0,
+        -5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bus3",
+     "asset": "onibus_escolar",
+     "pos": [
+      -12,
+      -4
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+0.6",
+       "ate": "+2.8",
+       "para": [
+        4,
+        -4
+       ]
+      }
+     ]
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "contador_dado",
+     "valor": 598,
+     "unidade": "cidades",
+     "rotulo": "COM CONVÊNIO",
+     "abreviar": false
+    }
+   ],
+   "textos": [
+    {
+     "texto": "A PRÓXIMA?",
+     "estilo": "erro",
+     "de": "+4",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 117.1,
+   "fim": 122.3,
+   "capitulo": true,
+   "nota": "então, como acabar com esse fim? Reclamar só no grupo da escola não resolve,",
+   "ambiente": {
+    "fundo": "interior"
+   },
+   "foco": "mae",
+   "personagens": [
+    {
+     "id": "mae",
+     "preset": "mulher",
+     "pos": [
+      -0.5,
+      -1
+     ],
+     "acoes": [
+      {
+       "clip": "think",
+       "de": "inicio",
+       "ate": "+2.4"
+      },
+      {
+       "clip": "phone",
+       "de": "+2.4",
+       "ate": "fim",
+       "expressao": "bravo"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "SÓ RECLAMAR NÃO RESOLVE",
+     "estilo": "erro",
+     "de": "+2.5",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 122.3,
+   "fim": 128.8,
+   "nota": "o jeito certo: peça por escrito, na escola ou na Diretoria de Ensino, uma reavaliação,",
+   "ambiente": {
+    "fundo": "recepcao"
+   },
+   "foco": "mae",
+   "objetos": [
+    {
+     "id": "papel",
+     "asset": "caderno",
+     "pos": [
+      -2,
+      -1
+     ],
+     "escala": 0.6
+    }
+   ],
+   "personagens": [
+    {
+     "id": "mae",
+     "preset": "mulher",
+     "pos": [
+      -2,
+      -0.5
+     ],
+     "giro": 90,
+     "segura": [
+      {
+       "objeto": "papel",
+       "de": "inicio",
+       "ate": "+3.2",
+       "mao": "R"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "give",
+       "de": "+2.4",
+       "ate": "+3.6",
+       "expressao": "determinado"
+      }
+     ]
+    },
+    {
+     "id": "atend",
+     "preset": "atendente",
+     "pos": [
+      0,
+      -0.6
+     ],
+     "giro": -90,
+     "acoes": [
+      {
+       "clip": "read_clipboard",
+       "de": "+3.6",
+       "ate": "fim"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "PEDIDO POR ESCRITO",
+     "estilo": "acerto",
+     "de": "+0.9",
+     "ate": "+4.9"
+    }
+   ]
+  },
+  {
+   "inicio": 128.8,
+   "fim": 134.2,
+   "nota": "mostre no mapa o perigo do caminho: rodovia, mata, rio ou falta de linha,",
+   "ambiente": {
+    "fundo": "campo"
+   },
+   "objetos": [
+    {
+     "id": "rodovia",
+     "asset": "rua_reta",
+     "pos": [
+      -3,
+      0
+     ],
+     "escala": 1.5
+    },
+    {
+     "id": "caminhao",
+     "asset": "caminhao_bau",
+     "pos": [
+      -3,
+      -10
+     ],
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "fim",
+       "para": [
+        -3,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mata",
+     "asset": "arvore_pinheiro",
+     "pos": [
+      2,
+      -3
+     ]
+    },
+    {
+     "id": "mata1",
+     "asset": "arvore_pinheiro",
+     "pos": [
+      3.6,
+      -3.8
+     ]
+    },
+    {
+     "id": "mata2",
+     "asset": "arvore_pinheiro",
+     "pos": [
+      4,
+      -2.3
+     ]
+    },
+    {
+     "id": "rio",
+     "asset": "rio",
+     "pos": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "casa",
+     "asset": "casa_simples",
+     "pos": [
+      7,
+      0
+     ]
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "etiqueta",
+     "texto": "RODOVIA",
+     "ancora": "rodovia",
+     "linha": true,
+     "de": "+2.4"
+    },
+    {
+     "tipo": "etiqueta",
+     "texto": "MATA",
+     "ancora": "mata",
+     "linha": true,
+     "de": "+3.4"
+    },
+    {
+     "tipo": "etiqueta",
+     "texto": "RIO",
+     "ancora": "rio",
+     "linha": true,
+     "de": "+4.1"
+    }
+   ],
+   "camera": {
+    "tipo": "drone"
+   }
+  },
+  {
+   "inicio": 134.2,
+   "fim": 139.0,
+   "nota": "a própria regra do estado mantém o fretado quando existe barreira assim,",
+   "ambiente": {
+    "fundo": "campo",
+    "chao": "terra"
+   },
+   "foco": "bus",
+   "objetos": [
+    {
+     "id": "mata",
+     "asset": "arvore_pinheiro",
+     "pos": [
+      -5,
+      -6
+     ]
+    },
+    {
+     "id": "mata1",
+     "asset": "arvore_pinheiro",
+     "pos": [
+      -3.4,
+      -6.8
+     ]
+    },
+    {
+     "id": "mata2",
+     "asset": "arvore_pinheiro",
+     "pos": [
+      -3,
+      -5.3
+     ]
+    },
+    {
+     "id": "barreira",
+     "asset": "barreira",
+     "pos": [
+      3,
+      -1.5
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -14,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "+2.4",
+       "para": [
+        -1,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "acerto",
+     "texto": "FRETADO MANTIDO",
+     "alvo": "bus"
+    }
+   ]
+  },
+  {
+   "inicio": 139.0,
+   "fim": 145.4,
+   "nota": "se negarem, procure o Conselho Tutelar ou a Promotoria da Infância, eles podem levar o caso à Justiça,",
+   "ambiente": {
+    "fundo": "centro"
+   },
+   "foco": "mae",
+   "objetos": [
+    {
+     "id": "conselho",
+     "asset": "casa_colonial",
+     "pos": [
+      -3,
+      -4.5
+     ],
+     "escala": 0.5
+    },
+    {
+     "id": "promotoria",
+     "asset": "predio_apartamentos",
+     "pos": [
+      3.3,
+      -5
+     ],
+     "escala": 0.4
+    }
+   ],
+   "personagens": [
+    {
+     "id": "mae",
+     "preset": "mulher",
+     "pos": [
+      -1,
+      0
+     ],
+     "giro": 180,
+     "movimentos": [
+      {
+       "de": "+0.8",
+       "ate": "+3",
+       "para": [
+        -2.5,
+        -1.4
+       ],
+       "clip": "walk"
+      },
+      {
+       "de": "+3.2",
+       "ate": "+5.2",
+       "para": [
+        2.5,
+        -1.6
+       ],
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "etiqueta",
+     "texto": "CONSELHO TUTELAR",
+     "ancora": "conselho",
+     "linha": true,
+     "de": "+0.8"
+    },
+    {
+     "tipo": "etiqueta",
+     "texto": "PROMOTORIA",
+     "ancora": "promotoria",
+     "linha": true,
+     "de": "+2.6"
+    }
+   ],
+   "camera": {
+    "tipo": "travelling",
+    "fov": 55,
+    "de": {
+     "pos": [
+      0,
+      4.5,
+      13
+     ],
+     "olha": [
+      0,
+      2.5,
+      -4
+     ]
+    },
+    "para": {
+     "pos": [
+      0,
+      4,
+      11
+     ],
+     "olha": [
+      0,
+      2.5,
+      -4
+     ]
+    }
+   }
+  },
+  {
+   "inicio": 145.4,
+   "fim": 150.9,
+   "nota": "resultado: com o pedido certo, seu filho pode voltar pro ônibus, longe do acostamento,",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "foco": "bus",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -1,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "+4.4",
+       "ate": "fim",
+       "para": [
+        10,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "aluno",
+     "preset": "aluno",
+     "pos": [
+      0.6000000000000001,
+      0.3
+     ],
+     "movimentos": [
+      {
+       "de": "+2.3",
+       "ate": "+3.8",
+       "para": [
+        0.6,
+        -2.5
+       ],
+       "clip": "walk"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "cheer",
+       "de": "inicio",
+       "ate": "+2.2",
+       "expressao": "empolgado"
+      }
+     ],
+     "some": "+3.9"
+    },
+    {
+     "id": "mae",
+     "preset": "mulher",
+     "pos": [
+      1.5,
+      0.3
+     ],
+     "acoes": [
+      {
+       "clip": "wave",
+       "de": "+3.6",
+       "ate": "fim",
+       "expressao": "aliviado"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "DE VOLTA AO ÔNIBUS",
+     "estilo": "acerto",
+     "de": "+2.3",
+     "ate": "fim"
+    }
+   ]
+  },
+  {
+   "inicio": 150.9,
+   "fim": 155.4,
+   "nota": "parabéns, agora você sabe defender o transporte do seu filho.",
+   "ambiente": {
+    "fundo": "bairro"
+   },
+   "objetos": [
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -3,
+      -3.5
+     ],
+     "giro": 90
+    }
+   ],
+   "receitas": [
+    {
+     "receita": "parabens",
+     "quem": "guia",
+     "texto": "PARABÉNS!"
+    }
+   ]
+  },
+  {
+   "inicio": 155.4,
+   "fim": 158.35,
+   "nota": "E na sua cidade, o ônibus escolar ainda passa?",
+   "ambiente": {
+    "fundo": "bairro",
+    "horario": "tarde"
+   },
+   "foco": "guia",
+   "objetos": [
+    {
+     "id": "ponto",
+     "asset": "ponto_onibus",
+     "pos": [
+      -1.5,
+      -1.2
+     ]
+    },
+    {
+     "id": "bus",
+     "asset": "onibus_escolar",
+     "pos": [
+      -12,
+      -3.5
+     ],
+     "giro": 90,
+     "movimentos": [
+      {
+       "de": "inicio",
+       "ate": "fim",
+       "para": [
+        -2,
+        -3.5
+       ]
+      }
+     ]
+    }
+   ],
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "point",
+       "de": "inicio",
+       "ate": "fim"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "NA SUA CIDADE, AINDA PASSA?",
+     "estilo": "pergunta",
+     "de": "inicio",
+     "ate": "fim"
+    }
+   ]
+  }
+ ],
+ "desempenho": {
+  "lotes": false
+ }
+}

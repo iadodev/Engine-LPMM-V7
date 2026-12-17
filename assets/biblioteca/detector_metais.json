@@ -1,0 +1,89 @@
+{
+ "id": "detector_metais",
+ "nome": "Pórtico detector de metais",
+ "categoria": "transporte",
+ "descricao": "Pórtico de aeroporto (passa-se ao longo de Z), 2,2 m de altura, com luzes verde e vermelha no alto",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    2.1,
+    0.5
+   ],
+   "pos": [
+    -0.5,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    2.1,
+    0.5
+   ],
+   "pos": [
+    0.5,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.18,
+    0.22,
+    0.5
+   ],
+   "pos": [
+    0,
+    2.09,
+    0
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    -0.5,
+    2,
+    0.27
+   ],
+   "cor": "#e53935",
+   "brilho": 2
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0.5,
+    2,
+    0.27
+   ],
+   "cor": "#43a047",
+   "brilho": 2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.01,
+    0.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#455a64"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "caixa_presente",
+ "nome": "Caixa de presente",
+ "categoria": "objetos",
+ "descricao": "Caixa de presente com fita, laço e tampa que abre",
+ "cores": {
+  "principal": "#e53935",
+  "fita": "#fdd835"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5",
+   "fita": "#fafafa"
+  },
+  "verde": {
+   "principal": "#43a047",
+   "fita": "#e53935"
+  },
+  "roxa": {
+   "principal": "#8e24aa",
+   "fita": "#ffd54f"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.32,
+    0.4
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.322,
+    0.402
+   ],
+   "cor": "$fita",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.402,
+    0.322,
+    0.06
+   ],
+   "cor": "$fita",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.08,
+    0.42
+   ],
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "cor": "$principal",
+   "nome": "tampa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.062,
+    0.082,
+    0.422
+   ],
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "cor": "$fita",
+   "nome": "tampa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.422,
+    0.082,
+    0.062
+   ],
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "cor": "$fita",
+   "nome": "tampa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "toro",
+   "raio": 0.06,
+   "espessura": 0.016,
+   "lados": 12,
+   "pos": [
+    -0.06,
+    0.42,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    25
+   ],
+   "cor": "$fita",
+   "nome": "tampa"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.06,
+   "espessura": 0.016,
+   "lados": 12,
+   "pos": [
+    0.06,
+    0.42,
+    0
+   ],
+   "giro": [
+    0,
+    0,
+    -25
+   ],
+   "cor": "$fita",
+   "nome": "tampa"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.025,
+   "lados": 8,
+   "pos": [
+    0,
+    0.39,
+    0
+   ],
+   "cor": "$fita",
+   "nome": "tampa"
+  }
+ ]
+}

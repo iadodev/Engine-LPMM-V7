@@ -53,6 +53,22 @@
 //   mesmo quadro, mesmo grao, em qualquer ordem de desenho.
 // - grade da saida: saturacao 1,2, contraste 1,08, vinheta 0,18 (palco).
 //
+// - V7.2 reflexos (SSR, so "versao": 7 no perfil ultra/qualidade maxima;
+//   MM_RUST_SSR=0 desliga, p/ medir):
+//   reflexo em espaco de tela p/ piso liso, pintura de carro, inox e agua,
+//   o mais perto de ray tracing que a CPU (lavapipe) aguenta. O G-buffer do
+//   GTAO (resolucao cheia na maxima) guarda no alfa a forca do reflexo e a
+//   rugosidade (fs_normal: alfa = degrau 0..7 + 8 se metal, fracao = forca;
+//   o GTAO/denoise so leem .rgb, entao V1-V6 nao mudam). Passe fs_ssr em
+//   meia resolucao marcha o raio refletido em espaco de vista (24 passos
+//   crescentes + 5 de refino binario na profundidade cheia), rejeita
+//   acerto em face de costas, borra o acerto pela rugosidade e, se o raio
+//   sai da tela, cai na cor do ceu do domo (sem domo: sem reflexo). Peso =
+//   forca x Fresnel (Schlick, mais forte rasante). fs_ssr_mistura compoe
+//   no HDR em resolucao cheia com a mascara cheia do G-buffer (blend
+//   pre-multiplicado: hdr = reflexo*w + hdr*(1-w)), antes do bloom/bokeh.
+//   O vidro (desenho.rs) fica fora do G-buffer: o SSR ve o que esta atras.
+//
 // Declarado: efeito visual e custo na UHD 620 so o PC do criador mede
 // (aqui nao ha GPU); domo do ceu nao entra no G-buffer/bokeh (no JS ele
 // entra como malha), profundidade do bokeh/GTAO e nearest (o three
@@ -101,8 +117,12 @@ pub struct ConfigPos {
     pub amostras_msaa: u32, // so 1 ou 4 (garantidos sem feature especifica)
     pub gtao: Option<GtaoCfg>,
     pub bloom: Option<BloomCfg>,
+    pub versao: u32,
+    pub reduzir_ao_bruto: bool, // V7 maxima: apenas o alvo de integracao, antes do filtro bilateral
+    pub bloom_em_cores: bool, // V7: V1-V6 com bokeh somam so o vermelho do bloom (saida congelada)
     pub bokeh: bool,
     pub grao: f32,
+    pub ssr: bool, // V7.2: reflexos em espaco de tela (so V7 + maxima)
 }
 
 impl ConfigPos {
@@ -114,7 +134,7 @@ impl ConfigPos {
         let gtao = match &self.gtao {
             Some(g) => format!(
                 "GTAO {} ({} amostras, raio {}, intensidade {})",
-                if g.meia_resolucao { "meia resolucao" } else { "resolucao cheia" },
+                if self.reduzir_ao_bruto { "meia resolucao, reconstrucao cheia" } else if g.meia_resolucao { "meia resolucao" } else { "resolucao cheia" },
                 g.amostras,
                 GTAO_RAIO,
                 GTAO_INTENSIDADE
@@ -129,7 +149,7 @@ impl ConfigPos {
             None => "sem bloom".to_string(),
         };
         format!(
-            "pos do palco: qualidade {} (perfil {}), MSAA {}x, {gtao}, {bloom}, {}, {}",
+            "pos do palco: qualidade {} (perfil {}), MSAA {}x, {gtao}, {bloom}, {}, {}{}",
             self.qualidade,
             self.perfil.as_deref().unwrap_or("nenhum"),
             self.amostras_msaa,
@@ -139,6 +159,7 @@ impl ConfigPos {
             } else {
                 "sem grao".to_string()
             },
+            if self.ssr { ", reflexos SSR (V7.2)" } else { "" },
         )
     }
 }
@@ -181,13 +202,17 @@ pub fn config_do_manifesto(manifesto: &Valor) -> ConfigPos {
     // 4 aqui: [1, 4] e o que o WebGPU garante p/ Rgba16Float sem a
     // feature de formatos do adaptador (ver cabecalho).
     let amostras_msaa = if qualidade == "basica" && !antialias { 1 } else { 4 };
+    let versao = sb
+        .and_then(|s| s.get("versao"))
+        .and_then(|v| v.as_numero())
+        .unwrap_or(0.0);
     let (gtao, bloom) = if qualidade == "alta" || qualidade == "maxima" {
         let meia = qualidade == "alta";
         let com_perfil = perfil.is_some();
         (
             Some(GtaoCfg {
                 meia_resolucao: meia,
-                amostras: if meia { 10 } else { 16 },
+                amostras: if meia { 10 } else if versao >= 7.0 { 9 } else { 16 },
             }),
             Some(BloomCfg {
                 forca: if com_perfil { 0.14 } else { 0.1 },
@@ -214,12 +239,21 @@ pub fn config_do_manifesto(manifesto: &Valor) -> ConfigPos {
         .filter(|g| g.is_finite())
         .map(|g| g.clamp(0.0, 1.0) as f32)
         .unwrap_or(0.0);
+    // V7.2: SSR so na V7 com qualidade maxima (G-buffer em resolucao
+    // cheia); V1-V6 e os outros perfis seguem sem o passe
+    let ssr = qualidade == "maxima"
+        && versao >= 7.0
+        && std::env::var("MM_RUST_SSR").map(|v| v.trim() != "0").unwrap_or(true);
     ConfigPos {
+        ssr,
         qualidade,
         perfil,
         amostras_msaa,
         gtao,
         bloom,
+        versao: versao as u32,
+        reduzir_ao_bruto: versao >= 7.0 && qualidade == "maxima",
+        bloom_em_cores: versao >= 7.0,
         // palco.js: o bokeh so existe dentro do composer (nao na basica)
         bokeh: qualidade != "basica" && profundidade,
         grao,
@@ -401,8 +435,8 @@ fn vs_fs(@builtin(vertex_index) indice: u32) -> SaidaFs {
 // override como no three (sem corte, sem alfa, frente apenas no pipeline).
 const SHADER_CENA_POS: &str = r#"
 struct CenaPos {
-    view_proj: mat4x4<f32>,
-    direita: vec4<f32>,
+    view_proj: mat4x4<f32>, // relativa: multiplica (mundo - camera)
+    direita: vec4<f32>, // w dos tres vetores: posicao da camera (x, y, z)
     cima: vec4<f32>,
     frente: vec4<f32>,
 };
@@ -417,6 +451,9 @@ struct PorDesenho {
     plano_corte: vec4<f32>,
     uv_transform: vec4<f32>,
     material_extra: vec4<f32>,
+    vento_a: vec4<f32>,
+    vento_b: vec4<f32>, // w: V7.2 reflexo pedido (userData.reflexo; < 0 = automatico)
+    ponto: vec4<f32>,
 };
 @group(1) @binding(0) var<uniform> d: PorDesenho;
 @group(2) @binding(0) var<storage, read> ossos: array<mat4x4<f32>>;
@@ -464,16 +501,33 @@ fn vs_cena(e: Entrada) -> SaidaCena {
     }
     let mundo = d.modelo * instancia * vec4<f32>(pos_local, 1.0);
     var s: SaidaCena;
-    s.clip = c.view_proj * mundo;
+    s.clip = c.view_proj * vec4<f32>(mundo.xyz - vec3<f32>(c.direita.w, c.cima.w, c.frente.w), 1.0);
     s.normal_mundo = normal_para_mundo(d.modelo * instancia, normal_local);
     return s;
+}
+// V7.2 forca do reflexo SSR (0..1): pedida (userData.reflexo) ou pela
+// rugosidade/metal do material; piso (normal p/ cima) ganha um brilho
+// rasante mesmo semi-fosco (madeira encerada, porcelanato).
+fn forca_reflexo(n: vec3<f32>) -> f32 {
+    if (d.vento_b.w >= 0.0) { return clamp(d.vento_b.w, 0.0, 1.0); }
+    if (d.ponto.x > 0.5 || d.emissivo.w < 0.5) { return 0.0; }
+    let r = d.material_extra.x;
+    let m = d.material_extra.y;
+    var f = 0.85 * (1.0 - smoothstep(0.1, 0.5, r));
+    f = max(f, m * (1.0 - smoothstep(0.25, 0.65, r)));
+    if (n.y > 0.85 && m < 0.5) { f = max(f, 0.45 * (1.0 - smoothstep(0.55, 0.95, r))); }
+    return f;
 }
 @fragment
 fn fs_normal(s: SaidaCena) -> @location(0) vec4<f32> {
     // MeshNormalMaterial do three: normal de vista empacotada em [0,1]
     let n = normalize(s.normal_mundo);
     let vista = vec3<f32>(dot(n, c.direita.xyz), dot(n, c.cima.xyz), -dot(n, c.frente.xyz));
-    return vec4<f32>(normalize(vista) * 0.5 + 0.5, 1.0);
+    // alfa (so o SSR le): inteiro = degrau de rugosidade 0..7 + 8 se
+    // metalico (o reflexo do metal toma a cor dele); fracao = forca 0..0,99
+    let degrau = floor(clamp(d.material_extra.x, 0.0, 1.0) * 7.0 + 0.5)
+        + select(0.0, 8.0, d.material_extra.y >= 0.5);
+    return vec4<f32>(normalize(vista) * 0.5 + 0.5, degrau + min(forca_reflexo(n), 0.99));
 }
 @fragment
 fn fs_profundidade(s: SaidaCena) {
@@ -591,6 +645,10 @@ fn fs_gtao(s: SaidaFs) -> @location(0) vec4<f32> {{
         ao += nx * nxb + ny * nyb;
     }}
     ao = pow(clamp(ao / f32(DIRECOES), 0.0, 1.0), u.params2.x);
+    // near de 15 mm (V7.4): o erro da profundidade cresce com z2/near e passa
+    // de 1 cm aos 50 m; dali em diante o AO e ruido (mar e mata pretos ao
+    // longe). Some entre 30 e 70 m; V1-V6 (near maior) nao mudam.
+    if (u.proj.z < 0.1) {{ ao = mix(ao, 1.0, smoothstep(30.0, 70.0, -pos_vista.z)); }}
     return vec4<f32>(vec3<f32>(ao), 1.0);
 }}
 "#
@@ -689,6 +747,11 @@ struct UniformeMistura { params: vec4<f32> }; // x: intensidade
 fn fs_mistura_ao(s: SaidaFs) -> @location(0) vec4<f32> {
     let ao = textureSampleLevel(t_ao, amostragem, s.uv, 0.0);
     return vec4<f32>(mix(vec3<f32>(1.0), ao.rrr, u.params.x), ao.a);
+}
+// soma do bloom no HDR: copia as 3 cores (o AO acima so tem o vermelho)
+@fragment
+fn fs_copia(s: SaidaFs) -> @location(0) vec4<f32> {
+    return textureSampleLevel(t_ao, amostragem, s.uv, 0.0);
 }
 "#;
 
@@ -822,6 +885,146 @@ fn fs_bokeh(s: SaidaFs) -> @location(0) vec4<f32> {{
     )
 }
 
+// V7.2 SSR (ver cabecalho): reflexo em meia resolucao + mistura cheia.
+const SHADER_SSR: &str = r#"
+struct UniformeSsr {
+    proj: vec4<f32>,      // x: tan(fov/2), y: aspecto, z: near, w: far
+    resolucao: vec4<f32>, // xy: tamanho do G-buffer (cheio), zw: 1/tamanho
+    direita: vec4<f32>,   // base da camera no mundo (reflexo do ceu)
+    cima: vec4<f32>,
+    frente: vec4<f32>,
+    topo: vec4<f32>,      // ceu do domo (linear), w: 1 tem ceu
+    horizonte: vec4<f32>,
+};
+@group(0) @binding(0) var<uniform> u: UniformeSsr;
+@group(0) @binding(1) var t_cor: texture_2d<f32>;
+@group(0) @binding(2) var t_normal: texture_2d<f32>;
+@group(0) @binding(3) var t_profundidade: texture_depth_2d;
+@group(0) @binding(4) var amostragem: sampler;
+const PASSOS: i32 = 24;
+const REFINO: i32 = 5;
+
+fn view_z(profundidade: f32) -> f32 {
+    return -u.proj.z * u.proj.w / (profundidade * (u.proj.z - u.proj.w) + u.proj.w);
+}
+fn posicao_vista(uv: vec2<f32>, profundidade: f32) -> vec3<f32> {
+    let z = view_z(profundidade);
+    let ndc = vec2<f32>(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0);
+    return vec3<f32>(ndc.x * u.proj.x * u.proj.y * -z, ndc.y * u.proj.x * -z, z);
+}
+fn uv_da_vista(p: vec3<f32>) -> vec2<f32> {
+    let ndc = vec2<f32>(p.x / (u.proj.x * u.proj.y * -p.z), p.y / (u.proj.x * -p.z));
+    return vec2<f32>(ndc.x * 0.5 + 0.5, 0.5 - ndc.y * 0.5);
+}
+fn pixel_de(uv: vec2<f32>) -> vec2<i32> {
+    let tamanho = vec2<i32>(u.resolucao.xy);
+    return clamp(vec2<i32>(uv * u.resolucao.xy), vec2<i32>(0), tamanho - 1);
+}
+fn z_cena(uv: vec2<f32>) -> f32 {
+    return view_z(textureLoad(t_profundidade, pixel_de(uv), 0));
+}
+// mesmo degrade do domo (fs_fundo do desenho.rs) + chao escurecido
+fn ceu(dir: vec3<f32>) -> vec3<f32> {
+    let h = dir.y;
+    let alto = mix(u.horizonte.rgb, u.topo.rgb, pow(clamp(h, 0.0, 1.0), 0.5));
+    let baixo = u.horizonte.rgb * mix(0.55, 0.3, smoothstep(0.0, 0.5, -h));
+    return mix(baixo, alto, smoothstep(-0.04, 0.02, h));
+}
+
+@fragment
+fn fs_ssr(s: SaidaFs) -> @location(0) vec4<f32> {
+    let pixel = pixel_de(s.uv);
+    let prof = textureLoad(t_profundidade, pixel, 0);
+    if (prof >= 1.0) { return vec4<f32>(0.0); }
+    let gb = textureLoad(t_normal, pixel, 0);
+    let forca = fract(gb.a);
+    if (forca < 0.01) { return vec4<f32>(0.0); }
+    let inteiro = floor(gb.a);
+    let metalico = inteiro >= 7.5;
+    let rugosidade = (inteiro - select(0.0, 8.0, metalico)) / 7.0;
+    let p = posicao_vista(s.uv, prof);
+    let n = normalize(gb.rgb * 2.0 - 1.0);
+    let v = normalize(p);
+    let r = normalize(reflect(v, n));
+    let cos_v = clamp(dot(-v, n), 0.0, 1.0);
+    let fresnel = pow(1.0 - cos_v, 4.0);
+    let peso = forca * (0.12 + 0.88 * fresnel);
+    // marcha: passo cresce com a distancia (cenas grandes e cômodos)
+    let dist = -p.z;
+    var passo = max(0.04, dist * 0.035);
+    var raio = p + n * (0.01 + dist * 0.002);
+    var anterior = raio;
+    var acertou = false;
+    var i_acerto = 0;
+    for (var i = 0; i < PASSOS; i++) {
+        anterior = raio;
+        raio += r * passo;
+        if (raio.z > -u.proj.z) { break; }
+        let uv = uv_da_vista(raio);
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { break; }
+        let delta = z_cena(uv) - raio.z;
+        if (delta > 0.0 && delta < max(0.25, passo * 2.5)) {
+            acertou = true;
+            i_acerto = i;
+            break;
+        }
+        passo *= 1.15;
+    }
+    var confianca = 0.0;
+    var cor_acerto = vec3<f32>(0.0);
+    if (acertou) {
+        // refino binario entre o ultimo passo livre e o acerto
+        var a = anterior;
+        var b = raio;
+        for (var k = 0; k < REFINO; k++) {
+            let meio = (a + b) * 0.5;
+            if (z_cena(uv_da_vista(meio)) - meio.z > 0.0) { b = meio; } else { a = meio; }
+        }
+        let uv = uv_da_vista(b);
+        // face de costas (o raio entrou por tras de um objeto): a cor la
+        // e a do outro lado — descarta
+        let n_acerto = normalize(textureLoad(t_normal, pixel_de(uv), 0).rgb * 2.0 - 1.0);
+        if (dot(n_acerto, r) < 0.25) {
+            let borda = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
+            confianca = smoothstep(0.0, 0.06, borda)
+                * (1.0 - f32(i_acerto) / f32(PASSOS))
+                * smoothstep(-0.2, 0.15, -r.z + 0.35);
+            // borrao pela rugosidade (4 amostras em volta do acerto)
+            let raio_px = (1.0 + rugosidade * 10.0) * u.resolucao.zw;
+            cor_acerto = (textureSampleLevel(t_cor, amostragem, uv + vec2<f32>(raio_px.x, raio_px.y * 0.5), 0.0).rgb
+                + textureSampleLevel(t_cor, amostragem, uv - vec2<f32>(raio_px.x, raio_px.y * 0.5), 0.0).rgb
+                + textureSampleLevel(t_cor, amostragem, uv + vec2<f32>(-raio_px.x * 0.5, raio_px.y), 0.0).rgb
+                + textureSampleLevel(t_cor, amostragem, uv + vec2<f32>(raio_px.x * 0.5, -raio_px.y), 0.0).rgb) * 0.25;
+        }
+    }
+    // raio que saiu da tela (ou acerto fraco): ceu do domo, se houver
+    let dir_mundo = normalize(u.direita.xyz * r.x + u.cima.xyz * r.y - u.frente.xyz * r.z);
+    let tem_ceu = u.topo.w;
+    let cobertura = confianca + (1.0 - confianca) * tem_ceu;
+    if (cobertura <= 0.001) { return vec4<f32>(0.0); }
+    var cor = (cor_acerto * confianca + ceu(dir_mundo) * (1.0 - confianca) * tem_ceu) / cobertura;
+    if (metalico) {
+        // metal: F0 = albedo — o reflexo toma a cor da propria superficie
+        let propria = textureSampleLevel(t_cor, amostragem, s.uv, 0.0).rgb;
+        let tinta = propria / max(max(propria.r, max(propria.g, propria.b)), 0.001);
+        cor *= mix(vec3<f32>(1.0), tinta, 0.85);
+    }
+    let w = clamp(peso * cobertura, 0.0, 0.95);
+    return vec4<f32>(cor * w, w);
+}
+
+@group(0) @binding(5) var t_ssr: texture_2d<f32>;
+@fragment
+fn fs_ssr_mistura(s: SaidaFs) -> @location(0) vec4<f32> {
+    // mascara em resolucao cheia: o reflexo (meia) nao vaza da borda
+    let pixel = pixel_de(s.uv);
+    if (textureLoad(t_profundidade, pixel, 0) >= 1.0 || fract(textureLoad(t_normal, pixel, 0).a) < 0.01) {
+        discard;
+    }
+    return textureSampleLevel(t_ssr, amostragem, s.uv, 0.0);
+}
+"#;
+
 // Saida do palco: ACES (exposicao 0,88) -> sRGB -> grade -> grao.
 // Mesma conta do OutputPass+GRADE do palco.js (e do shader do desenho.rs).
 const SHADER_SAIDA: &str = r#"
@@ -892,6 +1095,23 @@ pub struct ParamsQuadro {
     pub aspecto: f32,
     pub semente_grao: u32, // funcao pura de cena/quadro
     pub exposicao: f32,    // toneMappingExposure da cena (0,88 dia, 0,72 noite)
+    // V7.2 SSR: base da camera (direita, cima, frente) e ceu do domo
+    // (topo, horizonte; None sem domo) p/ o raio que sai da tela
+    pub base_camera: [[f32; 3]; 3],
+    pub ceu: Option<([f32; 3], [f32; 3])>,
+}
+
+// V7.2 SSR: alvo de meia resolucao, layouts/pipelines e grupos reusados
+// (dois layouts: o passe nao pode amostrar o alvo que escreve — o SSR
+// le o HDR e escreve o alvo; a mistura le o alvo e escreve o HDR)
+struct Ssr {
+    alvo: Alvo,
+    layout: wgpu::BindGroupLayout,
+    layout_mistura: wgpu::BindGroupLayout,
+    pipeline: wgpu::RenderPipeline,
+    pipeline_mistura: wgpu::RenderPipeline,
+    uniforme: Option<(wgpu::Buffer, wgpu::BindGroup)>,
+    grupo_mistura: Option<wgpu::BindGroup>,
 }
 
 type Alvo = (wgpu::Texture, wgpu::TextureView);
@@ -1234,6 +1454,7 @@ pub struct Pos {
     // bokeh
     bokeh_profundidade: Option<Alvo>,
     bokeh_cor: Option<Alvo>,
+    copia_bokeh: bool,
     // layouts/pipelines
     layout_cena: wgpu::BindGroupLayout,
     layout_fs1: wgpu::BindGroupLayout,
@@ -1274,6 +1495,7 @@ pub struct Pos {
     uniforme_denoise: Option<(wgpu::Buffer, wgpu::BindGroup)>,
     uniforme_bokeh: Option<(wgpu::Buffer, wgpu::BindGroup)>,
     uniforme_saida: Option<(wgpu::Buffer, wgpu::BindGroup)>,
+    ssr: Option<Ssr>, // V7.2 (so com config.ssr e G-buffer cheio)
 }
 
 /// Buffer uniforme reutilizado: na primeira vez cria buffer+grupo com
@@ -1416,6 +1638,11 @@ impl Pos {
             None
         };
 
+        // V7.2 otimização: com G-buffer em resolução cheia (maxima/ultra) e bokeh, a profundidade do bokeh
+        // nasce de uma cópia da profundidade do G-buffer + só os desenhos semAO (ver profundidade_bokeh_copiada)
+        let copia_bokeh = config.bokeh
+            && config.gtao.as_ref().map_or(false, |g| tamanho_gtao(largura, altura, g.meia_resolucao) == (largura, altura))
+            && std::env::var("MM_RUST_BOKEH_REDESENHO").as_deref() != Ok("1");
         // ----- GTAO -----
         let (mut gbuffer_normal, mut gbuffer_profundidade) = (None, None);
         let (mut ao, mut ao_denoise) = (None, None);
@@ -1433,13 +1660,18 @@ impl Pos {
             ));
             gbuffer_profundidade = Some(criar_alvo(
                 device, "pos-gbuffer-profundidade", aw, ah,
-                wgpu::TextureFormat::Depth32Float, 1, uso_alvo,
+                wgpu::TextureFormat::Depth32Float, 1,
+                if copia_bokeh { uso_alvo | wgpu::TextureUsages::COPY_SRC } else { uso_alvo },
             ));
             // AO e cinza (vec3(ao), a=1): R16Float guarda o mesmo half
             // com 1/4 do trafego de escrita/leitura (denoise amostra 17x);
             // quem le usa .rrr (mesmo vec3, alfa amostrado segue 1)
+            // O shader acessa profundidade e normais pelas UVs do G-buffer.
+            // So a integral de horizontes roda na grade menor. O filtro usa
+            // geometria cheia e reconstrói por UV com amostragem linear.
+            let (iw, ih) = tamanho_gtao(aw, ah, config.reduzir_ao_bruto);
             ao = Some(criar_alvo(
-                device, "pos-ao", aw, ah,
+                device, "pos-ao", iw, ih,
                 wgpu::TextureFormat::R16Float, 1, uso_alvo,
             ));
             ao_denoise = Some(criar_alvo(
@@ -1540,6 +1772,65 @@ impl Pos {
             ));
         }
 
+        // ----- V7.2 SSR (meia resolucao; precisa do G-buffer cheio) -----
+        let ssr = match (&config.gtao, config.ssr) {
+            (Some(g), true) if !g.meia_resolucao => {
+                let alvo = criar_alvo(
+                    device, "pos-ssr", (largura / 2).max(1), (altura / 2).max(1),
+                    wgpu::TextureFormat::Rgba16Float, 1, uso_alvo,
+                );
+                let layout_ssr = layout(
+                    device,
+                    "pos-ssr",
+                    &[
+                        entrada_uniforme(0),
+                        entrada_textura(1, false),
+                        entrada_textura(2, false),
+                        entrada_textura(3, true),
+                        entrada_amostragem(4),
+                    ],
+                );
+                let layout_mistura = layout(
+                    device,
+                    "pos-ssr-mistura",
+                    &[
+                        entrada_uniforme(0),
+                        entrada_textura(2, false),
+                        entrada_textura(3, true),
+                        entrada_amostragem(4),
+                        entrada_textura(5, false),
+                    ],
+                );
+                let modulo_ssr = modulo(device, "pos-ssr", format!("{VS_FS}{SHADER_SSR}"));
+                let pipeline = pipeline_fs(
+                    device, "pos-ssr", &layout_ssr, &modulo_ssr,
+                    "fs_ssr", wgpu::TextureFormat::Rgba16Float, None,
+                );
+                // pre-multiplicado: hdr = reflexo*w + hdr*(1-w); alfa do HDR fica
+                let blend_reflexo = wgpu::BlendState {
+                    color: wgpu::BlendComponent {
+                        src_factor: wgpu::BlendFactor::One,
+                        dst_factor: wgpu::BlendFactor::OneMinusSrcAlpha,
+                        operation: wgpu::BlendOperation::Add,
+                    },
+                    alpha: wgpu::BlendComponent {
+                        src_factor: wgpu::BlendFactor::Zero,
+                        dst_factor: wgpu::BlendFactor::One,
+                        operation: wgpu::BlendOperation::Add,
+                    },
+                };
+                let pipeline_mistura = pipeline_fs(
+                    device, "pos-ssr-mistura", &layout_mistura, &modulo_ssr,
+                    "fs_ssr_mistura", wgpu::TextureFormat::Rgba16Float, Some(blend_reflexo),
+                );
+                Some(Ssr {
+                    alvo, layout: layout_ssr, layout_mistura, pipeline, pipeline_mistura,
+                    uniforme: None, grupo_mistura: None,
+                })
+            }
+            _ => None,
+        };
+
         // ----- bloom -----
         let mut bloom_claro = None;
         let mut bloom_horizontal = Vec::new();
@@ -1616,13 +1907,13 @@ impl Pos {
                     operation: wgpu::BlendOperation::Add,
                 },
             };
-            // reusa o shader de mistura com intensidade 1 (copia a textura)
             let modulo_copia = modulo(
                 device, "pos-bloom-aditivo", format!("{VS_FS}{SHADER_MISTURA_AO}"),
             );
             pipeline_aditivo = Some(pipeline_fs(
                 device, "pos-bloom-aditivo", &layout_fs1, &modulo_copia,
-                "fs_mistura_ao", wgpu::TextureFormat::Rgba16Float, Some(blend_aditivo),
+                if config.bloom_em_cores { "fs_copia" } else { "fs_mistura_ao" },
+                wgpu::TextureFormat::Rgba16Float, Some(blend_aditivo),
             ));
         }
 
@@ -1633,12 +1924,19 @@ impl Pos {
         if config.bokeh {
             bokeh_profundidade = Some(criar_alvo(
                 device, "pos-bokeh-profundidade", largura, altura,
-                wgpu::TextureFormat::Depth32Float, 1, uso_alvo,
+                wgpu::TextureFormat::Depth32Float, 1,
+                if copia_bokeh { uso_alvo | wgpu::TextureUsages::COPY_DST } else { uso_alvo },
             ));
-            bokeh_cor = Some(criar_alvo(
-                device, "pos-bokeh-cor", largura, altura,
-                wgpu::TextureFormat::Rgba16Float, 1, uso_alvo,
-            ));
+            // A ultima leitura de normais e no SSR, antes de escrever a cor
+            // do bokeh. Reusar a textura RGBA16F economiza 8 bytes por pixel.
+            bokeh_cor = if config.reduzir_ao_bruto && tamanho_ao == (largura, altura) {
+                gbuffer_normal.clone()
+            } else {
+                Some(criar_alvo(
+                    device, "pos-bokeh-cor", largura, altura,
+                    wgpu::TextureFormat::Rgba16Float, 1, uso_alvo,
+                ))
+            };
             layout_bokeh = Some(layout(
                 device,
                 "pos-bokeh",
@@ -1704,6 +2002,7 @@ impl Pos {
             tamanhos_bloom: tamanhos,
             bokeh_profundidade,
             bokeh_cor,
+            copia_bokeh,
             layout_cena,
             layout_fs1,
             layout_gtao,
@@ -1734,6 +2033,7 @@ impl Pos {
             uniforme_denoise: None,
             uniforme_bokeh: None,
             uniforme_saida: None,
+            ssr,
         }
     }
 
@@ -1783,23 +2083,39 @@ impl Pos {
         }
     }
 
+    /// V7.2 otimização: (profundidade do G-buffer, profundidade do bokeh) quando a do bokeh pode nascer de uma
+    /// cópia da do G-buffer. Os dois passes usam o mesmo vs_cena/estado (Less, clear 1.0, frente, mesmo tamanho):
+    /// a profundidade final de cada pixel é o mínimo dos fragmentos, que não depende da ordem; o G-buffer já tem
+    /// todos os desenhos menos os semAO, então copiar e desenhar só os semAO por cima dá os mesmos bits.
+    /// MM_RUST_BOKEH_REDESENHO=1 volta ao redesenho completo (referência do teste de saída idêntica).
+    pub fn profundidade_bokeh_copiada(&self) -> Option<(&wgpu::Texture, &wgpu::Texture)> {
+        if !self.copia_bokeh {
+            return None;
+        }
+        match (&self.gbuffer_profundidade, &self.bokeh_profundidade) {
+            (Some(g), Some(b)) if self.tamanho_ao == (self.largura, self.altura) => Some((&g.0, &b.0)),
+            _ => None,
+        }
+    }
+
     pub fn vista_profundidade_bokeh(&self) -> Option<&wgpu::TextureView> {
         self.bokeh_profundidade.as_ref().map(|alvo| &alvo.1)
     }
 
-    /// Grupo 0 dos passes de cena do pos (viewProj + base da camera).
+    /// Grupo 0 dos passes de cena do pos (viewProj relativa + base e posicao da camera).
     pub fn grupo_cena(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         view_proj: &[f32; 16],
+        posicao: [f64; 3],
         direita: [f64; 3],
         cima: [f64; 3],
         frente: [f64; 3],
     ) -> wgpu::BindGroup {
         let mut dados: Vec<f32> = view_proj.to_vec();
-        for vetor in [direita, cima, frente] {
-            dados.extend_from_slice(&[vetor[0] as f32, vetor[1] as f32, vetor[2] as f32, 0.0]);
+        for (vetor, w) in [direita, cima, frente].iter().zip(posicao) {
+            dados.extend_from_slice(&[vetor[0] as f32, vetor[1] as f32, vetor[2] as f32, w as f32]);
         }
         let layout = self.layout_cena.clone();
         uniforme_reutilizado(
@@ -2047,6 +2363,70 @@ impl Pos {
             marcos.fechar(encoder, "denoise");
         }
         marcos.fechar(encoder, "gtao"); // mistura do AO (vazia se fundida)
+
+        // ----- V7.2 SSR: reflexo (meia) + mistura no HDR (cheia) -----
+        // (o tempo entra no segmento do bloom: nao ha rotulo proprio)
+        if let (Some(ssr), Some(vista_normal), Some(vista_profundidade)) = (
+            self.ssr.as_mut(),
+            self.gbuffer_normal.as_ref().map(|a| a.1.clone()),
+            self.gbuffer_profundidade.as_ref().map(|a| a.1.clone()),
+        ) {
+            let [direita, cima, frente] = params.base_camera;
+            let (topo, horizonte, tem_ceu) = match params.ceu {
+                Some((t, h)) => (t, h, 1.0),
+                None => ([0.0; 3], [0.0; 3], 0.0),
+            };
+            let dados = bytes_f32(&[
+                proj[0], proj[1], proj[2], proj[3],
+                self.largura as f32, self.altura as f32,
+                1.0 / self.largura as f32, 1.0 / self.altura as f32,
+                direita[0], direita[1], direita[2], 0.0,
+                cima[0], cima[1], cima[2], 0.0,
+                frente[0], frente[1], frente[2], 0.0,
+                topo[0], topo[1], topo[2], tem_ceu,
+                horizonte[0], horizonte[1], horizonte[2], 0.0,
+            ]);
+            let layout_ssr = &ssr.layout;
+            let vista_ssr = ssr.alvo.1.clone();
+            let amostragem = self.amostragem_linear.clone();
+            let hdr_ssr = hdr.clone();
+            let grupo_ssr = uniforme_reutilizado(
+                &mut ssr.uniforme, device, queue, &dados,
+                |buffer| grupo(
+                    device,
+                    layout_ssr,
+                    vec![
+                        entrada_buffer(0, buffer),
+                        entrada_vista(1, &hdr_ssr),
+                        entrada_vista(2, &vista_normal),
+                        entrada_vista(3, &vista_profundidade),
+                        entrada_sampler(4, &amostragem),
+                    ],
+                ),
+            );
+            if ssr.grupo_mistura.is_none() {
+                let buffer = &ssr.uniforme.as_ref().unwrap().0;
+                ssr.grupo_mistura = Some(grupo(
+                    device,
+                    &ssr.layout_mistura,
+                    vec![
+                        entrada_buffer(0, buffer),
+                        entrada_vista(2, &vista_normal),
+                        entrada_vista(3, &vista_profundidade),
+                        entrada_sampler(4, &amostragem),
+                        entrada_vista(5, &vista_ssr),
+                    ],
+                ));
+            }
+            passe_fs(
+                encoder, "pos-ssr", &ssr.alvo.1,
+                wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT), &ssr.pipeline, &grupo_ssr,
+            );
+            passe_fs(
+                encoder, "pos-ssr-mistura", &hdr,
+                wgpu::LoadOp::Load, &ssr.pipeline_mistura, ssr.grupo_mistura.as_ref().unwrap(),
+            );
+        }
 
         // ----- bloom -----
         if let (Some(_bloom), Some(pipeline_claro), Some(pipeline_blur)) = (
@@ -2351,6 +2731,39 @@ mod testes {
     }
 
     #[test]
+    fn ssr_so_no_v7_ultra() {
+        // V7.2: reflexos em espaco de tela so em pacote V7 com qualidade
+        // maxima; V1-V6 (e V7 fora do ultra) seguem sem o passe
+        if std::env::var("MM_RUST_SSR").as_deref() == Ok("0") {
+            return;
+        }
+        assert!(config(r#"{"storyboard":{"versao":7,"perfil":"ultra"}}"#).ssr);
+        assert!(!config(r#"{"storyboard":{"versao":6,"perfil":"ultra"}}"#).ssr);
+        // soma do bloom com bokeh: em cores na V7, V1-V6 congeladas
+        assert!(config(r#"{"storyboard":{"versao":7,"perfil":"ultra"}}"#).bloom_em_cores);
+        assert!(!config(r#"{"storyboard":{"versao":6,"perfil":"ultra"}}"#).bloom_em_cores);
+        assert!(SHADER_MISTURA_AO.contains("return textureSampleLevel(t_ao, amostragem, s.uv, 0.0);"));
+        assert!(!config(r#"{"storyboard":{"versao":5,"perfil":"ultra"}}"#).ssr);
+        assert!(!config(r#"{"storyboard":{"perfil":"ultra"}}"#).ssr);
+        assert!(!config(r#"{"storyboard":{"versao":7,"perfil":"alto"}}"#).ssr);
+        assert!(!config(r#"{"storyboard":{"versao":7,"qualidade":"alta"}}"#).ssr);
+        assert!(config(r#"{"storyboard":{"versao":7,"qualidade":"maxima"}}"#).ssr);
+        assert!(!config(r#"{"storyboard":{"versao":6,"perfil":"ultra"}}"#)
+            .resumo()
+            .contains("SSR"));
+    }
+
+    #[test]
+    fn ao_v74_reduz_so_integracao() {
+        let c = config(r#"{"storyboard":{"versao":7,"perfil":"ultra"}}"#);
+        assert!(c.reduzir_ao_bruto);
+        assert_eq!(c.gtao.as_ref().unwrap().amostras, 9);
+        assert!(!c.gtao.unwrap().meia_resolucao);
+        assert!(!config(r#"{"storyboard":{"versao":6,"perfil":"ultra"}}"#).reduzir_ao_bruto);
+        assert!(!config(r#"{"storyboard":{"versao":7,"perfil":"alto"}}"#).reduzir_ao_bruto);
+    }
+
+    #[test]
     fn amostras_msaa_so_1_ou_4_sem_feature_especifica() {
         // sem TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES no device, o
         // WebGPU so garante [1, 4] p/ Rgba16Float: nenhuma combinacao
@@ -2499,6 +2912,7 @@ mod testes {
             ("saida", format!("{VS_FS}{SHADER_SAIDA}")),
             ("saida-fundida", format!("{VS_FS}{}", shader_saida_fundida())),
             ("bloom-claro-fundido", format!("{VS_FS}{}", shader_claro_fundido())),
+            ("ssr", format!("{VS_FS}{SHADER_SSR}")),
         ];
         for (nome, fonte) in fontes {
             let modulo = wgpu::naga::front::wgsl::parse_str(&fonte)

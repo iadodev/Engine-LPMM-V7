@@ -1,0 +1,256 @@
+{
+ "id": "cesta_compras",
+ "nome": "Cesta de compras",
+ "categoria": "interior",
+ "descricao": "Cesta de mercado de plástico vazada, com duas alças",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#1e88e5"
+  },
+  "verde": {
+   "principal": "#43a047"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.02,
+    0.28
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.22,
+    0.015
+   ],
+   "pos": [
+    -0.2,
+    0.02,
+    0.1325
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 11,
+    "passo": [
+     0.04,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.22,
+    0.015
+   ],
+   "pos": [
+    -0.2,
+    0.02,
+    -0.1325
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 11,
+    "passo": [
+     0.04,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.015,
+    0.22,
+    0.02
+   ],
+   "pos": [
+    -0.2025,
+    0.02,
+    -0.12
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     0,
+     0,
+     0.04
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.015,
+    0.22,
+    0.02
+   ],
+   "pos": [
+    0.2025,
+    0.02,
+    -0.12
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     0,
+     0,
+     0.04
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.025,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.1,
+    0.14
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.115,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.025,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.1,
+    -0.14
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.115,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.025,
+    0.3
+   ],
+   "pos": [
+    -0.21,
+    0.1,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.115,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.025,
+    0.3
+   ],
+   "pos": [
+    0.21,
+    0.1,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0.115,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "toro",
+   "raio": 0.2,
+   "espessura": 0.012,
+   "arco": 180,
+   "lados": 14,
+   "pos": [
+    0,
+    0.24,
+    0.06
+   ],
+   "cor": "#212121",
+   "nome": "alcas"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.2,
+   "espessura": 0.012,
+   "arco": 180,
+   "lados": 14,
+   "pos": [
+    0,
+    0.24,
+    -0.06
+   ],
+   "cor": "#212121",
+   "nome": "alcas"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    0.05,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.15,
+    0.147
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  }
+ ]
+}

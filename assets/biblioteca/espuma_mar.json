@@ -1,0 +1,521 @@
+{
+ "id": "espuma_mar",
+ "nome": "Linha de espuma da onda",
+ "categoria": "natureza",
+ "descricao": "Faixa de espuma de 60 m (eixo X) para ir e voltar na beira da praia",
+ "cores": {
+  "principal": "#ffffff"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 1.35,
+   "pos": [
+    -29,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.4782,
+   "pos": [
+    -27,
+    0,
+    0.5869
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2867
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1182,
+   "pos": [
+    -25,
+    0,
+    -0.029
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2464
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.641,
+   "pos": [
+    -23,
+    0,
+    -0.032
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2619
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.0557,
+   "pos": [
+    -21,
+    0,
+    0.5193
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2795
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.5911,
+   "pos": [
+    -19,
+    0,
+    -0.1215
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2194
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.2083,
+   "pos": [
+    -17,
+    0,
+    -0.6316
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2899
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.3651,
+   "pos": [
+    -15,
+    0,
+    0.0557
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2287
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.4644,
+   "pos": [
+    -13,
+    0,
+    0.0611
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2745
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1281,
+   "pos": [
+    -11,
+    0,
+    -0.4386
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2686
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.6369,
+   "pos": [
+    -9,
+    0,
+    0.2317
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2378
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.0532,
+   "pos": [
+    -7,
+    0,
+    0.6463
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2888
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.5998,
+   "pos": [
+    -5,
+    0,
+    -0.1119
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2097
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1951,
+   "pos": [
+    -3,
+    0,
+    -0.1089
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2836
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.3802,
+   "pos": [
+    -1,
+    0,
+    0.356
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2544
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.4502,
+   "pos": [
+    1,
+    0,
+    -0.3206
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2545
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1385,
+   "pos": [
+    3,
+    0,
+    -0.6273
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2836
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.6321,
+   "pos": [
+    5,
+    0,
+    0.1935
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2098
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.0513,
+   "pos": [
+    7,
+    0,
+    0.1659
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2888
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.6079,
+   "pos": [
+    9,
+    0,
+    -0.2824
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2377
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1824,
+   "pos": [
+    11,
+    0,
+    0.381
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2686
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.3952,
+   "pos": [
+    13,
+    0,
+    0.575
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2745
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.4359,
+   "pos": [
+    15,
+    0,
+    -0.2927
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2288
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1495,
+   "pos": [
+    17,
+    0,
+    -0.2209
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2899
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.6266,
+   "pos": [
+    19,
+    0,
+    0.2276
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2193
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.0503,
+   "pos": [
+    21,
+    0,
+    -0.4092
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2795
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.6153,
+   "pos": [
+    23,
+    0,
+    -0.4938
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2618
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.17,
+   "pos": [
+    25,
+    0,
+    0.3994
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2465
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.4101,
+   "pos": [
+    27,
+    0,
+    0.263
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2867
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.4213,
+   "pos": [
+    29,
+    0,
+    -0.1985
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.022,
+    0.2001
+   ],
+   "opacidade": 0.85,
+   "lados": 14
+  }
+ ]
+}

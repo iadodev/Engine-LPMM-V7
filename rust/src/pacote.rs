@@ -289,6 +289,74 @@ pub fn multiplicar(a: &[f64; 16], b: &[f64; 16]) -> [f64; 16] {
     c
 }
 
+/// Tabela de secoes: valida cada entrada (mesmas regras e mensagens de
+/// antes) e depois infla as secoes comprimidas em paralelo.
+fn ler_secoes(bytes: &[u8], tam_cabecalho: usize, n_secoes: usize, flags: u32) -> Resultado<Vec<Secao>> {
+    let tabela_tamanho = n_secoes
+        .checked_mul(32)
+        .ok_or("numero de secoes absurdo")?;
+    dentro(tam_cabecalho, tabela_tamanho, bytes.len(), "tabela de secoes")?;
+    // (tipo, offset, tamanho_arquivo, count, tamanho_descomprimido)
+    let mut entradas: Vec<(u32, usize, usize, u64, usize)> = Vec::new();
+    for i in 0..n_secoes {
+        let p = tam_cabecalho + i * 32;
+        let tipo = u32le(bytes, p)?;
+        // etapa 12: reservado = tamanho descomprimido (0 = secao crua, como
+        // no pacote antigo); flags bit0 liga a compressao por secao
+        let tamanho_descomprimido = u32le(bytes, p + 4)? as usize;
+        let offset = usize_de(u64le(bytes, p + 8)?, "offset de secao")?;
+        let tamanho_arquivo = usize_de(u64le(bytes, p + 16)?, "tamanho de secao")?;
+        let count = u64le(bytes, p + 24)?;
+        if offset % 8 != 0 {
+            return Err(format!("secao tipo {tipo} desalinhada (offset {offset})"));
+        }
+        dentro(offset, tamanho_arquivo, bytes.len(), &format!("secao tipo {tipo}"))?;
+        if entradas.iter().any(|e| e.0 == tipo) {
+            return Err(format!("secao tipo {tipo} duplicada"));
+        }
+        if tamanho_descomprimido != 0 && flags & 1 == 0 {
+            return Err(format!("secao tipo {tipo} comprimida sem flags bit0"));
+        }
+        // guarda contra tamanho absurdo antes de alocar (pacote legitimo:
+        // cidade geometria 7,4 MB de 0,71 MB, razao ~10x)
+        if tamanho_descomprimido > 256 * 1024 * 1024
+            || tamanho_descomprimido > tamanho_arquivo.saturating_mul(100).max(1024 * 1024)
+        {
+            return Err(format!(
+                "secao tipo {tipo}: tamanho descomprimido {tamanho_descomprimido} absurdo p/ {tamanho_arquivo} B no arquivo"
+            ));
+        }
+        entradas.push((tipo, offset, tamanho_arquivo, count, tamanho_descomprimido));
+    }
+    let dados: Vec<Resultado<Vec<u8>>> = std::thread::scope(|escopo| {
+        let tarefas: Vec<_> = entradas
+            .iter()
+            .map(|&(tipo, offset, tamanho_arquivo, _, tamanho_descomprimido)| {
+                let bruto = &bytes[offset..offset + tamanho_arquivo];
+                escopo.spawn(move || {
+                    if tamanho_descomprimido != 0 {
+                        crate::inflate::descomprimir(bruto, tamanho_descomprimido)
+                            .map_err(|e| format!("secao tipo {tipo}: {e}"))
+                    } else {
+                        Ok(bruto.to_vec())
+                    }
+                })
+            })
+            .collect();
+        tarefas
+            .into_iter()
+            .map(|t| t.join().unwrap_or_else(|_| Err("inflate: thread falhou".to_string())))
+            .collect()
+    });
+    let mut secoes: Vec<Secao> = Vec::with_capacity(entradas.len());
+    for ((tipo, offset, tamanho_arquivo, count, _), dados) in entradas.into_iter().zip(dados) {
+        let dados = dados?;
+        let tamanho = dados.len();
+        secoes.push(Secao { tipo, offset, tamanho, tamanho_arquivo, count, dados });
+    }
+    Ok(secoes)
+}
+
 pub fn carregar(bytes: Vec<u8>) -> Resultado<Pacote> {
     // ---------- cabecalho ----------
     if bytes.len() < 96 {
@@ -316,54 +384,21 @@ pub fn carregar(bytes: Vec<u8>) -> Resultado<Pacote> {
     let manifesto_offset = usize_de(u64le(&bytes, 24)?, "offset do manifesto")?;
     let manifesto_tamanho = usize_de(u64le(&bytes, 32)?, "tamanho do manifesto")?;
     let sha_cabecalho = &bytes[48..80];
-    if sha256(&bytes[tam_cabecalho..]).as_slice() != sha_cabecalho {
+    // V7.1 (rust71): o sha256 do conteudo roda numa thread enquanto a
+    // tabela e lida e as secoes sao infladas (cada secao comprimida na sua
+    // thread). Resultado e erros iguais aos de antes: sha divergente ganha
+    // de qualquer outro erro da tabela/secoes, como quando era conferido
+    // primeiro; entre as secoes vale o primeiro erro na ordem da tabela.
+    let (sha_bate, secoes) = std::thread::scope(|escopo| {
+        let conferencia = escopo.spawn(|| sha256(&bytes[tam_cabecalho..]));
+        let secoes = ler_secoes(&bytes, tam_cabecalho, n_secoes, flags);
+        let sha_bate = conferencia.join().map(|sha| sha.as_slice() == sha_cabecalho).unwrap_or(false);
+        (sha_bate, secoes)
+    });
+    if !sha_bate {
         return Err("sha256 do cabecalho nao bate com o conteudo (arquivo corrompido ou truncado)".to_string());
     }
-
-    // ---------- tabela de secoes ----------
-    let tabela_tamanho = n_secoes
-        .checked_mul(32)
-        .ok_or("numero de secoes absurdo")?;
-    dentro(tam_cabecalho, tabela_tamanho, bytes.len(), "tabela de secoes")?;
-    let mut secoes: Vec<Secao> = Vec::new();
-    for i in 0..n_secoes {
-        let p = tam_cabecalho + i * 32;
-        let tipo = u32le(&bytes, p)?;
-        // etapa 12: reservado = tamanho descomprimido (0 = secao crua, como
-        // no pacote antigo); flags bit0 liga a compressao por secao
-        let tamanho_descomprimido = u32le(&bytes, p + 4)? as usize;
-        let offset = usize_de(u64le(&bytes, p + 8)?, "offset de secao")?;
-        let tamanho_arquivo = usize_de(u64le(&bytes, p + 16)?, "tamanho de secao")?;
-        let count = u64le(&bytes, p + 24)?;
-        if offset % 8 != 0 {
-            return Err(format!("secao tipo {tipo} desalinhada (offset {offset})"));
-        }
-        dentro(offset, tamanho_arquivo, bytes.len(), &format!("secao tipo {tipo}"))?;
-        if secoes.iter().any(|s| s.tipo == tipo) {
-            return Err(format!("secao tipo {tipo} duplicada"));
-        }
-        if tamanho_descomprimido != 0 && flags & 1 == 0 {
-            return Err(format!("secao tipo {tipo} comprimida sem flags bit0"));
-        }
-        // guarda contra tamanho absurdo antes de alocar (pacote legitimo:
-        // cidade geometria 7,4 MB de 0,71 MB, razao ~10x)
-        if tamanho_descomprimido > 256 * 1024 * 1024
-            || tamanho_descomprimido > tamanho_arquivo.saturating_mul(100).max(1024 * 1024)
-        {
-            return Err(format!(
-                "secao tipo {tipo}: tamanho descomprimido {tamanho_descomprimido} absurdo p/ {tamanho_arquivo} B no arquivo"
-            ));
-        }
-        let bruto = &bytes[offset..offset + tamanho_arquivo];
-        let dados = if tamanho_descomprimido != 0 {
-            crate::inflate::descomprimir(bruto, tamanho_descomprimido)
-                .map_err(|e| format!("secao tipo {tipo}: {e}"))?
-        } else {
-            bruto.to_vec()
-        };
-        let tamanho = dados.len();
-        secoes.push(Secao { tipo, offset, tamanho, tamanho_arquivo, count, dados });
-    }
+    let secoes = secoes?;
     for tipo in [TIPO_MANIFESTO, TIPO_GEOMETRIA, TIPO_INSTANCIAS, TIPO_TRILHAS] {
         if !secoes.iter().any(|s| s.tipo == tipo) {
             return Err(format!("secao tipo {tipo} ausente"));

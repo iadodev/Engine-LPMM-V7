@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { register, PAL, bx, cyl, win, winLite, door, facade, gableRoof, mesh, rbox } from './kit.js';
 import { compartilhar } from '../characters/helpers.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 // V6.14: peças de vidro com cor própria (as de PAL.glass já contam). A marca fica num WeakSet, fora do userData:
 // V1–V5 saem idênticos, até no pacote do Rust. door() põe moldura, folha e maçaneta: a folha (de vidro) é a penúltima.
@@ -297,3 +300,5 @@ export function tomCeuV6(obj, { trocar = true } = {}) {
   }
   return n;
 }
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

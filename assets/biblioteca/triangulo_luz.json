@@ -1,0 +1,65 @@
+{
+ "id": "triangulo_luz",
+ "nome": "Triângulo luminoso no chão",
+ "categoria": "objetos",
+ "descricao": "Contorno de triângulo (27 m de base, 15,5 m de altura) que liga três fogueiras",
+ "cores": {
+  "principal": "#ffd54f"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 27,
+   "pos": [
+    -13.5,
+    0.6,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "brilho": 1.6,
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 20.5642,
+   "pos": [
+    13.5,
+    0.6,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    -59.2456,
+    -28.7072,
+    48.459
+   ],
+   "brilho": 1.6,
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 20.5642,
+   "pos": [
+    0,
+    1.22,
+    -15.5
+   ],
+   "cor": "$principal",
+   "giro": [
+    61.209,
+    30.677,
+    49.7561
+   ],
+   "brilho": 1.6,
+   "lados": 6
+  }
+ ]
+}

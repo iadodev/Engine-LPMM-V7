@@ -1,0 +1,63 @@
+{
+ "id": "carimbo",
+ "nome": "Carimbo",
+ "categoria": "escritorio",
+ "descricao": "Carimbo de mão (cabo de madeira, base preta e borracha vermelha), 11 cm de altura",
+ "cores": {
+  "principal": "#8d6e63"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.02,
+    0.045
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#c62828"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.065,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.045,
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.016,
+   "lados": 12
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.022,
+   "pos": [
+    0,
+    0.105,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 12
+  }
+ ]
+}

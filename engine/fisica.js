@@ -1,3 +1,4 @@
+import { corpos74 } from './orcamento74.js';
 // Física determinística leve (V5): esferas e caixas que caem, quicam, rolam, deslizam, tombam, são empurradas e batem.
 // "Assada" ao montar a cena: passo fixo de 1/240 s, amostras de posição + quatérnio a 60 Hz em Float32Array; no quadro
 // só interpola. O resultado é função pura da DEFINIÇÃO da cena e de t (a cena é montada mais de uma vez: exportador
@@ -344,7 +345,7 @@ export function simular(specs, fixosSpec = [], { gravidade = -9.8, versao = 5, b
     if (b.esfera) b.ix = b.iy = b.iz = 1 / (0.4 * m * b.r * b.r);
     else { b.ix = 3 / (m * (hy * hy + hz * hz)); b.iy = 3 / (m * (hx * hx + hz * hz)); b.iz = 3 / (m * (hx * hx + hy * hy)); }
     b.e = s.quique ?? 0.35; b.mu = s.atrito ?? 0.6; b.mur = ROLAMENTO * b.mu * Math.abs(g);
-    b.de = s.de; b.ka = passoDe(s.de); b.kf = Math.max(b.ka, passoDe(Math.min(s.ate ?? Infinity, s.de + MAX_S)));
+    b.de = s.de; b.ka = passoDe(s.de); b.kf = Math.max(b.ka, passoDe(Math.min(s.ate ?? Infinity, s.de + (versao>=7 ? Math.floor(16*1024*1024/(28*HZ*specs.length)) : MAX_S))));
     b.emp = (s.empurroes || []).map(([t, v]) => [passoDe(t), v]).sort((x, y) => x[0] - y[0]);
     b.estado = 0;
     b.vel = s.vel || [0, 0, 0]; b.giro = s.giro || [0, 0, 0];
@@ -858,7 +859,7 @@ export function prepararFisica(cena, poseBase, construir = null) {
   const pecas = [];
   for (const { o, ent, em } of quebras) {
     const q = o.quebrar === true ? {} : o.quebrar;
-    const n = Math.min(Math.max(2, Math.round(q.pedacos ?? 12)), MAX_CORPOS - specs.length - 1);
+    const n = Math.min(Math.max(2, Math.round(q.pedacos ?? 12)), ((cena.ctx?.versao>=7)?corpos74(def.fim-def.inicio):MAX_CORPOS) - specs.length - 1);
     const dina = dinamica(o);
     const f = dina ? (o.fisica === true ? {} : o.fisica) : {};
     if (n < 2) { // sem vaga: não quebra
@@ -913,7 +914,7 @@ export function prepararFisica(cena, poseBase, construir = null) {
   }
   const amb = v6 && cena.ctx?.ambienteDe ? cena.ctx.ambienteDe(def) : {};
   const buraco = amb.buraco && !cena.ctx.ehInterno?.(amb.fundo ?? 'campo') && amb.fundo !== 'espaco' ? normalizarBuraco(amb.buraco) : null; // igual ao fundos.js
-  const res = simular(specs, fixos, v6 ? { gravidade: def.gravidade, versao: 6, buraco } : { gravidade: def.gravidade });
+  const res = simular(specs, fixos, v6 ? { gravidade: def.gravidade, versao: cena.ctx?.versao||6, buraco } : { gravidade: def.gravidade });
   specs.forEach(({ ent, de }, i) => {
     if (!ent) return; // pedaço: desenhado na InstancedMesh do objeto
     const r = res[i]; const h = ent.holder; const S = new Float64Array(7);

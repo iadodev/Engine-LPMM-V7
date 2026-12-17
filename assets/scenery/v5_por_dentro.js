@@ -9,6 +9,9 @@
 
 import * as THREE from 'three';
 import { register, bx, cyl, ball, mesh, rbox, matDouble, mat, rng } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 const sm = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
@@ -628,3 +631,5 @@ PD('telhado_por_dentro', 'Telhado por dentro', 'Telhado em corte sobre duas pare
 
 // para os outros arquivos de objetos por dentro (v5_pd_*.js)
 export { PD, M, oca, viga, helice, serpentina, tuboAberto, seta, tubo, piv, nivelMalha, sm, fase, vidro, luz, TAU };
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

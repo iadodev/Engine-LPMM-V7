@@ -3,8 +3,11 @@
 // As que se mexem sozinhas têm update(t) (updateScenery); as que "enchem/crescem" têm setProgress.
 
 import * as THREE from 'three';
-import { register, PAL, bx, cyl, mesh, rbox, sphere, cylinder, ico, mat } from './kit.js';
+import { register, PAL, bx, cyl, mesh, rbox, sphere, cylinder, ico, mat, versaoDoCenario } from './kit.js';
 import { montarCano } from './cano_geo.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const DEG = Math.PI / 180;
 const MATS = {
@@ -336,6 +339,7 @@ register('fabrica_processo', {
     belt1.position.set(-7.6, 1.0, zl);
     g.add(belt1);
     bx(belt1, '#2b2f34', 6, 0.16, 0.9, 0, -0.08, 0, 0.03);
+    if (versaoDoCenario() >= 7) for (const x of [-2.2, 0, 2.2]) bx(belt1, '#6d7783', 0.12, 0.93, 0.7, x, -1.0, 0, 0.02); // V7.2: pés da esteira (ela flutuava entre os silos)
     const up1 = carga(belt1, [-3, 0, 0], [3, 0, 0], p.material, 22, 0.13, 0.9);
     const ang = Math.atan2(3.9, 4.2);
     const belt2 = new THREE.Group();
@@ -389,3 +393,5 @@ register('fabrica_processo', {
     g.userData.update(0);
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

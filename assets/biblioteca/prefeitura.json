@@ -1,0 +1,295 @@
+{
+ "id": "prefeitura",
+ "nome": "Prefeitura",
+ "categoria": "predios",
+ "descricao": "Prédio da prefeitura com colunas brancas, escadaria, relógio, janelas altas e mastro com bandeira",
+ "cores": {
+  "principal": "#f3e9d2"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    8.4,
+    0.2,
+    0.6
+   ],
+   "pos": [
+    0,
+    0,
+    3.6
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8,
+    0.4,
+    2
+   ],
+   "pos": [
+    0,
+    0,
+    2.4
+   ],
+   "cor": "#d7ccc8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8,
+    4.5,
+    4.5
+   ],
+   "pos": [
+    0,
+    0.4,
+    -0.75
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    -2.9,
+    1.2,
+    1.52
+   ],
+   "cor": "#90caf9",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    1.7,
+    0.05
+   ],
+   "pos": [
+    1.7,
+    1.2,
+    1.52
+   ],
+   "cor": "#90caf9",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.4,
+    2.6,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.4,
+    1.52
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.15,
+    0.6
+   ],
+   "pos": [
+    -3.3,
+    0.4,
+    3
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     1.32,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 3.8,
+   "pos": [
+    -3.3,
+    0.55,
+    3
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     1.32,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.15,
+    0.6
+   ],
+   "pos": [
+    -3.3,
+    4.35,
+    3
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     1.32,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8.2,
+    0.55,
+    2.4
+   ],
+   "pos": [
+    0,
+    4.5,
+    2.3
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8.4,
+    0.2,
+    5
+   ],
+   "pos": [
+    0,
+    4.9,
+    -0.75
+   ],
+   "cor": "#bdb5a6"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.38,
+   "altura": 0.06,
+   "pos": [
+    0,
+    4.77,
+    3.5
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.38,
+   "espessura": 0.04,
+   "pos": [
+    0,
+    4.77,
+    3.56
+   ],
+   "cor": "#c9a14a",
+   "metal": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.26,
+    0.02
+   ],
+   "pos": [
+    0,
+    4.77,
+    3.58
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     3.6,
+     5.05,
+     2.6
+    ],
+    [
+     3.6,
+     7.8,
+     2.6
+    ]
+   ],
+   "raio": 0.04,
+   "cor": "#c7cfd4",
+   "metal": 1
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.3,
+    0.85,
+    0.02
+   ],
+   "pos": [
+    4.25,
+    6.8,
+    2.6
+   ],
+   "cor": "#2e7d32"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.5,
+    0.025
+   ],
+   "pos": [
+    4.25,
+    7,
+    2.6
+   ],
+   "cor": "#fdd835",
+   "giro": [
+    0,
+    0,
+    45
+   ]
+  }
+ ]
+}

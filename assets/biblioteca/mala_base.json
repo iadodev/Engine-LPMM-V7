@@ -1,0 +1,188 @@
+{
+ "id": "mala_base",
+ "nome": "Mala aberta (base)",
+ "categoria": "viagem",
+ "descricao": "Mala de rodinhas deitada e aberta (46 × 66 cm, 23 cm de altura): casco, forro escuro, tiras de elástico cruzadas, rodinhas e alça; a tampa é o objeto \"mala_tampa\", com a dobradiça em z=-0.33, y=0.23",
+ "cores": {
+  "principal": "#e53935",
+  "friso": "#b71c1c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.03,
+    0.66
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.012
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.2,
+    0.66
+   ],
+   "pos": [
+    0.215,
+    0.03,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.2,
+    0.66
+   ],
+   "pos": [
+    -0.215,
+    0.03,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.2,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.03,
+    0.315
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.2,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.03,
+    -0.315
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.01,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.47,
+    0.008,
+    0.67
+   ],
+   "pos": [
+    0,
+    0.228,
+    0
+   ],
+   "cor": "#9e9e9e"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.025,
+    0.004,
+    0.58
+   ],
+   "pos": [
+    0.08,
+    0.043,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    18,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.025,
+    0.004,
+    0.58
+   ],
+   "pos": [
+    -0.08,
+    0.043,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    -18,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.04,
+   "pos": [
+    0.16,
+    0.03,
+    -0.35
+   ],
+   "cor": "#212121",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "repetir": {
+    "n": 2,
+    "passo": [
+     -0.36,
+     0,
+     0
+    ]
+   },
+   "lados": 12
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    0.03,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.105,
+    0.335
+   ],
+   "cor": "#212121"
+  }
+ ]
+}

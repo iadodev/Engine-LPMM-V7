@@ -316,11 +316,109 @@
    "variacoes": 1
   },
   {
+   "nome": "rebobinar",
+   "pico": 0.3,
+   "aspereza": 0.079,
+   "duracao": 2,
+   "variacoes": 1
+  },
+  {
    "nome": "relogio",
    "pico": 0.28,
    "aspereza": 0.086,
    "duracao": 2,
    "variacoes": 1
+  },
+  {
+   "nome": "passo_madeira",
+   "pico": 0.35,
+   "aspereza": 0.002,
+   "duracao": 0.8,
+   "variacoes": 3
+  },
+  {
+   "nome": "passo_grama",
+   "pico": 0.35,
+   "aspereza": 0.623,
+   "duracao": 0.83,
+   "variacoes": 3
+  },
+  {
+   "nome": "passo_piso",
+   "pico": 0.35,
+   "aspereza": 0.005,
+   "duracao": 0.75,
+   "variacoes": 3
+  },
+  {
+   "nome": "tecido",
+   "pico": 0.35,
+   "aspereza": 0.464,
+   "duracao": 0.97,
+   "variacoes": 3
+  },
+  {
+   "nome": "porta",
+   "pico": 0.35,
+   "aspereza": 0,
+   "duracao": 1.03,
+   "variacoes": 3
+  },
+  {
+   "nome": "toque",
+   "pico": 0.35,
+   "aspereza": 0.027,
+   "duracao": 0.71,
+   "variacoes": 3
+  },
+  {
+   "nome": "vidro",
+   "pico": 0.35,
+   "aspereza": 0.085,
+   "duracao": 0.83,
+   "variacoes": 3
+  },
+  {
+   "nome": "metal",
+   "pico": 0.35,
+   "aspereza": 0.023,
+   "duracao": 0.79,
+   "variacoes": 3
+  },
+  {
+   "nome": "plastico",
+   "pico": 0.35,
+   "aspereza": 0.008,
+   "duracao": 0.74,
+   "variacoes": 3
+  },
+  {
+   "nome": "ziper",
+   "pico": 0.35,
+   "aspereza": 0.372,
+   "duracao": 1.02,
+   "variacoes": 3
+  },
+  {
+   "nome": "passaros",
+   "pico": 0.2,
+   "aspereza": 0.085,
+   "duracao": 6,
+   "variacoes": 1
+  },
+  {
+   "nome": "sala",
+   "pico": 0.21,
+   "aspereza": 0.186,
+   "duracao": 7,
+   "variacoes": 1
+  },
+  {
+   "nome": "buzina",
+   "pico": 0.39,
+   "aspereza": 0.005,
+   "duracao": 0.65,
+   "variacoes": 3
   }
  ],
  "musicas": [

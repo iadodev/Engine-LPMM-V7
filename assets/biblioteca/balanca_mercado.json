@@ -1,0 +1,148 @@
+{
+ "id": "balanca_mercado",
+ "nome": "Balança de mercado",
+ "categoria": "interior",
+ "descricao": "Balança de balcão com prato de inox e visores acesos dos dois lados",
+ "cores": {
+  "principal": "#eceff1"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#90caf9"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.34,
+    0.1,
+    0.36
+   ],
+   "cor": "$principal",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.05,
+    0.02
+   ],
+   "pos": [
+    -0.04,
+    0.03,
+    0.18
+   ],
+   "cor": "#263238",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.025,
+    0.012
+   ],
+   "pos": [
+    -0.04,
+    0.042,
+    0.19
+   ],
+   "cor": "#76ff03",
+   "brilho": 1.2,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.05,
+    0.015
+   ],
+   "pos": [
+    0.12,
+    0.03,
+    0.182
+   ],
+   "cor": "#90a4ae",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.015,
+    0.3
+   ],
+   "pos": [
+    0,
+    0.1,
+    -0.01
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "nome": "prato",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.25,
+   "lados": 8,
+   "pos": [
+    0,
+    0.1,
+    -0.17
+   ],
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    0.08,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.35,
+    -0.17
+   ],
+   "cor": "#263238",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.035,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.37,
+    -0.198
+   ],
+   "cor": "#76ff03",
+   "brilho": 1.2,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.035,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.37,
+    -0.142
+   ],
+   "cor": "#76ff03",
+   "brilho": 1.2,
+   "arredondar": 0.001
+  }
+ ]
+}

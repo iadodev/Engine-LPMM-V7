@@ -1,0 +1,208 @@
+{
+ "id": "cadeira_acompanhante",
+ "nome": "Poltrona de acompanhante",
+ "categoria": "interior",
+ "descricao": "Poltrona reclinável de quarto de hospital, com encosto e apoio de pés que se movem",
+ "cores": {
+  "principal": "#26a69a"
+ },
+ "variantes": {
+  "azul": {
+   "principal": "#5c6bc0"
+  },
+  "marrom": {
+   "principal": "#8d6e63"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "pos": [
+    -0.3,
+    0,
+    -0.3
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.6,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "pos": [
+    -0.3,
+    0,
+    0.3
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.6,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.66,
+    0.12,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.52,
+    0.18,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.24,
+    0.03
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.3,
+    0.68
+   ],
+   "pos": [
+    -0.31,
+    0.24,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.62,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.04
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.03,
+    0.6
+   ],
+   "pos": [
+    -0.31,
+    0.54,
+    0.02
+   ],
+   "cor": "#8d6e63",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.62,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.52,
+    0.6923,
+    0.16
+   ],
+   "pos": [
+    0,
+    0.4,
+    -0.27
+   ],
+   "giro": [
+    -10.823,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "nome": "encosto",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.3,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.1,
+    0.37
+   ],
+   "cor": "$principal",
+   "nome": "apoio_pes",
+   "arredondar": 0.025
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0.37,
+    0.36,
+    0.22
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.16,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.85,
+    -0.25
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.03
+  }
+ ]
+}

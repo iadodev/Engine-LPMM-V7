@@ -1,0 +1,108 @@
+{
+ "id": "escorregador_aviao",
+ "nome": "Escorregador inflável de avião",
+ "categoria": "transporte",
+ "descricao": "Rampa inflável de emergência: origem na soleira da porta, desce 5,4 m em +X",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    5.4,
+    0.12,
+    1.5
+   ],
+   "pos": [
+    2.6953,
+    -0.3398,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5.4163,
+   "pos": [
+    0,
+    0,
+    0.75
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    -94.4474
+   ],
+   "lados": 16
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5.4163,
+   "pos": [
+    0,
+    0,
+    -0.75
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    -94.4474
+   ],
+   "lados": 16
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 1.5,
+   "pos": [
+    5.35,
+    -0.42,
+    -0.75
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 16
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.03,
+    1.2
+   ],
+   "pos": [
+    1.1988,
+    -0.135,
+    0
+   ],
+   "cor": "#f57c00",
+   "giro": [
+    0,
+    0,
+    -4.5
+   ],
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.1,
+     -0.086,
+     0
+    ]
+   }
+  }
+ ]
+}

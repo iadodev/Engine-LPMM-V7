@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "texto": "Seu filho perdeu o ônibus escolar fretado?",
+  "inicio": 0,
+  "fim": 2.3
+ },
+ {
+  "n": 2,
+  "texto": "O primeiro erro é mandar ele a pé, são quilômetros de acostamento, sem calçada, com caminhão passando do lado, e isso já aconteceu com milhares de alunos em São Paulo, mas quem inventou o fretado escolar?",
+  "inicio": 2.7,
+  "fim": 15.16
+ },
+ {
+  "n": 3,
+  "texto": "E quem inventou o fim dele?",
+  "inicio": 15.72,
+  "fim": 17.3
+ },
+ {
+  "n": 4,
+  "texto": "Em dois mil e três, uma lei mandou estado e prefeitura levarem seus alunos, no ano seguinte, São Paulo fez convênios com as prefeituras, o estado manda o dinheiro, a prefeitura contrata, e o ônibus busca a criançada, aí veio o corte, em dois mil e dezenove, o governo estadual revisou tudo, a regra ficou dura: menos de doze anos e mais de dois quilômetros de casa, quem ficou fora da regra perdeu o ônibus, o governo disse que corrigia irregularidades, em dois mil e vinte e cinco, uma nova resolução mudou os critérios outra vez, segunda tentativa: trocar o fretado pelo passe escolar no ônibus comum, só que o aluno anda até o ponto, espera, e entra num ônibus lotado, e na zona rural, às vezes nem passa linha, o passe não leva a lugar nenhum, então, fretado ou passe?",
+  "inicio": 17.8,
+  "fim": 67.56
+ },
+ {
+  "n": 5,
+  "texto": "Os dois têm lado bom, o fretado é seguro, só leva aluno, e o horário bate com a escola, mas é caro, e depende de contrato que pode atrasar ou ser cancelado, o passe é mais simples: sem contrato de frota, o aluno usa a linha comum, agora, o dado que assusta, em Guarulhos, três mil e quatrocentos alunos usavam o fretado, depois do corte, só quatrocentos e vinte e quatro continuaram nele, mil duzentos e trinta e quatro ganharam passe, quase metade ficou sem nada, Suzano, Ferraz de Vasconcelos, Ribeirão Pires e Rio Grande da Serra também tiveram alunos afetados, em julho de dois mil e vinte e seis, foi Piracicaba: quatrocentos alunos pro passe, e o estado mantinha convênio com quinhentas e noventa e oito cidades, qualquer uma pode ser a próxima, então, como acabar com esse fim?",
+  "inicio": 68.1,
+  "fim": 119.12
+ },
+ {
+  "n": 6,
+  "texto": "Reclamar só no grupo da escola não resolve, o jeito certo: peça por escrito, na escola ou na Diretoria de Ensino, uma reavaliação, mostre no mapa o perigo do caminho: rodovia, mata, rio ou falta de linha, a própria regra do estado mantém o fretado quando existe barreira assim, se negarem, procure o Conselho Tutelar ou a Promotoria da Infância, eles podem levar o caso à Justiça, resultado: com o pedido certo, seu filho pode voltar pro ônibus, longe do acostamento, parabéns, agora você sabe defender o transporte do seu filho.",
+  "inicio": 119.62,
+  "fim": 155.06
+ },
+ {
+  "n": 7,
+  "texto": "E na sua cidade, o ônibus escolar ainda passa?",
+  "inicio": 155.44,
+  "fim": 158.1
+ }
+]

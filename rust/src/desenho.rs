@@ -81,6 +81,19 @@
 // - transparente ordenado como o three: grupo (opaco, tampa de stencil,
 //   transparente), renderOrder e distancia a camera (transparente de tras
 //   p/ frente; opaco de frente p/ tras), desempate pela ordem dos nos.
+// - V7.2 vidro (so "versao": 7; convencao em fn vidro_do_material):
+//   transparente de verdade, nao esconde o que esta atras e nunca some.
+//   Fresnel de Schlick (F0 do ior, 0,04 no vidro comum: de frente quase
+//   so transparencia, rasante vira espelho), reflexo do ceu do domo pela
+//   direcao refletida (sem domo: cor de fundo), brilho GGX do sol e das
+//   pontuais, tinta pela cor do material. Saida pre-multiplicada (blend
+//   One/OneMinusSrcAlpha): cor = corpo*base*(1-F) + ceu*F + brilho,
+//   alfa = 1-(1-F)(1-base) — o que esta atras passa com (1-alfa). Nao
+//   escreve profundidade (painel fino dupla face nao briga), nao projeta
+//   sombra (o sol entra no comodo) e fica fora do G-buffer (GTAO/SSR do
+//   pos.rs enxergam o que esta atras). Ordem de tras p/ frente: a mesma
+//   dos transparentes (ordenar_desenhos). MeshPhysicalMaterial passa a
+//   desenhar (como Standard); com transmission > 0 na V7 vira este vidro.
 // Saida BMP 24 bits escrita a mao (sem crate nova: so wgpu/pollster).
 
 use crate::json::Valor;
@@ -125,6 +138,22 @@ fn ambiente_da_cena(cena_manifesto: &Valor) -> (f64, f64) {
             .filter(|v| *v > 0.0)
             .unwrap_or(if noite { 0.72 } else { 0.88 }),
     )
+}
+
+/// V7: [intensidadeAmbiente, exposicao, chao rgb] do quadro
+/// (cenas[].ambienteDinamico, so em cena com horario em lista ou ciclo).
+fn ambiente_dinamico_quadro(cena_manifesto: &Valor, ordem: usize) -> Option<[f64; 5]> {
+    let quadro = cena_manifesto
+        .get("ambienteDinamico")?
+        .get("quadros")?
+        .as_lista()?
+        .get(ordem)?
+        .as_lista()?;
+    let mut valores = [0.0; 5];
+    for (i, v) in valores.iter_mut().enumerate() {
+        *v = quadro.get(i)?.as_numero().filter(|n| n.is_finite() && *n >= 0.0)?;
+    }
+    Some(valores)
 }
 
 // ---------- leitura de dados do pacote ----------
@@ -697,6 +726,15 @@ fn normalizar3(v: [f64; 3]) -> [f64; 3] {
     }
 }
 
+/// viewProj com a camera na origem: o shader recebe "mundo - camera_pos". Com o
+/// cenario longe da origem (x=3000) e o near de 0,015 da V7, o erro de f32 de
+/// z e w na matriz comum vira centimetros de profundidade (bone e cabelo
+/// remendados); relativo a camera, o erro some (o three faz igual: modelView).
+fn view_proj_relativa(camera: [f64; 7], aspecto: f64, near: f64, far: f64) -> [f32; 16] {
+    let c = camera;
+    view_proj([0.0, 0.0, 0.0, c[3] - c[0], c[4] - c[1], c[5] - c[2], c[6]], aspecto, near, far)
+}
+
 /// viewProj coluna-maior estilo wgpu (z em [0,1]), camera three (olha p/ alvo).
 fn view_proj(camera: [f64; 7], aspecto: f64, near: f64, far: f64) -> [f32; 16] {
     let pos = [camera[0], camera[1], camera[2]];
@@ -919,11 +957,76 @@ fn linear_para_srgb(v: f64) -> f64 {
     }
 }
 
+/// V7.2 vidro: decide se o material (no no) vira vidro e devolve
+/// (base, ior) — base = opacidade de frente (quanto o vidro tinge, a
+/// transparencia vem do resto). So vale em pacote "versao": 7 (quem chama
+/// confere). Convencao (JS -> tools/exportar-cena.mjs -> aqui):
+/// 1. material com nome "vidro" ou "vidro_<algo>"/"vidro-<algo>" (o
+///    "vidroV6" opaco das fachadas sem interior fica de fora);
+/// 2. material.userData.vidro = true ou {opacidade, ior} (desc.vidro);
+/// 3. Mesh com userData.vidro (no.userData.vidro), ou Mesh de nome
+///    "vidro..." com material transparente;
+/// 4. MeshPhysicalMaterial com transmission > 0 (o three refrata; aqui
+///    vira vidro com base = 1 - 0,92 x transmission);
+/// 5. automatico: o vidro do kit — MeshStandard transparente, opacity
+///    <= 0,6, roughness <= 0,15, depthWrite false e sem mapa.
+/// Base: vidro.opacidade, senao opacity (transparente < 1), senao 0,15;
+/// limitada a [0,04; 0,85] (nunca some, nunca vira parede).
+fn vidro_do_material(tipo: &str, desc: &Valor, no_vidro: bool, no_nome: &str) -> Option<(f64, f64)> {
+    let transparente = desc.get("transparent").and_then(|v| v.as_bool()).unwrap_or(false);
+    let opacidade = numero(desc.get("opacity")).unwrap_or(1.0);
+    let transmissao = numero(desc.get("transmission")).unwrap_or(0.0).clamp(0.0, 1.0);
+    let nome = desc.get("nome").and_then(|v| v.as_texto()).unwrap_or("").to_lowercase();
+    let nome_no = no_nome.to_lowercase();
+    let pedido = desc.get("vidro");
+    let por_nome = nome == "vidro"
+        || nome.starts_with("vidro_")
+        || nome.starts_with("vidro-")
+        || nome.starts_with("vidro ");
+    let por_no = no_vidro
+        || (transparente && nome_no.starts_with("vidro") && !nome_no.starts_with("vidrov6"));
+    let fisico = tipo == "MeshPhysicalMaterial" && transmissao > 0.0;
+    let automatico = tipo == "MeshStandardMaterial"
+        && transparente
+        && opacidade <= 0.6
+        && numero(desc.get("roughness")).unwrap_or(1.0) <= 0.15
+        && desc.get("depthWrite").and_then(|v| v.as_bool()) == Some(false)
+        && desc.get("map").is_none();
+    let pedido_ok = pedido.map(|v| v.as_bool() != Some(false)).unwrap_or(false);
+    if !(por_nome || pedido_ok || por_no || fisico || automatico) {
+        return None;
+    }
+    let base = pedido
+        .and_then(|v| numero(v.get("opacidade")))
+        .unwrap_or_else(|| {
+            let opaca = if transparente && opacidade < 1.0 { opacidade } else { 1.0 };
+            if transmissao > 0.0 {
+                (1.0 - 0.92 * transmissao) * opaca
+            } else if opaca < 1.0 {
+                opaca
+            } else {
+                0.15
+            }
+        })
+        .clamp(0.04, 0.85);
+    let ior = pedido
+        .and_then(|v| numero(v.get("ior")))
+        .or_else(|| numero(desc.get("ior")))
+        .unwrap_or(1.5)
+        .clamp(1.0, 2.5);
+    Some((base, ior))
+}
+
+/// V7.2 vidro no uniforme: ponto.w = ior*100 (inteiro) + base (fracao).
+fn codificar_vidro(base: f64, ior: f64) -> f32 {
+    ((ior * 100.0).round() + base.clamp(0.04, 0.85)) as f32
+}
+
 // ---------- shader ----------
 
 const SHADER: &str = r#"
 struct Global {
-    view_proj: mat4x4<f32>,
+    view_proj: mat4x4<f32>,  // relativa: multiplica (mundo - camera_pos)
     luz_dir: vec4<f32>,      // xyz: direcao PARA a luz, w: intensidade
     luz_cor: vec4<f32>,
     ceu: vec4<f32>,          // hemisferio: cor do ceu * intensidade
@@ -937,6 +1040,8 @@ struct Global {
     ambiente: vec4<f32>,     // x: environmentIntensity, y: n. de pontuais
     pontos_pos: array<vec4<f32>, 4>, // xyz: posicao mundo, w: distancia (cutoff, 0 = sem)
     pontos_cor: array<vec4<f32>, 4>, // rgb: cor*intensidade, w: decay
+    ceu_topo: vec4<f32>,      // V7.2 vidro: topo do domo (linear), w: forca do reflexo
+    ceu_horizonte: vec4<f32>, // V7.2 vidro: horizonte do domo (ou fundo)
 };
 @group(0) @binding(0) var<uniform> g: Global;
 @group(0) @binding(1) var mapa_sombra: texture_depth_2d;
@@ -954,7 +1059,7 @@ struct PorDesenho {
     material_extra: vec4<f32>, // x: roughness, y: metalness, z: envMapIntensity, w: side
     vento_a: vec4<f32>,      // V6.18 x: uRigidez (0 = sem vento), y: uTempo, z: uVentoForca, w: uRajadaVel
     vento_b: vec4<f32>,      // V6.18 xy: uVentoDir, z: uRajadaComp
-    ponto: vec4<f32>,        // V6.17 x: 1 = Points, y: size (px), z: sizeAttenuation
+    ponto: vec4<f32>,        // V6.17 x: 1 = Points, y: size (px), z: sizeAttenuation; w: V7.2 vidro (ior*100 inteiro + base)
 };
 @group(1) @binding(0) var<uniform> d: PorDesenho;
 @group(2) @binding(0) var<storage, read> ossos: array<mat4x4<f32>>;
@@ -981,6 +1086,7 @@ struct Saida {
     @location(1) cor: vec3<f32>,
     @location(2) pos_mundo: vec3<f32>,
     @location(3) uv: vec2<f32>,
+    @location(4) pos_rel: vec3<f32>, // mundo - camera: derivadas sem erro de f32 longe da origem
 };
 
 // Normal p/ mundo como a normalMatrix do three: inversa-transposta da
@@ -1023,7 +1129,7 @@ fn vento_v6(base: vec3<f32>, hh: f32) -> vec3<f32> {
 fn vs_ponto(e: Entrada) -> Saida {
     let instancia = mat4x4<f32>(e.inst0, e.inst1, e.inst2, e.inst3);
     let centro = d.modelo * instancia * vec4<f32>(0.0, 0.0, 0.0, 1.0);
-    var clip = g.view_proj * centro;
+    var clip = g.view_proj * vec4<f32>(centro.xyz - g.camera_pos.xyz, 1.0);
     var s: Saida;
     if (clip.w <= 0.0 || abs(clip.x) > clip.w || abs(clip.y) > clip.w || clip.z < 0.0 || clip.z > clip.w) {
         s.clip = vec4<f32>(2.0, 2.0, 2.0, 1.0);
@@ -1039,6 +1145,7 @@ fn vs_ponto(e: Entrada) -> Saida {
     if (d.flags.z > 0.5) { cor = cor * e.cor_instancia; }
     s.cor = cor;
     s.pos_mundo = centro.xyz;
+    s.pos_rel = centro.xyz - g.camera_pos.xyz;
     s.uv = vec2<f32>(0.0);
     return s;
 }
@@ -1068,13 +1175,14 @@ fn vs(e: Entrada) -> Saida {
     }
     let mundo = d.modelo * instancia * vec4<f32>(pos_local, 1.0);
     var s: Saida;
-    s.clip = g.view_proj * mundo;
+    s.clip = g.view_proj * vec4<f32>(mundo.xyz - g.camera_pos.xyz, 1.0);
     s.normal_mundo = normal_para_mundo(d.modelo * instancia, normal_local);
     var cor = d.cor.rgb;
     if (d.flags.x > 0.5) { cor = cor * e.cor_vertice; }
     if (d.flags.z > 0.5) { cor = cor * e.cor_instancia; }
     s.cor = cor;
     s.pos_mundo = mundo.xyz;
+    s.pos_rel = mundo.xyz - g.camera_pos.xyz;
     s.uv = e.uv;
     return s;
 }
@@ -1207,6 +1315,21 @@ fn especular_ggx(
     return cor_luz * dot_nl * f * (v * d);
 }
 
+// V7.2 vidro: ceu refletido (mesmo degrade do domo; abaixo do horizonte
+// o chao refletido, horizonte escurecido) — o env map do JS sem PMREM.
+// Sem domo (interior/espaco, ceu_topo.w < 1): o comodo refletido vem do
+// hemisferio (teto claro em cima, chao escuro embaixo) puxado p/ o fundo.
+fn ceu_refletido(dir: vec3<f32>) -> vec3<f32> {
+    let h = dir.y;
+    let chao = mix(g.ceu_horizonte.rgb * 0.5, g.chao.rgb * 0.35, smoothstep(0.0, 0.5, -h));
+    if (g.ceu_topo.w < 0.99) {
+        let sala = mix(g.chao.rgb * 0.3, g.ceu.rgb * 0.45, smoothstep(-0.6, 0.8, h));
+        return mix(sala, g.ceu_horizonte.rgb * 0.8, 0.35);
+    }
+    let alto = mix(g.ceu_horizonte.rgb, g.ceu_topo.rgb, pow(clamp(h, 0.0, 1.0), 0.5));
+    return mix(chao, alto, smoothstep(-0.04, 0.02, h));
+}
+
 @fragment
 fn fs(s: Saida, @builtin(front_facing) frente: bool) -> @location(0) vec4<f32> {
     // corte didatico (etapa 10): mantem o lado normal.p + constante >= 0
@@ -1251,7 +1374,7 @@ fn fs(s: Saida, @builtin(front_facing) frente: bool) -> @location(0) vec4<f32> {
             // flatShading (etapa 9): normal da faceta por derivadas,
             // orientada p/ o observador como o cross(dFdx, dFdy) do
             // three em espaco de vista. Derivada degenerada = suave.
-            let faceta = cross(dpdx(s.pos_mundo), dpdy(s.pos_mundo));
+            let faceta = cross(dpdx(s.pos_rel), dpdy(s.pos_rel));
             let tam = length(faceta);
             if (tam > 0.0) {
                 var nf = faceta / tam;
@@ -1315,6 +1438,44 @@ fn fs(s: Saida, @builtin(front_facing) frente: bool) -> @location(0) vec4<f32> {
         let f0 = mix(vec3<f32>(0.04), cor, metal);
         let especular_ambiente = ambiente_aprox(reflexo) * intensidade_ambiente
             * (f0 * (1.0 - rugosidade * 0.75) + vec3<f32>(0.01 * (1.0 - rugosidade)));
+        if (d.ponto.w > 0.0) {
+            // V7.2 vidro (ver cabecalho): saida pre-multiplicada
+            let ior = floor(d.ponto.w) * 0.01;
+            let base = fract(d.ponto.w);
+            let raiz_f0 = (ior - 1.0) / (ior + 1.0);
+            // F0 fisico (0,04 no ior 1,5) com piso de 0,08: o vidro do kit
+            // e de desenho e precisa se ler como vidro mesmo de frente
+            let f0 = clamp(raiz_f0 * raiz_f0 * 2.0, 0.08, 0.3);
+            let dot_nv = clamp(abs(dot(n, vista)), 0.0, 1.0);
+            let fresnel = f0 + (1.0 - f0) * pow(1.0 - dot_nv, 5.0);
+            // tinta: vidro nao espalha luz como parede (sem o sol direto no
+            // corpo, senao vira vidro leitoso); so o ambiente com a cor
+            let hemisferio = mix(g.chao.rgb, g.ceu.rgb, n.y * 0.5 + 0.5);
+            let corpo = cor * (hemisferio * 0.3183098861837907 + ambiente_difuso) * 0.85 + emissivo;
+            // faixas de brilho do vidro de desenho (reflexo estilizado): so
+            // em painel plano (a normal suave nao varia), andam com a vista
+            let n_suave = normalize(s.normal_mundo);
+            let plano = 1.0 - smoothstep(0.0, 0.08, length(fwidth(n_suave)));
+            let u_faixa = dot(reflexo, vec3<f32>(0.45, 0.75, 0.3)) * 1.6
+                + dot(s.pos_mundo, vec3<f32>(0.55, 0.45, 0.5)) * 0.8;
+            let f_faixa = fract(u_faixa);
+            let faixa = (1.0 - smoothstep(0.0, 0.07, abs(f_faixa - 0.3))) * 0.8
+                + (1.0 - smoothstep(0.0, 0.03, abs(f_faixa - 0.43))) * 0.55;
+            let brilho_faixa = faixa * plano * 0.22 * (1.0 - fresnel);
+            let ceu_vidro = ceu_refletido(reflexo) * g.ceu_topo.w;
+            let luz_ceu = max(dot(g.ceu_horizonte.rgb, vec3<f32>(0.333)), 0.05);
+            var rgb = corpo * base * (1.0 - fresnel) + ceu_vidro * fresnel + especular
+                + vec3<f32>(luz_ceu) * brilho_faixa;
+            let a = clamp(1.0 - (1.0 - fresnel) * (1.0 - base) * (1.0 - brilho_faixa), 0.0, 0.98);
+            if (d.flags.y > 0.5 && g.nevoa_cor.w >= 0.0) {
+                let dist = distance(s.pos_mundo, g.camera_pos.xyz);
+                let fator = smoothstep(g.nevoa_cor.w, max(g.nevoa_extra.x, g.nevoa_cor.w + 0.001), dist);
+                rgb = mix(rgb, g.nevoa_cor.rgb * a, fator);
+            }
+            if (g.tela.w < 0.5) { return vec4<f32>(rgb, a); }
+            // basica (saida direta): tom no valor nao multiplicado
+            return vec4<f32>(saida_palco(rgb / max(a, 0.001), d.flags3.y > 0.5, s.clip.xy) * a, a);
+        }
         cor = difuso * (irradiancia * 0.3183098861837907 + ambiente_difuso)
             + especular + especular_ambiente + emissivo;
     } else {
@@ -2140,6 +2301,7 @@ struct Desenho {
     total_instancias: u32,
     uniforme_offset: u32,
     transparente: bool,
+    vidro: bool, // V7.2: blend pre-multiplicado (fn vidro_do_material)
     lado: i64, // side do three: 0 front, 1 back, 2 double
     profundidade_escreve: bool,
     profundidade_testa: bool,
@@ -2596,6 +2758,20 @@ pub struct ResumoQuadros {
 /// Quantos quadros podem estar submetidos sem colher (rodizio de leitura).
 pub const QUADROS_EM_VOO: usize = 3;
 
+fn tamanho_fila(v7: bool, bytes_linha: u32, altura: u32) -> usize {
+    if v7 && u64::from(bytes_linha) * u64::from(altura) >= 7 * 1024 * 1024 {
+        2
+    } else {
+        QUADROS_EM_VOO
+    }
+}
+#[test]
+fn fila_v74_depende_do_custo_da_copia() {
+    assert_eq!(tamanho_fila(true, 2048, 854), 3);
+    assert_eq!(tamanho_fila(true, 4352, 1920), 2);
+    assert_eq!(tamanho_fila(false, 4608, 1920), 3);
+}
+
 /// Desenha os pedidos (cena, quadro) em ordem no mesmo Renderizador e
 /// entrega cada quadro ao destino (ex.: pipe do ffmpeg), com ate
 /// QUADROS_EM_VOO quadros submetidos antes de colher o mais velho: a CPU
@@ -2690,7 +2866,7 @@ where
                 return Err(e);
             }
         }
-        if em_voo.len() >= QUADROS_EM_VOO {
+        if em_voo.len() >= renderizador.leituras.len() {
             entregar!();
         }
     }
@@ -2794,7 +2970,10 @@ struct Renderizador {
     malhas: HashMap<usize, MalhaGpu>,
     // (transparente, lado, escreveProfundidade, testaProfundidade, escreveCor,
     //  stencilFunc/Fail/ZFail/ZPass do three; func 0 = sem stencil)
-    pipelines: HashMap<(bool, i64, bool, bool, bool, i64, i64, i64, i64), wgpu::RenderPipeline>,
+    //  + V7.2 vidro (blend pre-multiplicado)
+    pipelines: HashMap<(bool, i64, bool, bool, bool, i64, i64, i64, i64, bool), wgpu::RenderPipeline>,
+    // V7.2 por cena: (no com userData.vidro, userData.reflexo ou -1) — so V7
+    vidro_nos_cenas: HashMap<usize, std::rc::Rc<Vec<(bool, f32)>>>,
     pipelines_sombra: HashMap<i64, wgpu::RenderPipeline>, // por lado (invertido, como o three)
     pipeline_fundo: Option<wgpu::RenderPipeline>,
     pipeline_2d: Option<wgpu::RenderPipeline>,
@@ -3143,7 +3322,10 @@ impl Renderizador {
             &layout_ossos,
         );
         let bytes_por_linha = (largura * 4).div_ceil(256) * 256;
-        let leituras: Vec<wgpu::Buffer> = (0..QUADROS_EM_VOO)
+        // Dois quadros UHD/HD mantêm CPU e GPU sobrepostas. Evite a terceira
+        // cópia alinhada se ela custaria pelo menos 7 MiB na V7.
+        let fila = tamanho_fila(pos.config().versao >= 7, bytes_por_linha, altura);
+        let leituras: Vec<wgpu::Buffer> = (0..fila)
             .map(|_| {
                 device.create_buffer(&wgpu::BufferDescriptor {
                     label: Some("leitura"),
@@ -3163,7 +3345,7 @@ impl Renderizador {
             None
         };
         let tempos_buffers: Vec<(wgpu::Buffer, wgpu::Buffer)> = if tem_tempos {
-            (0..QUADROS_EM_VOO)
+            (0..fila)
                 .map(|_| {
                     let tamanho = (MAX_MARCOS_TEMPO * 8) as u64;
                     (
@@ -3239,6 +3421,7 @@ impl Renderizador {
             grupos_2d: HashMap::new(),
             prefixos_materiais: HashMap::new(),
             sem_ao_cenas: HashMap::new(),
+            vidro_nos_cenas: HashMap::new(),
             malhas: HashMap::new(),
             pipelines: HashMap::new(),
             pipelines_sombra: HashMap::new(),
@@ -3629,7 +3812,12 @@ impl Renderizador {
         let mut pontuais: Vec<([f64; 3], f64, [f64; 3], f64)> = Vec::new();
         let mut pontuais_fora = 0usize;
         let mut spots_fora = 0usize;
-        let (intensidade_ambiente, exposicao) = ambiente_da_cena(cena_manifesto);
+        let (mut intensidade_ambiente, mut exposicao) = ambiente_da_cena(cena_manifesto);
+        // V7, horario dinamico: valores do quadro no lugar dos da cena
+        let ambiente_quadro = ambiente_dinamico_quadro(cena_manifesto, pedido.quadro);
+        if let Some(a) = ambiente_quadro {
+            (intensidade_ambiente, exposicao) = (a[0], a[1]);
+        }
         let luzes_base = cena_manifesto
             .get("luzesBase")
             .and_then(|l| l.as_lista())
@@ -3657,6 +3845,7 @@ impl Renderizador {
                         .find(|l| l.get("tipo").and_then(|t| t.as_texto()) == Some("HemisphereLight"))
                         .and_then(|l| lista3(l.get("corChao")))
                         .unwrap_or(cor);
+                    let cor_chao = ambiente_quadro.map_or(cor_chao, |a| [a[2], a[3], a[4]]);
                     chao = [
                         cor_chao[0] * intensidade,
                         cor_chao[1] * intensidade,
@@ -3722,6 +3911,16 @@ impl Renderizador {
             // palco/perfil: 1024 economico, 1536 equilibrado/basica-media
             // sem perfil, 2048 alto, 4096 ultra (antes cortava em 2048)
             .clamp(512, 4096) as u32;
+        // No ultra V7 ajuste o atlas ao destino. Arredonde para blocos de
+        // 256 com margem de 1,4 texel por pixel do maior eixo. A projeção,
+        // o filtro e o conjunto de sombras continuam os mesmos.
+        let sombra_mapa_tamanho = if self.pos.config().versao >= 7 && self.pos.config().qualidade == "maxima" {
+            let lado = pedido.largura.max(pedido.altura) as u32;
+            let alvo = ((lado * 7 + 1279) / 1280 * 256).clamp(2048, 4096);
+            sombra_mapa_tamanho.min(alvo)
+        } else {
+            sombra_mapa_tamanho
+        };
         if luz_intensidade == 0.0 && ceu == [0.0; 3] && pontuais.is_empty() {
             // sem luz no pacote: sol+hemisferio do palco (dia) p/ nao sair
             // preto — valores ja no modo fisico (o shader divide por pi)
@@ -3833,6 +4032,46 @@ impl Renderizador {
             camera[5] - camera[2],
         ]);
 
+        // V7.2 vidro/reflexo: so pacote "versao": 7 (V1-V6 desenham igual)
+        let v7 = pacote
+            .manifesto
+            .get("storyboard")
+            .and_then(|s| s.get("versao"))
+            .and_then(|v| v.as_numero())
+            .unwrap_or(0.0)
+            >= 7.0;
+        let vidro_nos = if v7 {
+            match self.vidro_nos_cenas.get(&pedido.cena) {
+                Some(v) => v.clone(),
+                None => {
+                    let v = std::rc::Rc::new(
+                        cena_manifesto
+                            .get("nos")
+                            .and_then(|n| n.as_lista())
+                            .map(|nos| {
+                                nos.iter()
+                                    .map(|no| {
+                                        let ud = no.get("userData");
+                                        let vidro = ud
+                                            .and_then(|u| u.get("vidro"))
+                                            .map(|v| v.as_bool() != Some(false))
+                                            .unwrap_or(false);
+                                        let reflexo = numero(ud.and_then(|u| u.get("reflexo")))
+                                            .map(|r| r.clamp(0.0, 1.0) as f32)
+                                            .unwrap_or(-1.0);
+                                        (vidro, reflexo)
+                                    })
+                                    .collect::<Vec<(bool, f32)>>()
+                            })
+                            .unwrap_or_default(),
+                    );
+                    self.vidro_nos_cenas.insert(pedido.cena, v.clone());
+                    v
+                }
+            }
+        } else {
+            std::rc::Rc::new(Vec::new())
+        };
         let vento_quadro = vento_do_quadro(cena_manifesto, pedido.quadro);
         let mut desenhos: Vec<Desenho> = Vec::new();
         let mut uniformes: Vec<u8> = Vec::new();
@@ -4060,7 +4299,10 @@ impl Renderizador {
                     }
                     continue;
                 }
+                // V7.2: MeshPhysicalMaterial desenha como Standard (transmission vira vidro na V7)
+                let fisico = material.tipo == "MeshPhysicalMaterial";
                 if material.tipo != "MeshStandardMaterial" && material.tipo != "MeshBasicMaterial"
+                    && !fisico
                     && !(ponto && material.tipo == "PointsMaterial")
                 {
                     if !contagem.sem_detalhe {
@@ -4157,16 +4399,26 @@ impl Renderizador {
                     contagem.notar("Points como quadrados voltados p/ a tela (estrelas/neve)");
                 }
                 let opacidade = numero(descricao.get("opacity")).unwrap_or(1.0);
-                let transparente = descricao
-                    .get("transparent")
-                    .and_then(|v| v.as_bool())
-                    .unwrap_or(false);
+                let (no_vidro, no_reflexo) = vidro_nos.get(i).copied().unwrap_or((false, -1.0));
+                let vidro = if v7 && !ponto {
+                    vidro_do_material(&material.tipo, descricao, no_vidro, &no.nome)
+                } else {
+                    None
+                };
+                if vidro.is_some() {
+                    contagem.notar("vidro V7.2 (Fresnel + reflexo do ceu + brilho do sol, pre-multiplicado)");
+                }
+                let transparente = vidro.is_some()
+                    || descricao
+                        .get("transparent")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false);
                 if transparente {
                     contagem.notar("transparente com blend, ordenado por renderOrder/distancia");
                 }
                 let emissivo = lista3(descricao.get("emissive")).unwrap_or([0.0; 3]);
                 let emissivo_intensidade = numero(descricao.get("emissiveIntensity")).unwrap_or(1.0);
-                let usa_luz = material.tipo == "MeshStandardMaterial";
+                let usa_luz = material.tipo == "MeshStandardMaterial" || fisico;
                 let vertex_colors = descricao
                     .get("vertexColors")
                     .and_then(|v| v.as_bool())
@@ -4181,10 +4433,13 @@ impl Renderizador {
                 }
                 // o quadrado do ponto nao tem lado de tras (gl_POINTS nao corta)
                 let lado = if ponto { 2 } else { descricao.get("side").and_then(|v| v.as_i64()).unwrap_or(0) };
-                let profundidade_escreve = descricao
-                    .get("depthWrite")
-                    .and_then(|v| v.as_bool())
-                    .unwrap_or(true);
+                // vidro nao escreve profundidade: painel fino dupla face nao
+                // briga e o que esta atras (ja desenhado) continua visivel
+                let profundidade_escreve = vidro.is_none()
+                    && descricao
+                        .get("depthWrite")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(true);
                 let profundidade_testa = descricao
                     .get("depthTest")
                     .and_then(|v| v.as_bool())
@@ -4311,18 +4566,33 @@ impl Renderizador {
                 ]);
                 // roughness/metalness/envMapIntensity/side do material
                 // (padroes do three se o manifesto nao trouxer)
+                let mut rugosidade = numero(descricao.get("roughness")).unwrap_or(1.0);
+                let mut metal = numero(descricao.get("metalness")).unwrap_or(0.0);
+                if vidro.is_some() {
+                    // vidro: liso (brilho do sol pequeno e forte) e nao metalico
+                    rugosidade = rugosidade.clamp(0.045, 0.35);
+                    metal = 0.0;
+                }
                 bloco.extend_from_slice(&[
-                    numero(descricao.get("roughness")).unwrap_or(1.0) as f32,
-                    numero(descricao.get("metalness")).unwrap_or(0.0) as f32,
+                    rugosidade as f32,
+                    metal as f32,
                     numero(descricao.get("envMapIntensity")).unwrap_or(1.0) as f32,
                     lado as f32,
                 ]);
+                // V7.2 reflexo SSR pedido (vento_b.w, so o G-buffer le):
+                // userData.reflexo do material/no; -1 = automatico. V1-V6: 0
+                // como antes (o SSR nem existe la).
+                let mut vento_params = vento_params;
+                if v7 {
+                    let do_material = numero(descricao.get("reflexo")).map(|r| r.clamp(0.0, 1.0) as f32);
+                    vento_params[7] = if no_reflexo >= 0.0 { no_reflexo } else { do_material.unwrap_or(-1.0) };
+                }
                 bloco.extend_from_slice(&vento_params);
                 bloco.extend_from_slice(&[
                     if ponto { 1.0 } else { 0.0 },
                     numero(descricao.get("size")).unwrap_or(1.0) as f32,
                     if descricao.get("sizeAttenuation").and_then(|v| v.as_bool()).unwrap_or(true) { 1.0 } else { 0.0 },
-                    0.0,
+                    vidro.map(|(base, ior)| codificar_vidro(base, ior)).unwrap_or(0.0),
                 ]);
                 uniformes.extend_from_slice(&bytes_f32(&bloco));
                 uniformes.resize(offset + ALINHAMENTO_UNIFORME, 0);
@@ -4420,6 +4690,7 @@ impl Renderizador {
                     total_instancias,
                     uniforme_offset: offset as u32,
                     transparente,
+                    vidro: vidro.is_some(),
                     lado,
                     profundidade_escreve,
                     profundidade_testa,
@@ -4444,8 +4715,9 @@ impl Renderizador {
                     grupo_ossos: grupo_ossos.clone(),
                     grupo_textura,
                     // ponto fora da sombra e do G-buffer (o shader de la nao expande o quadrado)
-                    projeta_sombra: estado.projeta_sombra && escreve_cor && stencil.is_none() && !ponto,
-                    sem_ao: ponto || sem_ao.get(i).copied().unwrap_or(false),
+                    // vidro (V7.2): sem sombra (o sol entra) e fora do G-buffer
+                    projeta_sombra: estado.projeta_sombra && escreve_cor && stencil.is_none() && !ponto && vidro.is_none(),
+                    sem_ao: ponto || vidro.is_some() || sem_ao.get(i).copied().unwrap_or(false),
                     esfera_mundo: esfera_no,
                     visivel_camera: true,
                     sombra_visivel: true,
@@ -4523,9 +4795,10 @@ impl Renderizador {
 
         // ----- uniformes -----
         let aspecto = pedido.largura as f64 / pedido.altura as f64;
-        let vp = view_proj(camera, aspecto, near, far);
+        let vp = view_proj(camera, aspecto, near, far); // corte por frustum (mundo)
+        let vp_rel = view_proj_relativa(camera, aspecto, near, far);
         let mut global: Vec<f32> = Vec::new();
-        global.extend_from_slice(&vp);
+        global.extend_from_slice(&vp_rel);
         global.extend_from_slice(&[
             luz_dir[0] as f32, luz_dir[1] as f32, luz_dir[2] as f32, luz_intensidade as f32,
         ]);
@@ -4619,6 +4892,17 @@ impl Renderizador {
                 pontuais.get(i).copied().unwrap_or(([0.0; 3], 0.0, [0.0; 3], 2.0));
             global.extend_from_slice(&[cor[0] as f32, cor[1] as f32, cor[2] as f32, decay as f32]);
         }
+        // V7.2 vidro/SSR: ceu do domo (sem domo — interior, espaco — o
+        // fundo da cena, reflexo mais fraco)
+        let (ceu_topo, ceu_horizonte, forca_ceu) = match &ceu_domo {
+            Some((topo, horizonte, _)) => (*topo, *horizonte, 1.0),
+            None => (fundo, fundo, 0.6),
+        };
+        global.extend_from_slice(&[ceu_topo[0] as f32, ceu_topo[1] as f32, ceu_topo[2] as f32, forca_ceu as f32]);
+        global.extend_from_slice(&[ceu_horizonte[0] as f32, ceu_horizonte[1] as f32, ceu_horizonte[2] as f32, 1.0]);
+        let ceu_para_ssr = ceu_domo
+            .as_ref()
+            .map(|(topo, horizonte, _)| (topo.map(|x| x as f32), horizonte.map(|x| x as f32)));
         if sombra_ativa {
             contagem.notar("sombra direcional ativa (mapa do sol + PCF Vogel 5)");
         }
@@ -4819,6 +5103,7 @@ impl Renderizador {
                 a,
                 b,
                 c,
+                d.vidro,
             )
         };
         for desenho in &desenhos {
@@ -4826,7 +5111,7 @@ impl Renderizador {
             if self.pipelines.contains_key(&chave) {
                 continue;
             }
-            let (transparente, lado, escreve, testa, escreve_cor, sf, sa, sb, sc) = chave;
+            let (transparente, lado, escreve, testa, escreve_cor, sf, sa, sb, sc, vidro) = chave;
             // stencil das tampas de corte: mesma operacao nas duas faces; quem
             // limita a face e o cull pelo `side` do material, como no three
             let stencil = if sf != 0 {
@@ -4900,7 +5185,9 @@ impl Renderizador {
                     compilation_options: wgpu::PipelineCompilationOptions::default(),
                     targets: &[Some(wgpu::ColorTargetState {
                         format: self.pos.formato_cor(),
-                        blend: if transparente {
+                        blend: if vidro {
+                            Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING)
+                        } else if transparente {
                             Some(wgpu::BlendState::ALPHA_BLENDING)
                         } else {
                             None
@@ -5386,7 +5673,7 @@ impl Renderizador {
                 // do renderPips do JS: 0,3/900)
                 let mut global_pip = global.clone();
                 let vp_pip = view_proj(pip.camera, rw as f64 / rh as f64, 0.3, 900.0);
-                global_pip[..16].copy_from_slice(&vp_pip);
+                global_pip[..16].copy_from_slice(&view_proj_relativa(pip.camera, rw as f64 / rh as f64, 0.3, 900.0));
                 global_pip[40] = pip.camera[0] as f32;
                 global_pip[41] = pip.camera[1] as f32;
                 global_pip[42] = pip.camera[2] as f32;
@@ -5731,7 +6018,7 @@ impl Renderizador {
             let (direita, cima, frente) =
                 base_camera([camera[0], camera[1], camera[2]], [camera[3], camera[4], camera[5]]);
             let grupo_cena_pos =
-                self.pos.grupo_cena(&self.device, &self.queue, &vp, direita, cima, frente);
+                self.pos.grupo_cena(&self.device, &self.queue, &vp_rel, [camera[0], camera[1], camera[2]], direita, cima, frente);
             if let (Some(pipeline), Some((vista_normal, vista_profundidade))) =
                 (self.pos.pipeline_normal(), self.pos.vistas_gbuffer())
             {
@@ -5806,9 +6093,22 @@ impl Renderizador {
                 }
             }
             marcos.fechar(&mut encoder, "gbuffer"); // redesenho normal/prof. (subparte do gtao)
-            if let (Some(pipeline), Some(vista_profundidade)) = (
+            // V7.2 otimizacao: G-buffer cheio -> copia a profundidade dele e
+            // desenha so os semAO por cima (mesmos bits; ver Pos::profundidade_bokeh_copiada)
+            let copia_bokeh = self.pos.profundidade_bokeh_copiada().map(|(origem, destino)| {
+                encoder.copy_texture_to_texture(
+                    origem.as_image_copy(),
+                    destino.as_image_copy(),
+                    origem.size(),
+                );
+            });
+            let so_sem_ao = copia_bokeh.is_some();
+            let tem_desenho_bokeh =
+                !so_sem_ao || desenhos.iter().any(|d| d.sem_ao && d.visivel_camera);
+            if let (Some(pipeline), Some(vista_profundidade), true) = (
                 self.pos.pipeline_profundidade_bokeh(),
                 self.pos.vista_profundidade_bokeh(),
+                tem_desenho_bokeh,
             ) {
                 let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                     label: Some("pos-bokeh-profundidade"),
@@ -5816,7 +6116,7 @@ impl Renderizador {
                     depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
                         view: vista_profundidade,
                         depth_ops: Some(wgpu::Operations {
-                            load: wgpu::LoadOp::Clear(1.0),
+                            load: if so_sem_ao { wgpu::LoadOp::Load } else { wgpu::LoadOp::Clear(1.0) },
                             store: wgpu::StoreOp::Store,
                         }),
                         stencil_ops: None,
@@ -5828,7 +6128,7 @@ impl Renderizador {
                 pass.set_pipeline(pipeline);
                 pass.set_bind_group(0, &grupo_cena_pos, &[]);
                 let mut ultima_geo = None;
-                for desenho in desenhos.iter().filter(|d| d.visivel_camera) {
+                for desenho in desenhos.iter().filter(|d| d.visivel_camera && (!so_sem_ao || d.sem_ao)) {
                 ligar_grupos_desenho(
                     &mut pass,
                     &grupo_desenho,
@@ -5892,6 +6192,14 @@ impl Renderizador {
                 aspecto: aspecto as f32,
                 semente_grao: quadro_global as u32,
                 exposicao: exposicao as f32,
+                base_camera: {
+                    let (direita, cima, frente) = base_camera(
+                        [camera[0], camera[1], camera[2]],
+                        [camera[3], camera[4], camera[5]],
+                    );
+                    [direita, cima, frente].map(|v| v.map(|x| x as f32))
+                },
+                ceu: ceu_para_ssr,
             },
             &mut marcos,
         );
@@ -6284,6 +6592,40 @@ mod testes {
     use super::*;
 
     #[test]
+    fn convencao_do_vidro_v72() {
+        let d = |j: &str| crate::json::analisar(j).unwrap();
+        let std = "MeshStandardMaterial";
+        // nome do material
+        assert!(vidro_do_material(std, &d(r#"{"nome":"vidro"}"#), false, "").is_some());
+        assert!(vidro_do_material(std, &d(r#"{"nome":"vidro_lado"}"#), false, "").is_some());
+        // vidroV6 opaco das fachadas e material comum ficam de fora
+        assert!(vidro_do_material(std, &d(r#"{"nome":"vidroV6"}"#), false, "").is_none());
+        assert!(vidro_do_material(std, &d(r#"{"nome":"parede"}"#), false, "").is_none());
+        // userData.vidro no material, com opacidade/ior
+        let (base, ior) = vidro_do_material(
+            std, &d(r#"{"vidro":{"opacidade":0.3,"ior":1.33}}"#), false, "").unwrap();
+        assert!((base - 0.3).abs() < 1e-9 && (ior - 1.33).abs() < 1e-9);
+        assert!(vidro_do_material(std, &d(r#"{"vidro":false}"#), false, "").is_none());
+        // Mesh: userData.vidro ou nome "vidro*" com material transparente
+        assert!(vidro_do_material(std, &d(r#"{}"#), true, "").is_some());
+        assert!(vidro_do_material(std, &d(r#"{"transparent":true,"opacity":0.4}"#), false, "vidro_porta").is_some());
+        assert!(vidro_do_material(std, &d(r#"{}"#), false, "vidro_porta").is_none());
+        // MeshPhysicalMaterial com transmission
+        let (base, _) = vidro_do_material(
+            "MeshPhysicalMaterial", &d(r#"{"transmission":1,"ior":1.5}"#), false, "").unwrap();
+        assert!((base - 0.08).abs() < 1e-9);
+        // automatico (vidro do kit) e o limite da base
+        let kit = r#"{"transparent":true,"opacity":0.3,"roughness":0.05,"depthWrite":false}"#;
+        assert!(vidro_do_material(std, &d(kit), false, "").is_some());
+        let (base, _) = vidro_do_material(std, &d(r#"{"vidro":{"opacidade":0}}"#), false, "").unwrap();
+        assert_eq!(base, 0.04);
+        // codificacao no uniforme: inteiro = ior*100, fracao = base
+        let w = codificar_vidro(0.22, 1.5);
+        assert_eq!(w.floor(), 150.0);
+        assert!((w.fract() - 0.22).abs() < 1e-4);
+    }
+
+    #[test]
     fn buraco_vira_retangulo() {
         // mesmos 4 planos que engine/terreno.js (planosCorte) manda para x 1..5, z -3..1
         let planos = crate::json::analisar("[[-1,0,0,1],[1,0,0,-5],[0,0,-1,-3],[0,0,1,-1]]").unwrap();
@@ -6447,6 +6789,23 @@ mod testes {
         assert!((direita[0] - 1.0).abs() < 1e-4);
         let cima = aplica([0.0, 10.0, -10.0]);
         assert!((cima[1] - 1.0).abs() < 1e-4);
+    }
+
+    #[test]
+    fn profundidade_longe_da_origem() {
+        // dois pontos a 2 mm um do outro, a 3 m da camera, em x=3000 e near
+        // 0,015: pela matriz relativa a profundidade guarda a ordem
+        let camera = [3000.3, 12.7, 5.1, 3000.0, 12.1, 2.0, 38.0];
+        let vp = view_proj_relativa(camera, 0.5625, 0.015, 900.0);
+        let z = |p: [f64; 3]| {
+            let r = [0, 1, 2].map(|i| p[i] as f32 - camera[i] as f32);
+            let linha = |l: usize| vp[l] * r[0] + vp[4 + l] * r[1] + vp[8 + l] * r[2] + vp[12 + l];
+            linha(2) / linha(3)
+        };
+        for k in 0..200 {
+            let x = 2999.5 + k as f64 * 0.005;
+            assert!(z([x, 12.2, 2.002]) < z([x, 12.2, 2.0]), "x={x}");
+        }
     }
 
     #[test]
@@ -6623,6 +6982,20 @@ mod testes {
         assert!(efeitos_sem_2d(efeitos_quadro(&cena, 1, 540, 960), false).is_some());
         // pacote antigo sem efeitos: continua None dos dois jeitos
         assert!(efeitos_sem_2d(None, true).is_none());
+    }
+
+    #[test]
+    fn ambiente_dinamico_por_quadro() {
+        let cena = crate::json::analisar(
+            r#"{"ambienteDinamico":{"quadros":[[0.32,0.88,0.1,0.2,0.3],[0.07,0.72,0,0,0],[0.07]]}}"#,
+        )
+        .unwrap();
+        assert_eq!(ambiente_dinamico_quadro(&cena, 0), Some([0.32, 0.88, 0.1, 0.2, 0.3]));
+        assert_eq!(ambiente_dinamico_quadro(&cena, 1), Some([0.07, 0.72, 0.0, 0.0, 0.0]));
+        assert_eq!(ambiente_dinamico_quadro(&cena, 2), None); // incompleto
+        assert_eq!(ambiente_dinamico_quadro(&cena, 3), None);
+        let fixo = crate::json::analisar("{}").unwrap();
+        assert_eq!(ambiente_dinamico_quadro(&fixo, 0), None);
     }
 
     #[test]

@@ -1,0 +1,967 @@
+{
+ "versao": 4,
+ "titulo": "simulacao-de-pais-casa-do-streamer",
+ "estrutura": "tentativa_e_erro",
+ "narrador": "guia",
+ "ritmo": "continuo",
+ "musica": {
+  "estilo": "alegre"
+ },
+ "ambiente": {
+  "fundo": "campo"
+ },
+ "mundo": {
+  "personagens": [
+   {
+    "id": "guia",
+    "preset": "mundinho",
+    "pos": [
+     -15,
+     1.5
+    ]
+   },
+   {
+    "id": "misterioso",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 66,
+    "pos": [
+     17,
+     -28
+    ],
+    "giro": -40
+   },
+   {
+    "id": "morador1",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 11,
+    "pos": [
+     -24,
+     2
+    ]
+   },
+   {
+    "id": "morador2",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "m",
+    "semente": 22,
+    "pos": [
+     -26,
+     2.5
+    ]
+   },
+   {
+    "id": "morador3",
+    "preset": "pessoa",
+    "idade": "adulto",
+    "genero": "f",
+    "semente": 33,
+    "pos": [
+     -28,
+     2
+    ]
+   }
+  ],
+  "objetos": [
+   {
+    "id": "chao",
+    "asset": "chao",
+    "pos": [
+     0,
+     -6
+    ],
+    "escala": 4
+   },
+   {
+    "id": "rua_principal",
+    "asset": "rua_reta",
+    "pos": [
+     0,
+     0
+    ],
+    "giro": 90,
+    "escala": 2.5
+   },
+   {
+    "id": "placa_cidade",
+    "asset": "placa_rua",
+    "pos": [
+     -6,
+     2
+    ]
+   },
+   {
+    "id": "arvore_1",
+    "asset": "arvore_redonda",
+    "pos": [
+     -17,
+     -3
+    ]
+   },
+   {
+    "id": "arvore_2",
+    "asset": "arvore_pinheiro",
+    "pos": [
+     17,
+     -3
+    ]
+   },
+   {
+    "id": "arvore_3",
+    "asset": "arvore_frutifera",
+    "pos": [
+     -17,
+     -16
+    ]
+   },
+   {
+    "id": "arvore_4",
+    "asset": "palmeira",
+    "pos": [
+     17,
+     -16
+    ]
+   },
+   {
+    "id": "lote_01",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -12.5,
+     -4
+    ],
+    "variante": "verde",
+    "aparece": 29.3,
+    "entrada": "cai_do_ceu"
+   },
+   {
+    "id": "lote_02",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     -7.5,
+     -4
+    ],
+    "aparece": 45.6,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "lote_03",
+    "asset": "casa_moderna",
+    "escala": 0.5,
+    "pos": [
+     -2.5,
+     -4
+    ],
+    "aparece": 46.4,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "lote_04",
+    "asset": "casa_colonial",
+    "escala": 0.5,
+    "pos": [
+     2.5,
+     -4
+    ],
+    "aparece": 47.2,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "lote_05",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     7.5,
+     -4
+    ],
+    "aparece": 48,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "lote_06",
+    "asset": "sobrado",
+    "escala": 0.5,
+    "pos": [
+     12.5,
+     -4
+    ],
+    "aparece": 48.8,
+    "entrada": "sobe_do_chao"
+   },
+   {
+    "id": "obra_fantasma",
+    "asset": "casa_simples",
+    "escala": 0.5,
+    "pos": [
+     -2.5,
+     -4
+    ],
+    "aparece": 9.6,
+    "opacidade": 0.35
+   }
+  ],
+  "escritas": [
+   {
+    "id": "tag_01",
+    "texto": "SEU NOME?",
+    "ancora": "lote_01",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4,
+    "de": 29.900000000000002,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "tag_02",
+    "texto": "SEU NOME?",
+    "ancora": "lote_02",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4,
+    "de": 46.2,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "tag_03",
+    "texto": "SEU NOME?",
+    "ancora": "lote_03",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4,
+    "de": 47,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "tag_04",
+    "texto": "SEU NOME?",
+    "ancora": "lote_04",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4,
+    "de": 47.800000000000004,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "tag_05",
+    "texto": "SEU NOME?",
+    "ancora": "lote_05",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4,
+    "de": 48.6,
+    "animacao": "escrevendo"
+   },
+   {
+    "id": "tag_06",
+    "texto": "SEU NOME?",
+    "ancora": "lote_06",
+    "face": "frente",
+    "altura": 2.6,
+    "estilo": "placa",
+    "largura": 4,
+    "de": 49.4,
+    "animacao": "escrevendo"
+   }
+  ]
+ },
+ "cenas": [
+  {
+   "frases": [
+    1
+   ],
+   "nota": "Eu criei uma cidade que cresce com vocês, e ela está vazia agora.",
+   "camera": {
+    "tipo": "segue",
+    "alvo": "guia",
+    "angulo": -70,
+    "distancia": 9,
+    "altura": 4,
+    "atraso": 0.3,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "movimentos": [
+      {
+       "de": 0,
+       "ate": "+4",
+       "para": [
+        -9,
+        1.5
+       ]
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "A CIDADE DE VOCÊS",
+     "estilo": "titulo",
+     "de": 0
+    }
+   ]
+  },
+  {
+   "frases": [
+    2
+   ],
+   "nota": "Olha esse terreno, nenhuma casa, nenhum morador, nada acontecendo.",
+   "camera": {
+    "alvo": "rua_principal",
+    "plano": "geral",
+    "angulo": 15,
+    "elevacao": 25
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "viraPara": [
+      {
+       "em": "+0",
+       "alvo": "camera"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "point",
+       "de": "+0.5",
+       "ate": "+3"
+      },
+      {
+       "clip": "shrug",
+       "de": "+3"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "0 CASAS",
+     "estilo": "erro",
+     "de": "+1"
+    }
+   ]
+  },
+  {
+   "frases": [
+    3
+   ],
+   "nota": "Eu programei assim: cada seguidor novo faz uma casa nascer aqui.",
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "present"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "1 SEGUIDOR = 1 CASA",
+     "estilo": "acerto",
+     "de": "+1"
+    }
+   ]
+  },
+  {
+   "frases": [
+    4
+   ],
+   "nota": "E a casa vem com uma placa com o nome de quem seguiu.",
+   "objetos": [
+    {
+     "id": "placa_demo",
+     "asset": "placa_rua",
+     "pos": [
+      0,
+      -1
+     ],
+     "entrada": "sobe_do_chao"
+    }
+   ],
+   "escritas": [
+    {
+     "texto": "SEU NOME AQUI",
+     "ancora": "placa_demo",
+     "face": "frente",
+     "estilo": "placa",
+     "animacao": "escrevendo",
+     "de": "+0.5"
+    }
+   ],
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "point",
+       "params": {
+        "dir": "forwardUp"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    5
+   ],
+   "nota": "Mas eu esqueci de um detalhe e a cidade não andava sozinha.",
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "facepalm",
+       "de": "+1.5"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "TRAVADA!",
+     "estilo": "erro",
+     "de": "+0.8"
+    }
+   ]
+  },
+  {
+   "frases": [
+    6
+   ],
+   "nota": "Sem seguidor, sem casa, a cidade ficou presa no zero.",
+   "receitas": [
+    {
+     "receita": "tempo_passa",
+     "texto": "0 SEGUIDORES"
+    }
+   ],
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "sit_floor"
+      }
+     ],
+     "expressao": "entediado"
+    }
+   ]
+  },
+  {
+   "frases": [
+    7
+   ],
+   "nota": "Até que o primeiro seguidor chegou, e olha o que aconteceu.",
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "stand_up",
+       "ate": "+1"
+      },
+      {
+       "clip": "surprised",
+       "de": "+1"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "id": "obra_fantasma",
+     "some": "+0.3",
+     "saida": "encolhe"
+    }
+   ]
+  },
+  {
+   "frases": [
+    8
+   ],
+   "nota": "Uma casa caiu do céu, com o nome dele brilhando na frente.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -11,
+     6,
+     10
+    ],
+    "olha": [
+     -12.5,
+     1.5,
+     -4
+    ]
+   },
+   "fluxos": [
+    {
+     "material": "confete",
+     "de": "+1",
+     "ate": "+3",
+     "area": [
+      -15,
+      -7,
+      -10,
+      -1
+     ],
+     "altura": 8
+    }
+   ],
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "cheer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    9
+   ],
+   "nota": "Aí veio o primeiro comentário, e a regra dois entrou em ação.",
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "jump",
+       "ate": "+1.5"
+      },
+      {
+       "clip": "point",
+       "de": "+1.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    10
+   ],
+   "nota": "Cada comentário coloca um morador novo dentro de uma casa vaga.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -11,
+     6,
+     10
+    ],
+    "olha": [
+     -12.5,
+     1.5,
+     -4
+    ]
+   },
+   "personagens": [
+    {
+     "id": "morador1",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+3.5",
+       "para": [
+        -12.5,
+        -1.6
+       ]
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "1 COMENTÁRIO = 1 MORADOR",
+     "estilo": "dado",
+     "de": "+0.5"
+    }
+   ]
+  },
+  {
+   "frases": [
+    11
+   ],
+   "nota": "A porta abriu sozinha e uma pessoa pequena entrou correndo.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -11,
+     6,
+     10
+    ],
+    "olha": [
+     -12.5,
+     1.5,
+     -4
+    ]
+   },
+   "personagens": [
+    {
+     "id": "morador1",
+     "acoes": [
+      {
+       "clip": "open_door",
+       "ate": "+1.5"
+      }
+     ],
+     "movimentos": [
+      {
+       "de": "+1.5",
+       "ate": "+3",
+       "para": [
+        -12.5,
+        -3
+       ]
+      }
+     ]
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "coracoes",
+     "origem": {
+      "ancora": "lote_01",
+      "desloca": [
+       0,
+       2,
+       0
+      ]
+     },
+     "de": "+2",
+     "ate": "+3.3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    12
+   ],
+   "nota": "Agora as duas regras rodam juntas: seguidor traz casa, comentário traz gente.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     0,
+     16,
+     14
+    ],
+    "olha": [
+     -3,
+     0,
+     -4
+    ]
+   },
+   "personagens": [
+    {
+     "id": "morador2",
+     "movimentos": [
+      {
+       "de": "+0.5",
+       "ate": "+4.5",
+       "para": [
+        -7.5,
+        -1.6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "morador3",
+     "movimentos": [
+      {
+       "de": "+1",
+       "ate": "+5.5",
+       "para": [
+        -2.5,
+        -1.6
+       ]
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "6 CASAS · 3 MORADORES",
+     "estilo": "dado",
+     "de": "+3"
+    }
+   ]
+  },
+  {
+   "frases": [
+    13
+   ],
+   "nota": "Mas eu guardei a regra mais perigosa pro final.",
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "scared"
+      }
+     ],
+     "viraPara": [
+      {
+       "em": "+0",
+       "alvo": "camera"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    14
+   ],
+   "nota": "Cada curtida faz um morador sumir, sem aviso nenhum.",
+   "camera": {
+    "alvo": "lote_02",
+    "plano": "geral",
+    "angulo": 15,
+    "elevacao": 25
+   },
+   "personagens": [
+    {
+     "id": "misterioso",
+     "acoes": [
+      {
+       "clip": "sneak"
+      }
+     ],
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+4",
+       "para": [
+        -6,
+        -1
+       ]
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "1 CURTIDA = 1 SUMIÇO",
+     "estilo": "erro",
+     "de": "+0.5"
+    }
+   ]
+  },
+  {
+   "frases": [
+    15
+   ],
+   "nota": "Um vulto estranho aparece, pega a pessoa pelo braço e some na noite.",
+   "camera": {
+    "alvo": "morador2",
+    "plano": "medio",
+    "angulo": 15,
+    "elevacao": 25
+   },
+   "personagens": [
+    {
+     "id": "misterioso",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+1.2",
+       "para": [
+        -7,
+        -1.4
+       ]
+      },
+      {
+       "de": "+1.8",
+       "ate": "+4",
+       "para": [
+        -30,
+        -30
+       ]
+      }
+     ]
+    },
+    {
+     "id": "morador2",
+     "acoes": [
+      {
+       "clip": "scared",
+       "ate": "+1.8"
+      }
+     ],
+     "movimentos": [
+      {
+       "de": "+1.8",
+       "ate": "+4",
+       "para": [
+        -29,
+        -30
+       ]
+      }
+     ]
+    }
+   ],
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": {
+      "ancora": "morador2",
+      "desloca": [
+       0,
+       1,
+       0
+      ]
+     },
+     "de": "+1.6",
+     "ate": "+2.6"
+    }
+   ]
+  },
+  {
+   "frases": [
+    16
+   ],
+   "nota": "Ninguém sabe pra onde esse morador misterioso está levando todo mundo.",
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "think"
+      }
+     ],
+     "expressao": "preocupado"
+    }
+   ]
+  },
+  {
+   "frases": [
+    17
+   ],
+   "nota": "Eu vou voltar aqui e andar pela cidade com os números reais.",
+   "camera": {
+    "tipo": "segue",
+    "alvo": "guia",
+    "angulo": -70,
+    "distancia": 9,
+    "altura": 4,
+    "atraso": 0.3,
+    "antiParede": false
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "movimentos": [
+      {
+       "de": "+0",
+       "ate": "+3",
+       "para": [
+        -6,
+        1.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "frases": [
+    18
+   ],
+   "nota": "Quem seguir vai ver a própria casa nessa rua.",
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -11,
+     6,
+     10
+    ],
+    "olha": [
+     -12.5,
+     1.5,
+     -4
+    ]
+   },
+   "personagens": [
+    {
+     "id": "guia",
+     "acoes": [
+      {
+       "clip": "point"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "SUA CASA AQUI",
+     "estilo": "acerto",
+     "de": "+0.4"
+    }
+   ]
+  },
+  {
+   "frases": [
+    19
+   ],
+   "nota": "Então me diz: você curte e arrisca sumir com alguém daqui, ou comenta pra trazer mais gente.",
+   "personagens": [
+    {
+     "id": "guia",
+     "viraPara": [
+      {
+       "em": "+0",
+       "alvo": "camera"
+      }
+     ],
+     "acoes": [
+      {
+       "clip": "talk",
+       "emocao": "maroto"
+      }
+     ]
+    }
+   ],
+   "textos": [
+    {
+     "texto": "CURTIR OU COMENTAR?",
+     "estilo": "pergunta",
+     "de": "+1.5"
+    }
+   ]
+  }
+ ],
+ "horario": [
+  [
+   "inicio",
+   "tarde"
+  ],
+  [
+   51.4,
+   "noite"
+  ],
+  [
+   67.4,
+   "tarde"
+  ]
+ ],
+ "vida": false
+}

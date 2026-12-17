@@ -1,0 +1,407 @@
+{
+ "id": "carrinho_remedios",
+ "nome": "Carrinho de remédios",
+ "categoria": "interior",
+ "descricao": "Carrinho de medicação com gavetas coloridas, remédios, copinhos e caixa de descarte",
+ "cores": {
+  "principal": "#42a5f5"
+ },
+ "variantes": {
+  "verde": {
+   "principal": "#66bb6a"
+  },
+  "lilas": {
+   "principal": "#9575cd"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.035,
+   "lados": 10,
+   "pos": [
+    -0.29,
+    0.05,
+    0.17
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#263238",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.58,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.035,
+   "lados": 10,
+   "pos": [
+    -0.29,
+    0.05,
+    -0.205
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#263238",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.58,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.66,
+    0.06,
+    0.48
+   ],
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "cor": "#90a4ae",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.75,
+    0.46
+   ],
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "cor": "#eceff1",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.56,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.18,
+    0.23
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.135,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.02,
+    0.025
+   ],
+   "pos": [
+    0,
+    0.23,
+    0.25
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.135,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.56,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.73,
+    0.23
+   ],
+   "cor": "$principal",
+   "nome": "gaveta",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.02,
+    0.025
+   ],
+   "pos": [
+    0,
+    0.78,
+    0.25
+   ],
+   "cor": "#90a4ae",
+   "nome": "gaveta",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.68,
+    0.04,
+    0.52
+   ],
+   "pos": [
+    0,
+    0.9,
+    0
+   ],
+   "cor": "#90a4ae",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.68,
+    0.04,
+    0.015
+   ],
+   "pos": [
+    0,
+    0.94,
+    -0.253
+   ],
+   "cor": "#cfd8dc",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.015,
+    0.04,
+    0.5
+   ],
+   "pos": [
+    -0.333,
+    0.94,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.666,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.5,
+   "lados": 8,
+   "pos": [
+    0.39,
+    0.85,
+    -0.25
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.36,
+    0.84,
+    -0.2
+   ],
+   "cor": "#cfd8dc",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     0.4
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    -0.22,
+    0.94,
+    0.08
+   ],
+   "cor": "#fafafa",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.081,
+    0.015,
+    0.051
+   ],
+   "pos": [
+    -0.22,
+    0.96,
+    0.08
+   ],
+   "cor": "#ef5350",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.08,
+    0.04
+   ],
+   "pos": [
+    -0.1,
+    0.94,
+    0.1
+   ],
+   "cor": "#66bb6a",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.08,
+   "lados": 8,
+   "pos": [
+    0.05,
+    0.94,
+    0.12
+   ],
+   "cor": "#ff8f00",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.07,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.026,
+   "altura": 0.02,
+   "lados": 8,
+   "pos": [
+    0.05,
+    1.02,
+    0.12
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.07,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.02,
+    0.18
+   ],
+   "pos": [
+    0.1,
+    0.94,
+    -0.1
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "raioTopo": 0.022,
+   "altura": 0.035,
+   "lados": 8,
+   "pos": [
+    0.03,
+    0.96,
+    -0.1
+   ],
+   "cor": "#fafafa",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.15,
+    0.12
+   ],
+   "pos": [
+    -0.37,
+    0.65,
+    0
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.001
+  }
+ ]
+}

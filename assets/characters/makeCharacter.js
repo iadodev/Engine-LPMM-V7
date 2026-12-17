@@ -5,6 +5,8 @@
 import * as THREE from 'three';
 import { buildSkeleton, DIMS, headSurface } from './skeleton.js';
 import { mat, rbox, sphere, cylinder, torus, ico, mesh } from './helpers.js';
+import { montarItem74 } from './itens74.js';
+import { naMao } from '../scenery/produtos74.js';
 import { addHair, addHat, addGlasses, addFacialHair, addHeld } from './parts.js';
 import { vestirTopo, calcar, addAcessorios, HAT_NAO_COBRE } from './parts_v4.js';
 
@@ -188,8 +190,13 @@ export function makeCharacter(userConfig = {}) {
   if (c.face.glasses) addGlasses(head);
   addFacialHair(head, c.face, c.face.facialHairColor);
 
-  addHeld(joints.handR, c.held.R);
-  addHeld(joints.handL, c.held.L);
+  const itens74 = [];
+  for (const lado of ['R','L']) {
+    const mao = joints['hand'+lado];
+    const item = c.v74 && naMao(mao, c, lado);
+    if (item) itens74.push(item);
+    else if (!c.v74 || c.itensLeves || !montarItem74(mao,c.held[lado])) addHeld(mao, c.held[lado]);
+  }
   vestirTopo(c, joints);
   addAcessorios(c, joints, head);
 
@@ -203,11 +210,11 @@ export function makeCharacter(userConfig = {}) {
     rest.head = [-stoop * 0.7, 0, 0];
   }
 
-  root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  root.traverse((o) => { if (o.isMesh && !o.userData.semSombra) { o.castShadow = true; o.receiveShadow = true; } });
 
   const character = {
     name: c.name,
-    config: c,
+    config: c, itens74,
     root,
     joints,
     faceRig,

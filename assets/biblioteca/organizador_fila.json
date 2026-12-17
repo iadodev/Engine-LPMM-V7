@@ -1,0 +1,119 @@
+{
+ "id": "organizador_fila",
+ "nome": "Organizador de fila (pedestais com fita)",
+ "categoria": "transporte",
+ "descricao": "Duas linhas paralelas de 5 pedestais cromados com fita azul retrátil, formando um corredor de fila de 1,2 m de largura ao longo de Z (de z=0 a z=6)",
+ "cores": {
+  "principal": "#1565c0"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 0.02,
+   "pos": [
+    0.6,
+    0,
+    0
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.8,
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 0.02,
+   "pos": [
+    -0.6,
+    0,
+    0
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.8,
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.93,
+   "pos": [
+    0.6,
+    0.02,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.8,
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.93,
+   "pos": [
+    -0.6,
+    0.02,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.8,
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.01,
+    0.05,
+    6
+   ],
+   "pos": [
+    0.6,
+    0.855,
+    3
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.01,
+    0.05,
+    6
+   ],
+   "pos": [
+    -0.6,
+    0.855,
+    3
+   ],
+   "cor": "$principal"
+  }
+ ]
+}

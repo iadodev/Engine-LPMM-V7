@@ -1,0 +1,288 @@
+{
+ "id": "cilindro_oxigenio",
+ "nome": "Cilindro de oxigênio",
+ "categoria": "interior",
+ "descricao": "Cilindro de oxigênio verde num carrinho, com válvula, manômetro, mangueira e máscara",
+ "cores": {
+  "principal": "#2e7d32"
+ },
+ "variantes": {
+  "cinza": {
+   "principal": "#78909c"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.03,
+   "lados": 12,
+   "pos": [
+    0.17,
+    0.07,
+    -0.05
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.03,
+   "lados": 12,
+   "pos": [
+    -0.14,
+    0.07,
+    -0.05
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.05,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    0.1
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.03,
+    0.26
+   ],
+   "pos": [
+    0,
+    0.05,
+    0.02
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "altura": 1,
+   "lados": 16,
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "raioTopo": 0.04,
+   "altura": 0.1,
+   "lados": 16,
+   "pos": [
+    0,
+    1.08,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.112,
+   "altura": 0.12,
+   "lados": 16,
+   "pos": [
+    0,
+    0.66,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.08,
+   "lados": 8,
+   "pos": [
+    0,
+    1.18,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.015,
+   "lados": 10,
+   "pos": [
+    0,
+    1.26,
+    0
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.06,
+    0.05
+   ],
+   "pos": [
+    0.05,
+    1.19,
+    0
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.5,
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.02,
+   "lados": 12,
+   "pos": [
+    0.07,
+    1.23,
+    0.025
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#fafafa"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.035,
+   "espessura": 0.005,
+   "lados": 12,
+   "pos": [
+    0.07,
+    1.23,
+    0.046
+   ],
+   "cor": "#424242"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.08,
+     1.2,
+     0.02
+    ],
+    [
+     0.2,
+     1.05,
+     0.12
+    ],
+    [
+     0.22,
+     0.8,
+     0.15
+    ],
+    [
+     0.15,
+     0.58,
+     0.13
+    ]
+   ],
+   "raio": 0.007,
+   "cor": "#b3e5fc"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.04,
+   "achatar": [
+    1,
+    1.2,
+    0.6
+   ],
+   "lados": 8,
+   "pos": [
+    0.15,
+    0.54,
+    0.14
+   ],
+   "cor": "#e1f5fe",
+   "opacidade": 0.75
+  },
+  {
+   "forma": "toro",
+   "raio": 0.115,
+   "espessura": 0.012,
+   "lados": 16,
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#424242"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.85,
+    0.02
+   ],
+   "pos": [
+    -0.08,
+    0.08,
+    -0.13
+   ],
+   "cor": "#424242",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.16,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.2,
+   "lados": 8,
+   "pos": [
+    0.1,
+    0.93,
+    -0.13
+   ],
+   "giro": [
+    0,
+    0,
+    90
+   ],
+   "cor": "#212121"
+  }
+ ]
+}

@@ -111,3 +111,33 @@ O kit já está no mesmo formato (1080×1920, 30 fps) e num ritmo parecido (uma 
 ## 4. O que não vamos copiar
 - O personagem boneco de madeira com capacete amarelo e o estilo exato dos títulos: o kit já tem o próprio elenco (mundinho) e a própria identidade.
 - Telas de "jogo em breve" e cartões de outros canais.
+
+## Releitura visual de 16/12/2026 · base para a 7.4
+
+Sete arquivos locais em Downloads/vídeos, somente leitura. FFmpeg, uma imagem por seis segundos (centros em 3, 9, 15 s etc.). Tempos abaixo são amostras da ação visível, com incerteza de cerca de três segundos nas transições. Não são medições de retenção. As lacunas acima descrevem a V6 à época.
+
+| Tema | Primeiro quadro amostrado (3 s) | Mudanças visíveis e escalada (s) | Surpresa | Fechamento observado |
+|---|---|---|---|---|
+| Encanamento | Corte do chão e banheiro | 9 alaga, 15 volta, 33 escoamento, 51 analogia, 75 reservatório, 99 boia, 129 pia | 141 separação sob a pia, 153 caminho até a rua | 165 chuveiro funcionando, 171 casa inteira |
+| Poste | Pontos em movimento no fio | 9 noite, 21 detalhe, 33 fundação, 51 erro, 69 rede, 81 luz, 105 gráfico, 123 transformador | 147–153 luz automática depois do medidor | 165 quadro de casa, 177 volta ao bairro |
+| Gôndola | Janela vista de fora, risco imediato | 15 viga, 21 analogia, 39 forças, 51 plataforma, 63 inclina, 81 volta, 99 cabo | 129 vidro trincado, 147–165 escala do prédio | 171 ponto de vista interno, 177 convite |
+| Elevador | Subida a pé acelerada | 15 edifício, 27 máquina, 39 contrapeso, 51 roda, 69 vão, 87 passageiros, 105 falta de luz | 123 queda, 135–153 mecanismos em corte | 159 base, 165 chegada, 171 prédio e pergunta |
+| Estádio | Campo de terra com jogadores | 15 grama, 21 lama, 33 drenagem, 45 torcida, 57 sol, 69 cobertura, 87 sombras | 111 gargalo de saída depois da iluminação | 123 saídas, 135 estádio inteiro |
+| Encosta | Casa no declive | 9 pilares, 21 chuva, 27 deslizamento, 57 escorrega, 63 volta, 75 corte, 99 malha | 129 barreira, 147–159 transporte de compras | 165 fachada, 171 vista ampla |
+| Porão | Cômodo embaixo do piso | 15 apoio, 27 volta, 45 contenção, 63 água, 81 fresta, 99 dreno, 123 banheiro | 135–159 bombeamento e entrada pela janela | 171 casa em corte, 177 convite |
+
+A troca de problema costuma atravessar dois ou três quadros amostrados. A imagem muda antes disso. Manter um eixo de ação, mostrar a consequência e então abrir o plano para revelar onde a peça se encaixa. No banheiro, as juntas dão escala. Na fachada, atrás do vidro veem-se poltrona, quadro e gente. No estádio, a câmera desce até os tubos antes de voltar ao gramado. São princípios de composição, sem incorporar imagens, fala ou som desses vídeos.
+
+### Abertura e intervalo das viradas
+
+Segunda leitura a um quadro por segundo. O tempo do gancho é a primeira evidência visual amostrada, com precisão de um segundo. Intervalos aproximados calculados pelas viradas da tabela anterior, sujeitos à amostragem de seis segundos.
+
+| Tema | Gancho (s) | Intervalo entre viradas listadas (s) |
+|---|---|---|
+| Porão | 0–1, terra em corte sob a sala | 12–24 |
+| Encanamento | 1–2, chão se abre diante da casa | 6–30 |
+| Poste | 0–1, postes surgem ao longo da via | 12–24 |
+| Gôndola | 0–1, alcance difícil pela janela | 6–18 |
+| Elevador | 1–2, entregador diante dos lances | 12–18 |
+| Estádio | 0–1, times alinhados sobre terra | 6–18 |
+| Encosta | 0–1, apoio da casa no declive | 6–30 |

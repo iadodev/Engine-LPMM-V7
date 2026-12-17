@@ -1,0 +1,15 @@
+{
+ "id": "pendrive",
+ "nome": "Pendrive",
+ "categoria": "tecnologia",
+ "descricao": "Pendrive USB com corpo colorido, conector metálico e luzinha",
+ "cores": {"principal": "#1e88e5"},
+ "variantes": {"vermelho": {"principal": "#e53935"}},
+ "pecas": [
+  {"forma": "caixa", "tam": [0.022, 0.009, 0.05], "cor": "$principal", "arredondar": 0.003, "nome": "corpo"},
+  {"forma": "caixa", "tam": [0.014, 0.006, 0.016], "pos": [0, 0.0015, 0.033], "cor": "#cfd8dc", "metal": 0.9, "nome": "conector"},
+  {"forma": "caixa", "tam": [0.004, 0.002, 0.004], "pos": [0.003, 0.004, 0.036], "cor": "#37474f"},
+  {"forma": "esfera", "raio": 0.0018, "pos": [0, 0.009, -0.015], "cor": "#ff9800", "brilho": 2},
+  {"forma": "toro", "raio": 0.005, "espessura": 0.0015, "pos": [0, 0.0045, -0.027], "giro": [90, 0, 0], "cor": "#90a4ae"}
+ ]
+}

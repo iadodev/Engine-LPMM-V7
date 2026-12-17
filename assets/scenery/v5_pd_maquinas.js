@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import { bx, cyl, rbox, matDouble } from './kit.js';
 import { PD, M, oca, viga, tubo, piv, tuboAberto, fase, vidro, luz, TAU } from './v5_por_dentro.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const RX = [0, 0, Math.PI / 2]; // cilindro deitado ao longo de X
 const RZ = [Math.PI / 2, 0, 0]; // cilindro deitado ao longo de Z
@@ -384,3 +387,5 @@ PD('turbina_aviao', 'Turbina de avião por dentro', 'Motor a jato (turbofan) em 
       jato: ['fumaca', [[0.35, 0.62, 0.08], [0.9, 0.62, 0.05], [1.3, 0.62, 0]], { tam: 0.035, taxa: 35 }],
     },
   });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

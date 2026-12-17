@@ -1,3 +1,4 @@
+import { quantidade74 } from './orcamento74.js';
 // V5 — geradores, membros, rótulos em lote, grupos e câmera curta (JS puro: Node e navegador).
 // Roda no começo de prepararStoryboard, só com "versao": 5. Tudo vira objetos/personagens/escritas comuns,
 // então o resto do motor não muda.
@@ -161,11 +162,13 @@ export const arquivoSeguro = (n) => /^[\w\-. /]+$/.test(n) && !n.split('/').incl
 
 // animais em grupo: {"grupo":{"asset":"vaca","n":6,"area":[x0,z0,x1,z1]}} (ou "assets":[...], "pos"/"centro"+"raio")
 // vira N objetos espalhados (semente fixa), cada um com fase/escala/giro próprios; o nome vira grupo (câmera "geral:rebanho").
-function grupoAnimais(item, avisos, usados) {
+function grupoAnimais(item, avisos, usados,limite) {
   const g = item.grupo || {};
   const assets = lista(g.assets || g.asset);
   const nome = g.nome || item.nome || item.id || (assets[0] ? `${assets[0]}s` : 'animais');
-  const n = Math.min(200, Math.max(0, Math.round(g.n ?? 6)));
+  const pedido=Math.max(0,Math.round(g.n??6));
+  const n = Math.min(limite,pedido);
+  if(pedido>limite) avisos.push('Grupo '+nome+': couberam '+limite+' de '+pedido+' animais. Divida o rebanho em planos.');
   if (!assets.length || !n) { avisos.push(`grupo "${nome}": falta "asset" ou "n" (ex.: {"grupo":{"asset":"vaca","n":6,"area":[-8,-6,8,2]}}).`); return { nome, ids: [], membros: [] }; }
   const centro = g.centro || g.pos || item.pos || [0, 0];
   const area = g.area || [centro[0] - (g.raio ?? 6), centro[1] - (g.raio ?? 4), centro[0] + (g.raio ?? 6), centro[1] + (g.raio ?? 4)];
@@ -202,9 +205,9 @@ export function expandirV5(sb, { lerArquivo = null, avisos = [] } = {}) {
   for (const parte of PARTES) for (const x of mundo[parte] || []) if (x.id && !x.gerar) usados.add(x.id);
   for (const c of sb.cenas || []) for (const parte of PARTES) for (const x of c[parte] || []) if (x.id && !x.gerar) usados.add(x.id);
 
-  const abrir = (lst, parte) => lista(lst).flatMap((x) => {
+  const abrir = (lst, parte, duracao=6) => lista(lst).flatMap((x) => {
     if (x?.grupo && typeof x.grupo === 'object') {
-      const g = grupoAnimais(x, avisos, usados);
+      const g = grupoAnimais(x, avisos, usados,sb.versao>=7?quantidade74(duracao,1800):200);
       if (grupos.has(g.nome)) avisos.push(`grupo: o nome "${g.nome}" aparece duas vezes.`);
       grupos.set(g.nome, g.ids);
       for (const m of g.membros) pos.set(m.id, { pos: m.pos, giro: m.giro || 0, parte });
@@ -226,7 +229,7 @@ export function expandirV5(sb, { lerArquivo = null, avisos = [] } = {}) {
   gruposSolto(mundo);
   for (const c of sb.cenas || []) gruposSolto(c);
   for (const parte of PARTES) if (mundo[parte]) mundo[parte] = abrir(mundo[parte], parte);
-  for (const c of sb.cenas || []) for (const parte of PARTES) if (c[parte]) c[parte] = abrir(c[parte], parte);
+  for (const c of sb.cenas || []) for (const parte of PARTES) if (c[parte]) c[parte] = abrir(c[parte], parte, c.dur || (c.fim-c.inicio) || 6);
   const membros = criarSeletor(grupos);
   const um = (sel) => (ehSeletor(sel, grupos) ? membros(sel)[0] ?? sel : sel);
 

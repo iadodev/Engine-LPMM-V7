@@ -1,0 +1,15 @@
+{
+ "id": "passaporte",
+ "nome": "Passaporte",
+ "categoria": "viagem",
+ "descricao": "Passaporte brasileiro fechado, de pé: capa azul-escura, páginas creme na borda e brasão dourado (use escala 2 a 4 para aparecer bem)",
+ "cores": {"principal": "#0d2a5c"},
+ "pecas": [
+  {"forma": "caixa", "tam": [0.09, 0.125, 0.012], "pos": [0, 0, 0], "cor": "$principal", "arredondar": 0.004, "nome": "capa"},
+  {"forma": "caixa", "tam": [0.004, 0.118, 0.01], "pos": [0.044, 0.0035, 0], "cor": "#f5f0dc", "nome": "paginas"},
+  {"forma": "toro", "raio": 0.018, "espessura": 0.003, "pos": [0, 0.07, 0.0065], "cor": "#d4af37", "metal": 0.8, "brilho": 0.6, "nome": "brasao"},
+  {"forma": "esfera", "raio": 0.008, "pos": [0, 0.07, 0.0065], "cor": "#d4af37", "metal": 0.8},
+  {"forma": "caixa", "tam": [0.05, 0.006, 0.001], "pos": [0, 0.03, 0.0062], "cor": "#d4af37"},
+  {"forma": "caixa", "tam": [0.05, 0.005, 0.001], "pos": [0, 0.105, 0.0062], "cor": "#d4af37"}
+ ]
+}

@@ -26,20 +26,20 @@ if (fs.existsSync(destino) && !args.includes('--forcar')) { console.error('Já e
 let frases = lerJSON(path.join(pasta, 'frases.json'), []);
 const canal = lerJSON(path.join(raiz, 'config', 'canal.json'), {});
 if (!frases.length) {
-  // sem voz ainda: estima pelo texto (≈ 2,6 palavras/s)
+  // sem voz ainda: estima pelo texto (≈ 2,8 palavras/s incluindo pausas)
   const txt = fs.existsSync(path.join(pasta, 'narracao.txt')) ? fs.readFileSync(path.join(pasta, 'narracao.txt'), 'utf8') : '';
   let t = 0;
-  frases = txt.split(/(?<=[.!?…])\s+/).map((s) => s.trim()).filter(Boolean).map((texto, i) => { const d = texto.split(/\s+/).length / 2.6; const f = { n: i + 1, texto, inicio: +t.toFixed(2), fim: +(t + d).toFixed(2) }; t += d + 0.3; return f; });
+  frases = txt.split(/(?<=[.!?…])\s+/).map((s) => s.trim()).filter(Boolean).map((texto, i) => { const d = texto.split(/\s+/).length / 2.8; const f = { n: i + 1, texto, inicio: +t.toFixed(2), fim: +(t + d).toFixed(2) }; t += d; return f; });
   if (!frases.length) { console.error('Não achei frases.json nem narracao.txt neste projeto.'); process.exit(1); }
   fs.writeFileSync(path.join(pasta, 'frases.json'), JSON.stringify(frases, null, 1));
   console.log('Sem voz ainda: tempos estimados pelo texto (frases.json provisório; a voz gera o definitivo).');
 }
 
-// agrupa frases curtas (cena de 2,5 a 5 s)
+// Mantenha a consequência no mesmo plano, até o próximo problema.
 const grupos = [];
 for (const f of frases) {
   const g = grupos[grupos.length - 1];
-  if (g && (f.fim - g[0].inicio) < 3.2 && (g[g.length - 1].fim - g[0].inicio) < 2.4) g.push(f); else grupos.push([f]);
+  if (g && (f.fim - g[0].inicio) < 6.8 && !/^(mas |só que |até que |de repente )/i.test(f.texto) && (g[g.length - 1].fim - g[0].inicio) < 4.5) g.push(f); else grupos.push([f]);
 }
 const narrador = valor('narrador') || canal.elenco?.principal || canal.protagonista || 'mundinho';
 const estrutura = valor('estrutura');
@@ -92,6 +92,7 @@ const sb = {
     const c = { frases: g.map((f) => f.n), nota: g.map((f) => f.texto).join(' ') };
     const papel = papeis(i, grupos.length, c.nota);
     if (papel) c.papel = papel;
+    if (versao >= 7 && !papel) c.papel = i===0 ? 'problema visível desde o primeiro instante' : i===grupos.length-1 ? 'resultado, escolha e retorno ao gancho' : i===Math.ceil(grupos.length*.6) ? 'surpresa ligada à tentativa anterior' : 'mude a ação no plano e mostre a consequência';
     // V7 corrente de erros: o mascote sofre a consequência de cada problema; o fecho pede o comentário
     if (versao >= 7 && estrutura === 'corrente_de_erros') {
       const r = i > 0 && i < grupos.length - 1 && ehProblema(c.nota) ? reacaoDaFala(c.nota) : null;

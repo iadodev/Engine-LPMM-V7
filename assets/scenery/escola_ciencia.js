@@ -2,8 +2,11 @@
 // Objetos que "acontecem" têm update(t) (giram, batem, piscam) ou setProgress (etapa: nível, abertura, carga...).
 
 import * as THREE from 'three';
-import { register, bx, cyl, ball, mesh, rbox, sphere, cylinder, rng } from './kit.js';
+import { register, bx, cyl, ball, mesh, rbox, sphere, cylinder, rng, versaoDoCenario } from './kit.js';
 import { placaTexto } from './texto.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const TAU = Math.PI * 2;
 const cl = (x) => Math.min(1, Math.max(0, x));
@@ -154,7 +157,8 @@ register('microscopio', {
   make(g, p) {
     const k = p.tamanho / 0.5; const r = new THREE.Group(); r.scale.setScalar(k); g.add(r);
     bx(r, '#eceff1', 0.25, 0.04, 0.3, 0, 0, 0, 0.02);
-    bx(r, '#eceff1', 0.06, 0.32, 0.06, 0, 0.04, -0.1, 0.02);
+    if (versaoDoCenario() >= 7) bx(r, '#eceff1', 0.06, 0.32, 0.12, 0, 0.04, -0.07, 0.02); // V7.2: braço encosta na platina e no tubo
+    else bx(r, '#eceff1', 0.06, 0.32, 0.06, 0, 0.04, -0.1, 0.02);
     bx(r, '#263238', 0.18, 0.02, 0.16, 0, 0.16, 0.03, 0.005);
     const tubo = m3(r, new THREE.CylinderGeometry(0.035, 0.03, 0.26, 10), new THREE.MeshStandardMaterial({ color: '#eceff1' }), [0, 0.34, 0.02], [0.35, 0, 0]);
     void tubo;
@@ -212,7 +216,7 @@ register('circuito', {
   params: { progress: [1, 'ligado 0..1'] }, variants: { desligado: { progress: 0 } },
   make(g, p) {
     bx(g, '#a9743f', 2, 0.06, 1.2, 0, 0, 0, 0.02);
-    cyl(g, '#263238', 0.1, 0.1, 0.32, -0.6, 0.06, 0.2, 12).rotation.z = Math.PI / 2;
+    cyl(g, '#263238', 0.1, 0.1, versaoDoCenario() >= 7 ? 0.42 : 0.32, -0.6, 0.06, 0.2, 12).rotation.z = Math.PI / 2; // V7.2: pilha encosta nos fios
     const pil = g.children[g.children.length - 1]; pil.position.set(-0.6, 0.16, 0.2);
     const fio = (a, b) => { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = d.length(); const m = mesh(cylinder(0.015, 0.015, L, 5), '#e53935', { parent: g }); m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
     fio([-0.4, 0.16, 0.2], [0.6, 0.12, 0.2]); fio([0.6, 0.12, 0.2], [0.6, 0.12, -0.3]); fio([0.6, 0.12, -0.3], [0.15, 0.12, -0.3]); fio([-0.15, 0.12, -0.3], [-0.8, 0.12, -0.3]); fio([-0.8, 0.12, -0.3], [-0.8, 0.16, 0.2]);
@@ -248,11 +252,12 @@ register('polia', {
     bx(g, '#795548', 1.1, 0.1, 0.12, 0, H, 0, 0.02);
     const roda = new THREE.Group(); roda.position.set(0, H - 0.3, 0); g.add(roda);
     m3(roda, new THREE.CylinderGeometry(0.25, 0.25, 0.08, 16), new THREE.MeshStandardMaterial({ color: '#9aa3ad', flatShading: true }), [0, 0, 0], [Math.PI / 2, 0, 0]);
-    bx(roda, '#455a64', 0.04, 0.4, 0.09, 0, -0.2, 0, 0.01);
+    const v7 = versaoDoCenario() >= 7; // V7.2: suporte da roda preso na trave; peso apoiado no chão
+    bx(roda, '#455a64', 0.04, v7 ? 0.5 : 0.4, 0.09, 0, -0.2, 0, 0.01);
     const corda1 = bx(g, '#d7b27a', 0.025, 1, 0.025, -0.25, 0, 0, 0.005);
     const corda2 = bx(g, '#d7b27a', 0.025, 1, 0.025, 0.25, 0, 0, 0.005);
     const peso = new THREE.Group(); g.add(peso); bx(peso, '#455a64', 0.35, 0.35, 0.35, 0, 0, 0, 0.04);
-    const set = (q) => { const y = 0.05 + cl(q) * (H - 1.2); peso.position.set(0.25, y, 0); const L2 = Math.max(0.01, H - 0.3 - y - 0.35); corda2.scale.y = L2; corda2.position.y = y + 0.35 + L2 / 2; corda1.scale.y = H - 0.6; corda1.position.y = 0.3 + (H - 0.6) / 2; roda.rotation.z = -cl(q) * 6; };
+    const set = (q) => { const y = (v7 ? 0 : 0.05) + cl(q) * (H - 1.2); peso.position.set(0.25, y, 0); const L2 = Math.max(0.01, H - 0.3 - y - 0.35); corda2.scale.y = L2; corda2.position.y = y + 0.35 + L2 / 2; corda1.scale.y = H - 0.6; corda1.position.y = 0.3 + (H - 0.6) / 2; roda.rotation.z = -cl(q) * 6; };
     set(p.progress);
     g.userData.setProgress = set;
   },
@@ -615,3 +620,5 @@ register('asteroide', {
     g.userData.update = (t) => { m.rotation.set(t * 0.4, t * 0.3, 0); };
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

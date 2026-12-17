@@ -25,6 +25,13 @@ export const CURVAS = {
 export const curva = (nome) => CURVAS[nome] || CURVAS.linear;
 export const popBack = (x) => { const c = 1.70158; const k = x - 1; return 1 + (c + 1) * k * k * k + c * k * k; };
 
+// V7: rótulo (largura "larg") preso num objeto não é cortado pela lateral da tela; quando o objeto (em ax) sai, o rótulo sai
+// junto, sem pulo
+export function naTela(x, larg, ax, W) {
+  const m = W * 0.02 + larg / 2;
+  return Math.max(m - Math.max(0, -ax), Math.min(W - m + Math.max(0, ax - W), x));
+}
+
 // keyframes [[t, valor], ...] → valor no instante t (valor número)
 export function chaves(ks, t, suave = false) {
   if (!ks.length) return 0;

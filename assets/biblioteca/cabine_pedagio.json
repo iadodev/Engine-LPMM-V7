@@ -1,0 +1,444 @@
+{
+ "id": "cabine_pedagio",
+ "nome": "Cabine de pedágio",
+ "categoria": "urbano",
+ "descricao": "Cabine de pedágio sobre ilha de concreto, com janela de atendimento aberta em -X, balcão, monitor, teto e zebrado amarelo e preto nas pontas",
+ "cores": {
+  "principal": "#1565c0"
+ },
+ "variantes": {
+  "laranja": {
+   "principal": "#ef6c00"
+  },
+  "verde": {
+   "principal": "#2e7d32"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.7,
+    0.24,
+    9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#c9ccd0",
+   "arredondar": 0.06,
+   "nome": "ilha"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.45,
+    0.5
+   ],
+   "pos": [
+    0,
+    0.24,
+    -4.1
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.08
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.47,
+    0.52
+   ],
+   "pos": [
+    -0.5,
+    0.24,
+    -4.1
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.47,
+    0.52
+   ],
+   "pos": [
+    0,
+    0.24,
+    -4.1
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.47,
+    0.52
+   ],
+   "pos": [
+    0.5,
+    0.24,
+    -4.1
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.45,
+    0.5
+   ],
+   "pos": [
+    0,
+    0.24,
+    4.1
+   ],
+   "cor": "#fdd835",
+   "arredondar": 0.08
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.47,
+    0.52
+   ],
+   "pos": [
+    -0.5,
+    0.24,
+    4.1
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.47,
+    0.52
+   ],
+   "pos": [
+    0,
+    0.24,
+    4.1
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.47,
+    0.52
+   ],
+   "pos": [
+    0.5,
+    0.24,
+    4.1
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.9,
+   "pos": [
+    -0.62,
+    0.24,
+    -3
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.9,
+   "pos": [
+    -0.62,
+    0.24,
+    2
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.9,
+   "pos": [
+    0.62,
+    0.24,
+    -3
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.9,
+   "pos": [
+    0.62,
+    0.24,
+    2
+   ],
+   "cor": "#fdd835"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.1,
+    2.3
+   ],
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "cor": "#90a4ae",
+   "nome": "piso"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.95,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.34,
+    1.11
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.95,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.34,
+    -1.11
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.95,
+    2.3
+   ],
+   "pos": [
+    0.71,
+    0.34,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.8,
+    2.3
+   ],
+   "pos": [
+    -0.71,
+    0.34,
+    0
+   ],
+   "cor": "$principal",
+   "nome": "parede_janela"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.06,
+    1.2
+   ],
+   "pos": [
+    -0.82,
+    1.14,
+    0
+   ],
+   "cor": "#eceff1",
+   "nome": "balcao"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    1.35,
+    0.1
+   ],
+   "pos": [
+    -0.71,
+    1.2,
+    -1.11
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    1.35,
+    0.1
+   ],
+   "pos": [
+    -0.71,
+    1.2,
+    1.11
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    1.35,
+    0.1
+   ],
+   "pos": [
+    0.71,
+    1.2,
+    -1.11
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    1.35,
+    0.1
+   ],
+   "pos": [
+    0.71,
+    1.2,
+    1.11
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.4,
+    1.2,
+    0.03
+   ],
+   "pos": [
+    0,
+    1.29,
+    1.11
+   ],
+   "cor": "#90caf9",
+   "opacidade": 0.3,
+   "metal": 0.2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.4,
+    1.2,
+    0.03
+   ],
+   "pos": [
+    0,
+    1.29,
+    -1.11
+   ],
+   "cor": "#90caf9",
+   "opacidade": 0.3,
+   "metal": 0.2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    0.71,
+    1.29,
+    0
+   ],
+   "cor": "#90caf9",
+   "opacidade": 0.3,
+   "metal": 0.2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    0.2,
+    2.8
+   ],
+   "pos": [
+    0,
+    2.52,
+    0
+   ],
+   "cor": "#f5f5f5",
+   "arredondar": 0.06,
+   "nome": "teto"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.04,
+    0.1,
+    2.84
+   ],
+   "pos": [
+    0,
+    2.46,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.36,
+    0.06
+   ],
+   "pos": [
+    0.3,
+    1.3,
+    0.6
+   ],
+   "cor": "#263238",
+   "nome": "monitor"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.3,
+    0.02
+   ],
+   "pos": [
+    0.3,
+    1.33,
+    0.56
+   ],
+   "cor": "#4fc3f7",
+   "brilho": 1
+  }
+ ]
+}

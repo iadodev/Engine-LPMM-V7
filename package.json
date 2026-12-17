@@ -1,10 +1,10 @@
 {
   "name": "engine-lpmm-v7",
-  "version": "7.0.0",
+  "version": "7.4.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
-  "description": "Kit para criar vídeos 3D explicativos (estilo cartoon low-poly) com IA: 201 personagens, 222 animações, 1011 objetos, 60 cenários, objetos por dentro, famílias de variantes, diretor de cena automático, mundo vivo, perfis de desempenho, 51 receitas, som gerado, render paralelo, guia de economia de tokens e o painel web MundoModelado Render Studio.",
+  "description": "Engine-LPMM para vídeos 3D verticais do MundoModelado. Inclui 1.202 objetos, 249 animações, 201 personagens, diretor automático, som procedural em estéreo e renderização Rust.",
   "engines": {
     "node": ">=18"
   },
@@ -22,6 +22,7 @@
     "catalogo": "node tools/catalogo.mjs",
     "esboco": "node tools/esboco.mjs",
     "video": "node tools/video.mjs",
+    "tiras": "node tools/tiras.mjs",
     "studio": "node tools/render-studio.mjs",
     "galeria": "node tools/miniaturas.mjs",
     "compactar": "node tools/compactar.mjs",

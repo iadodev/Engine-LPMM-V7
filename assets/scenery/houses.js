@@ -1,6 +1,9 @@
 // Casas prontas (térrea, colonial, sobrado, moderna). Fachada para +Z, centradas no chão.
 
 import { register, PAL, bx, cyl, win, door, facade, gableRoof, hipRoof } from './kit.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const BASE = '#bdb6a6';
 
@@ -163,3 +166,5 @@ register('casa_moderna', {
     }
   },
 });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

@@ -1,0 +1,23 @@
+{
+ "id": "estator_motor",
+ "nome": "Estator de motor elétrico (aberto)",
+ "categoria": "tecnologia",
+ "descricao": "Estator de motor elétrico deitado e aberto: anel de 6 bobinas de cobre com núcleos de ferro viradas para o centro, sobre uma base, com carcaça transparente. O rotor (rotor_ima) vai no centro",
+ "cores": {"principal": "#d4793a"},
+ "pecas": [
+  {"forma": "cilindro", "raio": 1.05, "altura": 0.06, "cor": "#37474f", "metal": 0.5, "lados": 48},
+  {"forma": "toro", "raio": 0.88, "espessura": 0.05, "pos": [0, 0.12, 0], "giro": [90, 0, 0], "cor": "#78909c", "metal": 0.8},
+  {"forma": "toro", "raio": 0.88, "espessura": 0.05, "pos": [0, 0.46, 0], "giro": [90, 0, 0], "cor": "#78909c", "metal": 0.8},
+  {"forma": "caixa", "tam": [0.22, 0.05, 0.36], "pos": [0, 0.05, 0.66], "repetir": {"n": 6, "giro": 60}, "cor": "#546e7a", "metal": 0.6},
+  {"forma": "caixa", "tam": [0.22, 0.4, 0.36], "pos": [0, 0.1, 0.66], "repetir": {"n": 6, "giro": 60}, "cor": "#78909c", "metal": 0.7},
+  {"forma": "caixa", "tam": [0.38, 0.44, 0.05], "pos": [0, 0.08, 0.47], "repetir": {"n": 6, "giro": 60}, "cor": "#90a4ae", "metal": 0.8},
+  {"forma": "toro", "raio": 0.235, "espessura": 0.034, "pos": [0, 0.3, 0.54], "repetir": {"n": 6, "giro": 60}, "cor": "$principal", "metal": 0.6},
+  {"forma": "toro", "raio": 0.235, "espessura": 0.034, "pos": [0, 0.3, 0.6], "repetir": {"n": 6, "giro": 60}, "cor": "$principal", "metal": 0.6},
+  {"forma": "toro", "raio": 0.235, "espessura": 0.034, "pos": [0, 0.3, 0.66], "repetir": {"n": 6, "giro": 60}, "cor": "$principal", "metal": 0.6},
+  {"forma": "toro", "raio": 0.235, "espessura": 0.034, "pos": [0, 0.3, 0.72], "repetir": {"n": 6, "giro": 60}, "cor": "$principal", "metal": 0.6},
+  {"forma": "cilindro", "raio": 1.0, "altura": 0.62, "pos": [0, 0.06, 0], "cor": "#b3e5fc", "opacidade": 0.12, "lados": 48, "nome": "carcaca"},
+  {"forma": "tubo", "pontos": [[0.95, 0.5, 0], [1.2, 0.3, 0.1], [1.35, 0.02, 0.3]], "raio": 0.03, "cor": "#ff6d00"},
+  {"forma": "tubo", "pontos": [[0.95, 0.5, -0.15], [1.25, 0.3, -0.1], [1.4, 0.02, 0.05]], "raio": 0.03, "cor": "#ff6d00"},
+  {"forma": "tubo", "pontos": [[0.95, 0.5, 0.15], [1.15, 0.3, 0.3], [1.3, 0.02, 0.55]], "raio": 0.03, "cor": "#ff6d00"}
+ ]
+}

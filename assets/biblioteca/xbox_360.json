@@ -1,0 +1,25 @@
+{
+ "id": "xbox_360",
+ "nome": "Xbox 360",
+ "categoria": "tecnologia",
+ "descricao": "Videogame Xbox 360 branco deitado, com bandeja de disco, entradas USB e anel de luz verde no botão (variante vermelho: três luzes vermelhas)",
+ "cores": {"principal": "#f4f4f2", "luz": "#3dff5a", "luz4": "#3dff5a"},
+ "variantes": {"vermelho": {"luz": "#ff1a1a", "luz4": "#2b2b2b"}, "preto": {"principal": "#2a2a2a"}},
+ "pecas": [
+  {"forma": "caixa", "tam": [0.31, 0.083, 0.26], "cor": "$principal", "arredondar": 0.012, "nome": "corpo"},
+  {"forma": "caixa", "tam": [0.29, 0.004, 0.24], "pos": [0, 0.083, 0], "cor": "#e3e3e0", "arredondar": 0.002},
+  {"forma": "caixa", "tam": [0.06, 0.06, 0.004], "pos": [-0.145, 0.012, 0.131], "cor": "#cfd3d6"},
+  {"forma": "caixa", "tam": [0.18, 0.006, 0.004], "pos": [-0.02, 0.05, 0.131], "cor": "#1d1d1d", "nome": "bandeja"},
+  {"forma": "caixa", "tam": [0.012, 0.006, 0.004], "pos": [0.055, 0.05, 0.132], "cor": "#9e9e9e"},
+  {"forma": "caixa", "tam": [0.016, 0.006, 0.004], "pos": [0.07, 0.02, 0.131], "cor": "#333333"},
+  {"forma": "caixa", "tam": [0.016, 0.006, 0.004], "pos": [0.095, 0.02, 0.131], "cor": "#333333"},
+  {"forma": "cilindro", "raio": 0.013, "altura": 0.004, "pos": [0.115, 0.043, 0.131], "giro": [90, 0, 0], "cor": "#d9dcde", "metal": 0.6, "nome": "botao"},
+  {"forma": "toro", "raio": 0.018, "espessura": 0.003, "arco": 85, "pos": [0.115, 0.043, 0.133], "giro": [0, 0, 5], "cor": "$luz", "brilho": 2, "nome": "luz1"},
+  {"forma": "toro", "raio": 0.018, "espessura": 0.003, "arco": 85, "pos": [0.115, 0.043, 0.133], "giro": [0, 0, 95], "cor": "$luz", "brilho": 2, "nome": "luz2"},
+  {"forma": "toro", "raio": 0.018, "espessura": 0.003, "arco": 85, "pos": [0.115, 0.043, 0.133], "giro": [0, 0, 185], "cor": "$luz", "brilho": 2, "nome": "luz3"},
+  {"forma": "toro", "raio": 0.018, "espessura": 0.003, "arco": 85, "pos": [0.115, 0.043, 0.133], "giro": [0, 0, 275], "cor": "$luz4", "brilho": 2, "nome": "luz4"},
+  {"forma": "caixa", "tam": [0.003, 0.05, 0.16], "pos": [-0.156, 0.016, 0], "cor": "#9a9a9a", "repetir": {"n": 1, "passo": [0, 0, 0]}},
+  {"forma": "caixa", "tam": [0.003, 0.05, 0.16], "pos": [0.156, 0.016, 0], "cor": "#9a9a9a"},
+  {"forma": "caixa", "tam": [0.24, 0.003, 0.02], "pos": [0, 0.087, -0.1], "cor": "#b0b0b0", "repetir": {"n": 4, "passo": [0, 0, 0.04]}}
+ ]
+}

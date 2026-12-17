@@ -1,0 +1,483 @@
+{
+ "id": "letra_o_troncos",
+ "nome": "Letra O gigante de troncos",
+ "categoria": "objetos",
+ "descricao": "Letra O deitada de 6 × 9 m feita de troncos e folhas (para o SOS gigante); o topo aponta para -Z",
+ "cores": {
+  "principal": "#4e342e"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 6,
+   "pos": [
+    -3,
+    0.2,
+    -4.8
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.2,
+   "giro": [
+    0.191,
+    -0.191,
+    -89.9994
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 6.0001,
+   "pos": [
+    -3,
+    0.2,
+    -4.25
+   ],
+   "cor": "#5d4037",
+   "raioTopo": 0.25,
+   "giro": [
+    0.2865,
+    -0.2865,
+    -89.9986
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5.52,
+   "pos": [
+    -2.76,
+    0.5,
+    -4.5
+   ],
+   "cor": "#3e2723",
+   "raioTopo": 0.18,
+   "giro": [
+    0.2076,
+    -0.2076,
+    -89.9992
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -2.28,
+    0.45,
+    -4.85
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -0.72,
+    0.45,
+    -4.15
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    0.84,
+    0.45,
+    -4.85
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    2.28,
+    0.45,
+    -4.15
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 9,
+   "pos": [
+    -2.82,
+    0.2,
+    -4.5
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.2,
+   "giro": [
+    89.9997,
+    -0.1273,
+    -0.1273
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 9,
+   "pos": [
+    -2.27,
+    0.2,
+    -4.5
+   ],
+   "cor": "#5d4037",
+   "raioTopo": 0.25,
+   "giro": [
+    89.9994,
+    -0.191,
+    -0.191
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 8.28,
+   "pos": [
+    -2.52,
+    0.5,
+    -4.14
+   ],
+   "cor": "#3e2723",
+   "raioTopo": 0.18,
+   "giro": [
+    89.9997,
+    -0.1384,
+    -0.1384
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -2.87,
+    0.45,
+    -3.42
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -2.17,
+    0.45,
+    -1.08
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -2.87,
+    0.45,
+    1.26
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -2.17,
+    0.45,
+    3.42
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 9,
+   "pos": [
+    2.22,
+    0.2,
+    -4.5
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.2,
+   "giro": [
+    89.9997,
+    -0.1273,
+    -0.1273
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 9,
+   "pos": [
+    2.77,
+    0.2,
+    -4.5
+   ],
+   "cor": "#5d4037",
+   "raioTopo": 0.25,
+   "giro": [
+    89.9994,
+    -0.191,
+    -0.191
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 8.28,
+   "pos": [
+    2.52,
+    0.5,
+    -4.14
+   ],
+   "cor": "#3e2723",
+   "raioTopo": 0.18,
+   "giro": [
+    89.9997,
+    -0.1384,
+    -0.1384
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    2.17,
+    0.45,
+    -3.42
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    2.87,
+    0.45,
+    -1.08
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    2.17,
+    0.45,
+    1.26
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    2.87,
+    0.45,
+    3.42
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 6,
+   "pos": [
+    -3,
+    0.2,
+    4.2
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.2,
+   "giro": [
+    0.191,
+    -0.191,
+    -89.9994
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 6.0001,
+   "pos": [
+    -3,
+    0.2,
+    4.75
+   ],
+   "cor": "#5d4037",
+   "raioTopo": 0.25,
+   "giro": [
+    0.2865,
+    -0.2865,
+    -89.9986
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 5.52,
+   "pos": [
+    -2.76,
+    0.5,
+    4.5
+   ],
+   "cor": "#3e2723",
+   "raioTopo": 0.18,
+   "giro": [
+    0.2076,
+    -0.2076,
+    -89.9992
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -2.28,
+    0.45,
+    4.15
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    -0.72,
+    0.45,
+    4.85
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    0.84,
+    0.45,
+    4.15
+   ],
+   "cor": "#2e7d32",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.55,
+   "pos": [
+    2.28,
+    0.45,
+    4.85
+   ],
+   "cor": "#1b5e20",
+   "achatar": [
+    1.1,
+    0.3,
+    0.8
+   ],
+   "lados": 8
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "janelas_luz",
+ "nome": "Claridade do mar nas janelas",
+ "categoria": "transporte",
+ "descricao": "Dois painéis azulados por fora das janelas da \"interior_cabine\" (para a cabine escura)",
+ "cores": {
+  "principal": "#4f9dc4"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.8,
+    11.5
+   ],
+   "pos": [
+    2.3,
+    0.6,
+    -1.6
+   ],
+   "cor": "$principal",
+   "brilho": 0.9
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.8,
+    11.5
+   ],
+   "pos": [
+    -2.3,
+    0.6,
+    -1.6
+   ],
+   "cor": "$principal",
+   "brilho": 0.9
+  }
+ ]
+}

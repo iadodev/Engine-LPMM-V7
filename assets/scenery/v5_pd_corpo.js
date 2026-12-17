@@ -1,7 +1,10 @@
 // V5 — objetos "por dentro": CORPO HUMANO (modelos ampliados em suportes; formato e helpers: v5_por_dentro.js).
 import * as THREE from 'three';
-import { bx, cyl, ball, rbox, matDouble, rng } from './kit.js';
+import { bx, cyl, ball, rbox, matDouble, rng, versaoDoCenario } from './kit.js';
 import { PD, M, viga, tubo, piv, helice, fase, vidro, luz, TAU } from './v5_por_dentro.js';
+import { marcarIds, desempatarArquivo } from './desempate72.js';
+
+const _desempate72 = marcarIds(); // V7.2: faces coplanares destes ids saem alguns mm (só na V7; desempate72.js)
 
 const RX = [0, 0, Math.PI / 2];
 // suporte de modelo de anatomia (base + haste até a altura y)
@@ -202,7 +205,8 @@ PD('olho_por_dentro', 'Olho por dentro', 'Olho em corte: esclera, córnea, íris
 PD('dente_por_dentro', 'Dente por dentro', 'Dente molar em corte: esmalte, dentina, polpa com nervo e vasos de sangue, raízes, gengiva e osso da mandíbula.',
   'esmalte:casca:ESMALTE|gengiva:casca:GENGIVA|dentina:estrutura:DENTINA|osso:estrutura:OSSO|polpa:miolo:POLPA|nervo:miolo:NERVO|vasos:miolo:VASOS DE SANGUE',
   (P) => {
-    const torno = (pts) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 28);
+    // V7.2: o perfil vem de cima para baixo, o que deixa as faces do torno para dentro (avesso); na V7 inverte a ordem
+    const torno = (pts) => new THREE.LatheGeometry((versaoDoCenario() >= 7 ? [...pts].reverse() : pts).map(([r, y]) => new THREE.Vector2(r, y)), 28);
     bx(P.osso, '#efebe9', 0.9, 0.52, 0.55, 0, 0, 0, 0.02);
     M(P.gengiva, rbox(0.9, 0.16, 0.55, 0.06), '#f48fb1', [0, 0.58, 0]);
     M(P.esmalte, torno([[0, 1.1], [0.16, 1.08], [0.21, 1.12], [0.27, 1.0], [0.28, 0.82], [0.23, 0.66], [0, 0.66]]), '#fafafa');
@@ -335,3 +339,5 @@ PD('pele_por_dentro', 'Pele por dentro', 'Pele em corte: epiderme, derme, gordur
       toque: ['eletricidade', [[0.25, 0.58, 0], [0.3, 0.45, 0.05], [0.45, 0.33, 0.1], [0.6, 0.3, 0.1]], { tam: 0.015, taxa: 15 }],
     },
   });
+
+desempatarArquivo(_desempate72); // V7.2: sem z-fighting na V7 (V1–V6 iguais)

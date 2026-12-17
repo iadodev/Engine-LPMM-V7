@@ -1,6 +1,9 @@
 // Legendas estilo "Shorts": poucas palavras por vez, em caixa alta, com a palavra falada em destaque.
 // Entrada: palavras = [{ palavra, inicio, fim }] (segundos) — gerado por `node tools/voz.mjs gerar`.
 
+// palavras pintadas como número; "um/uma" ficam de fora porque quase sempre são artigo
+export const NUMERO = /^(\d[\d.,]*%?|zero|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil|milhão|milhões|bilhão|bilhões|metade|dobro|triplo)$/i;
+
 export function criarLegendas(container, palavras, cfg = {}) {
   const porBloco = cfg.palavrasPorBloco ?? 1; // padrão: uma palavra por vez, como nos Shorts de referência
   const maiusculas = cfg.maiusculas ?? false; // padrão: frase normal, como nos Shorts de referência
@@ -26,11 +29,10 @@ export function criarLegendas(container, palavras, cfg = {}) {
   container.className = `legenda ${estilo}`;
   // palavras-chave coloridas: números e as palavras de "chaves" ({ "nitrogênio": "#ffd60a" })
   const chaves = Object.fromEntries(Object.entries(cfg.chaves || {}).map(([k, v]) => [k.toLowerCase(), v]));
-  const NUM = /^(\d[\d.,]*%?|zero|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil|milhão|milhões|bilhão|bilhões|metade|dobro|triplo)$/i;
   const corDe = (w) => {
     const limpa = w.toLowerCase().replace(/[^\p{L}\p{N}%.,]/gu, '').replace(/[.,]+$/, '');
     if (chaves[limpa]) return chaves[limpa];
-    if (cfg.destaques && NUM.test(limpa)) return cfg.corNumeros || '#ffd60a';
+    if (cfg.destaques && NUMERO.test(limpa)) return cfg.corNumeros || '#ffd60a';
     return null;
   };
   if (cfg.corDestaque) container.style.setProperty('--destaque', cfg.corDestaque);

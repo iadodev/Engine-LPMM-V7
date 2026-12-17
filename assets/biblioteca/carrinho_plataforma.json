@@ -1,0 +1,278 @@
+{
+ "id": "carrinho_plataforma",
+ "nome": "Carrinho plataforma",
+ "categoria": "interior",
+ "descricao": "Carrinho de reposição de mercado com rodas e caixas de papelão empilhadas",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "variantes": {
+  "verde": {
+   "principal": "#43a047"
+  },
+  "laranja": {
+   "principal": "#fb8c00"
+  }
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.04,
+   "lados": 10,
+   "pos": [
+    -0.4,
+    0.06,
+    0.2
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#212121",
+   "nome": "rodas",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.04,
+   "lados": 10,
+   "pos": [
+    -0.4,
+    0.06,
+    -0.24
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#212121",
+   "nome": "rodas",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    -0.4,
+    0.1,
+    0.22
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.8,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    -0.4,
+    0.1,
+    -0.22
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.8,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.05,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.94,
+    0.012,
+    0.54
+   ],
+   "pos": [
+    0,
+    0.18,
+    0
+   ],
+   "cor": "#424242",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.75,
+   "lados": 8,
+   "pos": [
+    -0.48,
+    0.18,
+    -0.25
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.5,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.56,
+   "lados": 8,
+   "pos": [
+    -0.48,
+    0.93,
+    -0.28
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.012,
+   "altura": 0.5,
+   "lados": 6,
+   "pos": [
+    -0.48,
+    0.6,
+    -0.25
+   ],
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.3,
+    0.35
+   ],
+   "pos": [
+    0.15,
+    0.192,
+    -0.05
+   ],
+   "cor": "#c8a165",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.402,
+    0.012,
+    0.06
+   ],
+   "pos": [
+    0.15,
+    0.487,
+    -0.05
+   ],
+   "cor": "#a1887f",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.22,
+    0.28
+   ],
+   "pos": [
+    0.12,
+    0.492,
+    -0.03
+   ],
+   "cor": "#d7b27c",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.302,
+    0.012,
+    0.05
+   ],
+   "pos": [
+    0.12,
+    0.707,
+    -0.03
+   ],
+   "cor": "#a1887f",
+   "arredondar": 0.001
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.25,
+    0.3
+   ],
+   "pos": [
+    -0.24,
+    0.192,
+    0.1
+   ],
+   "cor": "#d7b27c",
+   "arredondar": 0.01
+  }
+ ]
+}
